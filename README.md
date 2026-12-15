@@ -2,6 +2,8 @@
 
 Marlon Moenius, Stanford University. Preprint, 15 December 2026.
 
+Archived on Zenodo: [doi:10.5281/zenodo.25231134](https://doi.org/10.5281/zenodo.25231134) (all versions: [doi:10.5281/zenodo.25231133](https://doi.org/10.5281/zenodo.25231133)).
+
 The paper is [`paper.pdf`](paper.pdf), and its LaTeX source is in [`paper/`](paper/).
 
 ## Result
