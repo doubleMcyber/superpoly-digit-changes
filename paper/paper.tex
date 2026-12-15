@@ -1,0 +1,600 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\st}{\star}
+\newcommand{\len}[2]{\lvert #1\rvert_{#2}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\bin}[2]{[#1]_{#2}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+
+\title[Superpolylogarithmically many digit changes]{Algebraic irrationals have superpolylogarithmically many digit changes}
+\author{Marlon Moenius}
+\address{Stanford University}
+\date{15 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $x$ be a real algebraic irrational with base-$b$ digits $a_1a_2\ldots$, where $b\ge2$ is an integer. We prove that for all fixed $C,K>0$ and all sufficiently large $N$, every shift $1\le r\le(\log N)^C$ has more than $(\log N)^K$ indices $i<N$ with $a_i\ne a_{i+r}$. For $r=1$ this says that the number of changes between consecutive digits among the first $N$ digits grows faster than every power of $\log N$. The best general bound previously published in a refereed journal is of order $(\log N)^{3/2}(\log\log N)^{-1/2}$, due to Bugeaud and Evertse. One prime of rootless reduction and the Frobenius map reduce the problem to step functions over a field of large characteristic that are invariant under a dilation and satisfy a monic rootless polynomial equation for the convolution of steps. We show that such a step function needs more than every fixed power of the number of periods in jumps per period. The proof is ineffective and gives no information on normality.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Borel conjectured that every real algebraic irrational is normal in every integer base. Almost nothing of this kind is known. It is not known whether the digit $1$ occurs with positive frequency in the binary expansion of $\sqrt2$, and Adamczewski and Bugeaud \cite{AB07} proved that the number of distinct blocks of length $n$ grows faster than $n$. A simpler measure of complexity is the number of digit changes. For a real $x$ with fractional base-$b$ digits $a_1a_2\ldots$ and integers $N,r\ge1$ put
+\[
+  T_b^{(r)}(x,N)=\#\{1\le i<N:\ a_i\ne a_{i+r}\},\qquad T_b(x,N)=T_b^{(1)}(x,N).
+\]
+Thus $T_b(x,N)$ counts the changes between consecutive digits among the first $N$ digits. A normal number has $T_b(x,N)\sim(1-1/b)N$.
+
+For algebraic $x$, Ridout's theorem gives $T_b(x,N)/\log N\to\infty$. Bugeaud \cite[Theorem~1]{Bu07} proved a lower bound of order $(\log N)^{1+1/(\omega(b)+4)}(\log\log N)^{-1/4}$ for large $N$, where $\omega(b)$ is the number of distinct prime factors of $b$, and Bugeaud and Evertse \cite[Theorem~3.1]{BE08}, using the quantitative Subspace Theorem, proved
+\[
+  T_b(x,N)\ge c_1\frac{(\log N)^{3/2}}{(\log\log N)^{1/2}(\log6d)^{1/2}}\qquad(N\ge c_2(x,b)),
+\]
+where $d$ is the degree of $x$. Under arithmetic conditions on the minimal polynomial that fail for $\sqrt2$ in base $2$, Kaneko \cite{Ka10,Ka12} obtained bounds of order $N^{1/d}$. For the number of ones in binary expansions, Bailey, Borwein, Crandall and Pomerance \cite[Theorem~7.1]{BBCP04} proved a lower bound of order $N^{1/d}$; ones can occur in long runs, so this gives no bound for changes. In an earlier paper \cite{Mo26} we used reduction modulo primes of rootless reduction to prove $T_b(x,N)\gg J^3/(\log J)^3$ for quadratic $x$ and $T_b(x,N)\gg J^{2+1/E}(\log J)^{-3-(s+1)/E}$ in general, where $J=\floor{\log_2N}$, $s$ is the number of cycles of a fixed-point-free element of the Galois group of the minimal polynomial, and $E=s(d-s)\le\floor{d^2/4}$. The earlier bound of order $(\log N)^3$ (up to a power of $\log\log N$) for quadratic $x$ is therefore from our preprint \cite{Mo26}, archived on Zenodo and not refereed; the best general bound previously published in a refereed journal is that of Bugeaud and Evertse \cite{BE08} displayed above.
+
+Our main result removes the restriction to a fixed exponent.
+
+\begin{theorem}\label{thm:main}
+Let $x$ be a real algebraic irrational, $b\ge2$ an integer, and $C,K>0$. Then for all sufficiently large $N$,
+\[
+  \min_{1\le r\le(\log N)^C}T_b^{(r)}(x,N)>(\log N)^K .
+\]
+In particular $T_b(x,N)/(\log N)^K\to\infty$ for every $K>0$.
+\end{theorem}
+
+The threshold for $N$ depends on $x$, $b$, $C$ and $K$ and is not effective. The theorem says nothing about digit frequencies or normality: a normal number has about $N$ changes, and our bound is far below any power of $N$. It is also weaker than the $N^{1/d}$ bounds of \cite{Ka10,Ka12} where those apply.
+
+\paragraph{Method.} Algebraicity is used in three places, all in Section~\ref{sec:reduction}. Writing $D_r=b^r-1$, the number $D_rx$ has the bounded signed expansion $A_r+\sum_{i\ge1}(a_{i+r}-a_i)b^{-i}$, whose support below $N$ is the set counted by $T^{(r)}_b(x,N)$ together with the integer part. The minimal polynomial of $x$ makes the coefficients of a certain power series integers equal to small tails, so they vanish outside a set of polynomial size in the support. A prime $p\asymp J/\log J$ at which the minimal polynomial has no root, supplied by Chebotarev's theorem, turns the prefix sums modulo $p$ into a step function that satisfies a rootless polynomial equation for the convolution of steps and is invariant under the dilation $t\mapsto t/p^{d!}$, both up to tiny sets. If $T_b^{(r)}(x,N)\le(\log N)^K$, this step function has at most a fixed power of $J$ jumps per period while the number $R$ of periods available is about $J/\log J$. Theorem~\ref{thm:finite} below excludes this: a dilation-invariant step function satisfying a rootless equation of fixed degree $d$, over a field of large characteristic, has more than $R^{A_0}$ jumps per period for every fixed $A_0$ once $R$ is large. That statement involves no number theory.
+
+The proof of Theorem~\ref{thm:finite} is by contradiction from a minimal growth exponent $A$ of the number of jumps. Minimality produces, at a single fine mesh $h$ and in several well-separated ranges of scales (slots), families of $R^{A+1+o(1)}$ jumps that are resolved at a mesh specific to the slot. These starting families have a strong independence property: their exponents are uniformly distributed over intervals of length comparable to $R$. Section~\ref{sec:language} develops an asymptotic calculus of supports and maximal atoms of finite random variables, and proves that sums of independent variables with \emph{diffuse scales} have no unexpected coincidences (a decoding lemma) and that diffuse scales pass from a sum to its summands. Section~\ref{sec:packets} uses these to factor an approximate identity between sums of independent packets at successive meshes. This gives a row rule: if a sum of $m$ jumps reproduces a sum of independent packets, the jumps split into rows, each a fixed offset plus a sum of sub-packets. Section~\ref{sec:matching} proves that a homogeneous squarefree polynomial with a large matching has a nonzero $d$-th power. In Section~\ref{sec:finite} the starting families are combined into a batch of rows of maximal length. The matching bound forces a nonzero shuffle of present edges; the polynomial equation then forces another $d$-tuple of jumps with the same sum, and the row rule turns that tuple into a new edge. A family of simultaneously present edges of maximal size therefore cannot exist, a contradiction.
+
+\paragraph{Organization.} Section~\ref{sec:reduction} proves Theorem~\ref{thm:main} from Theorem~\ref{thm:finite}. Sections~\ref{sec:language}--\ref{sec:matching} contain the tools, and Section~\ref{sec:finite} proves Theorem~\ref{thm:finite}. Section~\ref{sec:remarks} contains remarks on quantitative versions.
+
+\section{Reduction to periodic step functions}\label{sec:reduction}
+
+\subsection{Steps and their product}
+Let $\F$ be a field. A \emph{step function} is a right-continuous $f\colon\R\to\F$ vanishing on $(-\infty,0)$ with finitely many jumps in every bounded interval; write $\Delta f(s)=f(s)-f(s^-)$ and $e_s=\one_{[s,\infty)}$, so $f=\sum_s\Delta f(s)\,e_s$. Following \cite[\S3.3]{Mo26} put
+\[
+  (f\st g)(t)=\sum_{s+u\le t}\Delta f(s)\,\Delta g(u),
+\]
+so $e_s\st e_u=e_{s+u}$. This product is commutative and associative with unit $e_0$, and $(f\st g)$ on $[0,T]$ depends only on $f,g$ on $[0,T]$. For a polynomial $P=\sum_kp_kX^k\in\F[X]$ write $P(f)=\sum_kp_kf^{\st k}$ with $f^{\st0}=e_0$. Let $\len fT$ be the Lebesgue measure of $\{t\in[0,T]:f(t)\ne0\}$. If $f,f'$ have at most $m$ jumps in $[0,T]$, $\len{f-f'}T\le\delta$ and $\deg P\le d$, then
+\begin{equation}\label{eq:perturb}
+  \len{P(f)-P(f')}T\le d^2(1+m)^d\,\delta,
+\end{equation}
+because $f\st e$ is a combination of at most $m$ translates of $e$ when $f$ has $m$ jumps (counting one at $0$), and $f^{\st k}-f'^{\st k}=(f-f')\st\sum_{i<k}f^{\st i}\st f'^{\st(k-1-i)}$ \cite[(3.3)--(3.4)]{Mo26}. The bound does not depend on the coefficients of $P$.
+
+A \emph{$\lambda$-periodic step} is a function $f\colon(0,\infty)\to\F$ with $f(\lambda t)=f(t)$ whose restriction to $[1,\lambda)$ is right-continuous with finitely many jumps. Its number $Q$ of jumps per period is the number of $s\in[1,\lambda)$ with $f(s)\ne f(s^-)$, where $f(1^-)=f(\lambda^-)$. For an integer $R\ge1$ its \emph{cutoff} is $F=f\cdot\one_{[\lambda^{-100R},\infty)}$, a step function.
+
+\begin{theorem}\label{thm:finite}
+Fix integers $d\ge2$ and $A_0\ge1$. There are $R_0$ and $p_0$ such that the following holds for every integer $R\ge R_0$, every real $\lambda\ge4$, every field $\F$ of characteristic $0$ or at least $p_0$, every monic $P\in\F[X]$ of degree $d$ without roots in $\F$, and every $\lambda$-periodic step $f$ over $\F$. If the cutoff $F$ satisfies
+\begin{equation}\label{eq:hyp}
+  \len{P(F)}{\lambda^4}\le\lambda^{-50R},
+\end{equation}
+then $f$ has more than $R^{A_0}$ jumps per period.
+\end{theorem}
+
+Sections~\ref{sec:language}--\ref{sec:finite} prove Theorem~\ref{thm:finite}. In the rest of this section we deduce Theorem~\ref{thm:main} from it.
+
+\subsection{The sparse residual}
+Fix $x$, $b$, $C$, $K$ as in Theorem~\ref{thm:main}; replacing $x$ by its fractional part we may assume $0<x<1$. Let $F_0\in\Z[X]$ be the minimal polynomial of $x$, of degree $d\ge2$ and leading coefficient $\ell$. Implied constants below depend on $x,b,C,K$ only. Suppose, for a contradiction, that there are infinitely many $N$ for which some $r=r(N)\in[1,(\log N)^C]$ has $T^{(r)}_b(x,N)\le(\log N)^K$. Fix such $N$ and $r$ and put $J=\floor{\log_2N}$. Let
+\[
+  D_r=b^r-1,\qquad A_r=\sum_{i=1}^ra_ib^{r-i},\qquad H(z)=A_r+\sum_{i\ge1}(a_{i+r}-a_i)b^{-i}z^i .
+\]
+Since $b^rx=A_r+\sum_{i\ge1}a_{i+r}b^{-i}$, we have $H(1)=D_rx$. The support of $H$ in $[0,N)$ has $m\le1+(\log N)^K\le J^{K+1}$ elements for large $N$. Put $F_r(X)=D_r^dF_0(X/D_r)\in\Z[X]$; it is irreducible of degree $d$ with leading coefficient $\ell$, its roots are $D_r$ times those of $F_0$, and $F_r(H(1))=0$. Write $F_r(H(z))=\sum_{i\ge0}c_iz^i$ and
+\[
+  \cD(z)=\frac{F_r(H(z))}{1-z}=\sum_{j\ge0}\cD_jz^j,\qquad U_j=b^j\cD_j=b^j\sum_{i\le j}c_i .
+\]
+
+\begin{lemma}\label{lem:residual}
+Each $U_j$ is an integer, and for $N$ large the number of $j\le N/2$ with $U_j\ne0$ is at most $J^{C_2}$, where $C_2$ depends only on $x,b,C,K$.
+\end{lemma}
+
+\begin{proof}
+The coefficient of $z^i$ in $H(z)^k$ lies in $b^{-i}\Z$, so $b^ic_i\in\Z$ and $U_j\in\Z$. Since $\sum_ic_i=F_r(H(1))=0$, we have $U_j=-b^j\sum_{i>j}c_i$. The coefficient of $X^k$ in $F_r$ is $O(D_r^{d-k})=O(b^{(d-k)r})$, and since the coefficients of $H$ are at most $b^r$ in modulus, the coefficient of $z^i$ in $H(z)^k$ is $O((1+i)^kb^{kr-i})$; treating each degree $k\le d$ separately gives $|c_i|\ll(1+i)^db^{dr-i}$. Let $w=C_3(r+J)$ with $C_3=2d+4$. Then
+\[
+  b^j\sum_{i>j+w}|c_i|\ll\sum_{k>w}(1+j+k)^db^{dr-k}\ll N^d b^{dr-w}<1
+\]
+for $j\le N/2$ and large $N$, because $N\le2^{J+1}$, $b\ge2$ and $r\le(\log N)^C$. Hence $U_j\ne0$ forces $c_i\ne0$ for some $i\in(j,j+w]$, and $j+w<N$. A nonzero $c_i$ with $i<N$ requires $i$ to be a sum of at most $d$ support points of $H$ below $N$, which allows at most $(d+1)(m+1)^d$ values of $i$. Each such $i$ serves at most $w$ values of $j$, so the number of $j$ is at most $(d+1)(m+1)^dC_3(r+J)\le J^{C_2}$.
+\end{proof}
+
+\subsection{One prime}
+\begin{lemma}\label{lem:prime}
+There is $c_0>0$ such that for all large $X$ the interval $[X,2X]$ contains at least $c_0X/\log X$ primes $p$ for which $F_0$ is squarefree modulo $p$ and has no root in $\F_p$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the splitting field of $F_0$ and $G=\operatorname{Gal}(L/\Q)$, acting transitively on the $d$ roots. By Burnside's lemma the average number of fixed roots of an element of $G$ is $1$; the identity fixes $d\ge2$, so some $\sigma\in G$ fixes no root. Let $\mathcal C$ be its conjugacy class. By the Chebotarev density theorem in the form of natural density \cite[Theorem~3.1]{Le}, the primes $p$ unramified in $L$ with Frobenius class $\mathcal C$ have natural density $|\mathcal C|/|G|>0$ among all primes, so with the prime number theorem $[X,2X]$ contains $\gg X/\log X$ of them for large $X$. Exclude the finitely many primes dividing $\ell$ or the discriminant of $F_0$. For the remaining ones, the degrees of the irreducible factors of $F_0$ modulo $p$ are the cycle lengths of $\sigma$ on the roots \cite[Fact~2.1 and the remark following it]{Le}, and $F_0$ is squarefree modulo $p$. (That remark concerns the minimal polynomial of an algebraic integer. Apply it to $\ell\alpha$, where $\alpha$ is a root of $F_0$; its minimal polynomial is the monic polynomial $\ell^{d-1}F_0(X/\ell)\in\Z[X]$, whose discriminant is $\ell^{(d-1)(d-2)}$ times that of $F_0$. For $p\nmid\ell$ the substitution $X\mapsto X/\ell$ preserves the degrees of the factors modulo $p$.) As $\sigma$ has no fixed point, no factor is linear.
+\end{proof}
+
+Put $X=cJ/\log J$ with a constant $c>0$ fixed below. We must also avoid primes dividing $bD_r$. A prime $p\in[X,2X]$ dividing $D_r=b^r-1$ but not $b$ has order $l\mid r$ modulo $p$, so $p\mid b^l-1$ and $p\equiv1\pmod l$. For fixed $l$ there are at most $\min(l\log_2b/\log_2X,\,1+2X/l)\ll1+\sqrt X$ such primes. The divisor function satisfies $\tau(r)=r^{o(1)}=J^{o(1)}$ because $r\le(\log N)^C\le J^{C+1}$. So at most $J^{o(1)}(1+\sqrt X)=o(X/\log X)$ primes of $[X,2X]$ divide $bD_r$, and Lemma~\ref{lem:prime} leaves a prime $p\in[X,2X]$ with $p\nmid b\ell D_r$, $p>d$, at which $F_0$ is squarefree without roots. Then $F_r=\ell X^d+\cdots$ reduces modulo $p$ to $\ell$ times a monic polynomial $P\in\F_p[X]$ whose roots are $D_r$ times those of $F_0$; $P$ is squarefree and has no root in $\F_p$.
+
+\subsection{Frobenius}
+Reduce $H$ modulo $p$; since $p\nmid b$ its coefficients lie in $\F_p$, so $H(z)^p=H(z^p)$ in $\F_p[[z]]$. Let $\cD(z)=P(H(z))/(1-z)\in\F_p[[z]]$. Its coefficients are the reductions of $\ell^{-1}b^{-j}U_j$, so by Lemma~\ref{lem:residual} at most $J^{C_2}$ of its coefficients with index at most $N/2$ are nonzero. Every irreducible factor of $P$ has degree at most $d$, hence dividing $d!$, and $P$ is squarefree, so $P$ divides $X^{p^{d!}}-X$. For $0\le a\le d!$ let $V_a$ be the remainder of $X^{p^a}$ modulo $P$; then $V_0=V_{d!}=X$, and $V_a^p-V_{a+1}=PQ_a$ with $\deg Q_a\le dp$. Put $E_a=(H(z^{p^a})-V_a(H(z)))/(1-z)$, so $E_0=0$. Raising $H(z^{p^a})=V_a(H)+(1-z)E_a$ to the $p$-th power gives
+\[
+  E_{a+1}=(1-z)^{p-1}E_a(z^p)+\cD(z)\,Q_a(H(z)).
+\]
+In $\F_p[[z]]$ we have $(1-z)^{p-1}=1+z+\cdots+z^{p-1}$. Let $S_a$ be the number of nonzero coefficients of $E_a$ with index at most $N/2$. The support of $H^k$ below $N$ has at most $(m+1)^k$ points, so
+\[
+  S_{a+1}\le pS_a+J^{C_2}(dp+1)(m+1)^{dp}.
+\]
+Iterating $d!$ times and using $m+1\le2J^{K+1}$ and $p\le2cJ/\log J$ gives $\log_2S_{d!}\le dp\log_2(m+1)+O(\log J)\le 2cd(K+2)J/\log2+O(\log J)$. We now fix $c=\log2/(200d(K+3))$, so that $S_{d!}\le2^{J/30}$ for large $N$.
+
+Let $g(t)=\sum_{0\le i\le t}[z^i]H$ for $t\ge0$ (reduced modulo $p$), a step function with jumps at the support of $H$. Since $g=\sum_i([z^i]H)\,e_i$, the step $P(g)$ has the value $\cD_n$ on $[n,n+1)$, and with $\lambda=p^{d!}$ the function $g(t/\lambda)-g(t)$ has the value $[z^n]E_{d!}$ on $[n,n+1)$. Hence
+\begin{equation}\label{eq:twoerrors}
+  \len{P(g)}{N/2}\le J^{C_2},\qquad |\{t\le N/2:\ g(t/\lambda)\ne g(t)\}|\le2^{J/30}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+Put $M_0=2^{\floor{J/3}}$, $G_0(t)=g(M_0t)$ and $R=\floor{J/(5000\log_2\lambda)}$. Since $\lambda=p^{d!}\le J^{d!}$, we have $R\to\infty$, $\log R/\log J\to1$ and $M_0\lambda^4<N/2$ for large $N$. Dilation commutes with $\st$, so by \eqref{eq:twoerrors} the sets where $P(G_0)\ne0$ and where $G_0(t/\lambda)\ne G_0(t)$, intersected with $[0,\lambda^5]$, have measure at most $2^{-J/4}$ for large $N$.
+
+Let $f$ be the $\lambda$-periodic step equal to $G_0$ on $[1,\lambda)$. Its jumps in $[1,\lambda)$ are jumps of $g$ in $[M_0,\lambda M_0)$ or the seam at $1$, so $Q\le m+1\le J^{K+1}+1$. For $s\in\Z$ and $t\in\lambda^s[1,\lambda)$ we have $f(t)=G_0(\lambda^{-s}t)$. If $s<0$ and $f(t)\ne G_0(t)$, then $G_0(\lambda^{k}t)\ne G_0(\lambda^{k+1}t)$ for some $0\le k<|s|$; the set of such $t\le1$ has measure at most $\sum_{k\ge0}\lambda^{-k-1}2^{-J/4}$. For $s=1,2,3$ the analogous set has measure at most $3\lambda^4\,2^{-J/4}$. Below $\lambda^{-100R}$ the cutoff $F$ vanishes. Hence $\len{F-G_0}{\lambda^4}\le\lambda^{-100R}+4\lambda^42^{-J/4}$. Both $F$ and $G_0$ have at most $J^{O(1)}$ jumps in $[0,\lambda^4]$, so \eqref{eq:perturb} gives
+\[
+  \len{P(F)}{\lambda^4}\le2^{-J/4}+J^{O(1)}\bigl(\lambda^{-100R}+\lambda^42^{-J/4}\bigr)\le\lambda^{-50R}
+\]
+for large $N$, because $\lambda^{-50R}\ge2^{-J/100}$ and $\lambda^{50R}\ge2^{J/100}\lambda^{-50}$ exceeds every fixed power of $J$. The characteristic $p\ge X$ tends to infinity, $P$ is monic of degree $d$ without roots in $\F_p$, and $\lambda\ge4$. Theorem~\ref{thm:finite} with $A_0=\ceil{K}+2$ gives $Q>R^{K+2}$ for large $N$. But $R^{K+2}=J^{K+2-o(1)}>J^{K+1}+1\ge Q$, a contradiction. This proves Theorem~\ref{thm:main}.\qed
+
+\begin{remark}
+The finite theorem is used at a single prime, and the shift $r$ enters only through $D_r$ and the size of the window in Lemma~\ref{lem:residual}; this is why all shifts up to $(\log N)^C$ are handled at once. The prime $p$ may depend on $r$ and $N$; what is uniform is the supply estimate, since the number of excluded primes in $[X,2X]$ is $o(X/\log X)$ uniformly in $1\le r\le(\log N)^C$.
+\end{remark}
+
+\section{An asymptotic calculus of supports and atoms}\label{sec:language}
+
+\subsection{Conventions}\label{ss:conventions}
+In Sections~\ref{sec:language}--\ref{sec:finite} we work along an infinite set of integers $R$ and pass to infinite subsets freely (``along a subsequence''). For each $R$ we have a finite probability space. All random variables, called \emph{variables}, take at most $R^{D_*}$ values, for a constant $D_*$ fixed in advance. A variable may carry a \emph{label}, a finite variable of which it is a function. Every list of variables, events or constants is \emph{fixed}, meaning its length does not depend on $R$. We write $o(1)$ for a quantity tending to $0$ along the current subsequence; different occurrences may differ. An event (a sequence of events) is \emph{large} if its probability is at least $R^{-o(1)}$, and \emph{negligible} if its probability is at most $R^{-c}$ for some fixed $c>0$. To \emph{restrict} to a large event means to condition on it. A set has \emph{small} size if its size is $R^{o(1)}$. All constants implicit in $O(\cdot)$ and in tolerances such as $O(h)$ are fixed.
+
+Several proofs discard values whose probability is below $R^{-\epsilon}$ times a reference level. In each case $\epsilon=\epsilon_R\to0$ is chosen so slowly that $\epsilon\log R\to\infty$ and every $o(1)$ present before the step is at most $\epsilon/2$; then the discarded mass is $o(1)$. Only finitely many such steps occur.
+
+For a variable $X$ put
+\[
+  s(X)=\log_R|\supp X|,\qquad a(X)=-\log_R\max_x\Prob(X=x),
+\]
+so $a(X)\le s(X)$. For a real variable and a mesh $H>0$ we use the bin $\bin XH=\floor{X/H}$, and $s,a$ of $X$ at mesh $H$ refer to $\bin XH$. A fixed family $(X_1,\ldots,X_k)$ has \emph{defect} $\Delta=\sum_is(X_i)-a((X_i)_i)\ge0$. Defect $o(1)$ says exactly that the joint law is at most $R^{o(1)}$ times the product of the uniform laws on the marginal supports; it does not assert stochastic independence. The family is \emph{regular with weights} $w_i\ge0$ if $s(X_i)\le w_i+o(1)$ and $a((X_i)_i)\ge\sum_iw_i-o(1)$. Then the defect is $o(1)$ and $a(X_i)\ge w_i-o(1)$ for each $i$. After passing to a subsequence every family of defect $o(1)$ is regular with the limiting values of $s(X_i)$ as weights.
+
+\begin{lemma}\label{lem:restrict}
+\textup{(a)} Restricting to a large event preserves regularity with the same weights.
+
+\textup{(b)} Let $(X_i)_{i\le k}$ have defect $o(1)$ and let $\phi_i$ be functions, each applied to its own coordinate $X_i$. On a large event the family $(\phi_i(X_i))_i$ has defect $o(1)$. A fixed list of such projected families can be treated on one large event.
+
+\textup{(c)} If $a(X)\ge\beta-o(1)$ and $s((X,Y))\le\sigma+o(1)$, then on an event of probability at least $1/2$ every value of $X$ occurs with at most $R^{\sigma-\beta+o(1)}$ values of $Y$.
+
+\textup{(d)} If every value of $X$ occurs jointly with at most $R^{o(1)}$ values of $Y$ and vice versa, then $s(X)=s(Y)+o(1)$ and $a(X)=a(Y)+o(1)$.
+\end{lemma}
+
+\begin{proof}
+(a) Supports only shrink and atoms grow by at most the factor $R^{o(1)}$.
+
+(b) Partition the values $v$ of $\phi_i(X_i)$ by the dyadic size of $N_i(v)=\#\{x\in\supp X_i:\phi_i(x)=v\}$. There are $O(\log R)$ classes in each coordinate, so some tuple of classes has probability at least $(\log R)^{-O(1)}=R^{-o(1)}$; restrict to it. If class $i$ has $n_i$ values $v$, each with $N_i(v)<2\nu_i$ and $N_i(v)\ge\nu_i$, then $n_i\nu_i\le|\supp X_i|$. A projected tuple has probability at most $\prod_i2\nu_i\cdot R^{o(1)}/\prod_i|\supp X_i|\le2^kR^{o(1)}/\prod_in_i$ before restriction, hence $R^{o(1)}/\prod_in_i$ after it, while its marginal supports have at most $n_i$ values. For several families use one tuple of classes for all of them.
+
+(c) The values of $X$ with more than $R^{\sigma-\beta+\epsilon}$ partners number at most $R^{\beta-\epsilon+o(1)}$ and carry probability at most $R^{-\epsilon+o(1)}=o(1)$.
+
+(d) $\Prob(Y=y)$ is at most the number of partners of $y$ times $\max_x\Prob(X=x)$, and $|\supp Y|$ is at most $|\supp X|$ times the maximal number of partners; then exchange $X$ and $Y$.
+\end{proof}
+
+\begin{lemma}[common completions]\label{lem:drc}
+Let $G\subset U\times V$ with $|U|,|V|\le R^{D_*}$ and $|G|\ge R^{-o(1)}|U||V|$, and let $l\ge2$ be fixed. There is $U'\subset U$ with $|G\cap(U'\times V)|\ge R^{-o(1)}|U||V|$ such that any $x_1,\ldots,x_l\in U'$ \textup{(}repetitions allowed\textup{)} have at least $R^{-o(1)}|V|$ common completions $z$, that is, $(x_a,z)\in G$ for all $a$.
+\end{lemma}
+
+\begin{proof}
+Write $|G|=R^{-t}|U||V|$ with $t=o(1)$, enlarge $t$ to $\max(t,(\log R)^{-1/2})$, and let $q=\ceil{t^{-1/2}}$. Draw $z_1,\ldots,z_q\in V$ independently and uniformly and let $U''$ be the set of $x$ with $(x,z_b)\in G$ for all $b$. By convexity $\mathbf E|G\cap(U''\times V)|=|V|\sum_x(|G_x|/|V|)^{q+1}\ge R^{-t(q+1)}|U||V|\ge R^{-3\sqrt t}|U||V|$. An $l$-tuple with fewer than $\rho|V|$ common completions, $\rho=R^{-(lD_*+4)\sqrt t}$, survives with probability at most $\rho^q\le R^{-lD_*-4}$, so the expected number $N_{\rm bad}$ of surviving such tuples is at most $R^{-4}$. The fraction $X=|G\cap(U''\times V)|/(|U||V|)$ is at most $1$, so $\mathbf E(X-N_{\rm bad})\ge R^{-3\sqrt t}-R^{-4}$ and some outcome has $X-N_{\rm bad}\ge\frac12R^{-3\sqrt t}>0$. As $N_{\rm bad}$ is an integer, this outcome has no surviving bad tuple and $|G\cap(U''\times V)|\ge\frac12R^{-3\sqrt t}|U||V|$. Take $U'=U''$.
+\end{proof}
+
+\subsection{Covers}
+Fix a mesh $h$ and a constant $C_c\ge1$. Let $Y=\Phi(\xi)$ be a real variable with label $\xi$. A \emph{cover} of $Y$ assigns to each $\xi$ in the support a set $L(\xi)\subset\Z$ of small size such that for any two labels with $|\Phi(\xi)-\Phi(\xi')|>C_ch$ the index $\floor{\log_2|\Phi(\xi)-\Phi(\xi')|}$ lies in $L(\xi)\cup L(\xi')$. It is \emph{exact} if this holds for all pairs with $\Phi(\xi)\ne\Phi(\xi')$. It is \emph{diffuse} if $\Prob(\beta\in L(\xi))\le R^{-1+o(1)}$ uniformly in $\beta\in\Z$. For fixed $l$, an \emph{$l$-fold cover} is a cover of $\Phi(\xi^{(1)})+\cdots+\Phi(\xi^{(l)})$ on the whole product $(\supp\xi)^l$, and it is diffuse if the frequency bound holds for $l$ independent copies of $\xi$. A \emph{double cover} is a $2$-fold cover. We say $Y$ \emph{has diffuse scales} if it has a diffuse cover. Covers of fixed sums of several variables are defined in the same way on the product of their label supports.
+
+\begin{lemma}\label{lem:covers}
+\textup{(a)} Restriction to a large event, and replacing the law of $\xi$ by one bounded by $R^{o(1)}$ times it, preserve diffuse covers.
+
+\textup{(b)} Let $\kappa=\kappa(\xi)$ be a key with a location $\psi(\kappa)$ satisfying $|\Phi(\xi)-\psi(\kappa)|\le C'H$ for some mesh $H\ge h$. Then $\psi(\kappa)$ has a cover at mesh $H$ \textup{(}with a larger constant\textup{)}, diffuse if the original one is, for the induced law of $\kappa$; the same holds for $l$-fold covers with independently lifted copies.
+
+\textup{(c)} Let $\lambda\ge4$, let $\cU\subset\R$ have $R^{O(1)}$ elements and let $\cJ$ be an interval of integers with $R/C''\le|\cJ|\le C''R$. For fixed $k$ there is an exact cover of $(u_a,j_a)_{a\le k}\mapsto\sum_au_a\lambda^{-j_a}$ on $(\cU\times\cJ)^k$ such that every index $\beta$ lies on the lists of at most $|\cU|^k|\cJ|^{k-1}(\log R)^{O(1)}$ tuples. In particular it is diffuse for every law bounded by $R^{o(1)}$ times the uniform law on $(\cU\times\cJ)^k$.
+
+\textup{(d)} If $X$ is regular of weight $w$ at mesh $h$ and has a diffuse cover, then $w\ge1$ or $w=0$. If $w=0$, then on a large event $X$ is constant up to $O(h)$.
+\end{lemma}
+
+\begin{proof}
+(a) is clear. (b) Keep in $L'(\kappa)$ every $\beta$ for which $\Prob(L(\xi)\cap[\beta-2,\beta+2]\ne\emptyset\mid\kappa)\ge1/3$. If $|\psi(\kappa)-\psi(\kappa')|$ exceeds a large multiple of $H$, then for any lifts the index of $|\Phi(\xi)-\Phi(\xi')|$ is within two of $\beta=\floor{\log_2|\psi(\kappa)-\psi(\kappa')|}$, so for independent lifts the two conditional probabilities add up to at least one and $\beta\in L'(\kappa)\cup L'(\kappa')$. Sizes and frequencies grow by a factor at most $15$.
+
+(c) First, any finite $T\subset\R$ with $|T|\le N$ has an exact cover with lists of size $O((1+\log N)^2)$. Form the tree of clusters: at each dyadic cutoff $g$, decreasing, join consecutive points of $T$ at distance at most $g$; the children of a cluster are the clusters it splits into at the next cutoff. Call a largest child \emph{preferred}. If $x\ne y$ are first separated when the cutoff drops from $g$ to $g/2$, then $g/2<|x-y|\le Ng$, and one of them enters a non-preferred child; charge to that leaf all indices in $[\log_2(g/2)-1,\log_2(Ng)]$. A leaf enters a non-preferred child at most $\log_2N$ times since such a child has at most half the points, which bounds the lists.
+
+Now write $\sum_au_a\lambda^{-j_a}=v\lambda^{-j_1}$, where $v=u_1+\sum_{a\ge2}u_a\lambda^{-(j_a-j_1)}$ ranges over a set $\mathcal V$ of size at most $|\cU|^k(2|\cJ|)^{k-1}$. Let $T=\{v\lambda^{-e}:v\in\mathcal V,\ \min\cJ\le e\le\max\cJ+R\}$ with its tree cover $L_0$. For $(v,j)$ put $\beta$ into $L(v,j)$ if for at least $(R+1)/3$ values $a\in\{0,\ldots,R\}$ the list $L_0(v\lambda^{-j-a})$ meets $[\floor{\beta-a\log_2\lambda}-2,\floor{\beta-a\log_2\lambda}+2]$, and give each tuple the list of its pair $(v,j_1)$. For two tuples with distinct values $v\lambda^{-j}\ne v'\lambda^{-j'}$ and every $a$, the tree cover covers the pair $v\lambda^{-j-a},v'\lambda^{-j'-a}$, whose index is within one of $\floor{\beta-a\log_2\lambda}$; so one of the two tuples succeeds for half of all $a$. For integer $\beta$ we have $\floor{\beta-a\log_2\lambda}=\beta+\floor{-a\log_2\lambda}$, so for each $a$ an entry of $L_0$ lies in the window of exactly five indices $\beta$. The successful pairs $(a,\beta)$ therefore number at most $5(R+1)\max|L_0|$, each $\beta\in L(v,j)$ accounts for at least $(R+1)/3$ of them, and $|L(v,j)|\le15\max|L_0|$. For fixed $v$ and $\beta$, group the successful pairs $(j,a)$ by $e=j+a$: as $j$ varies with $e$ fixed, the numbers $\beta-(e-j)\log_2\lambda$ are spaced by $\log_2\lambda\ge2$, so each entry of $L_0(v\lambda^{-e})$ serves at most five values of $j$. Thus there are $O(R\max|L_0|)$ successes, and since each retained $j$ needs $(R+1)/3$ of them, at most $(\log R)^{O(1)}$ values of $j$ retain $\beta$. Summing over $v$ and the remaining coordinates of the tuple gives the count. The count is over representations: tuples, and pairs $(v,j_1)$, with equal values $v\lambda^{-j_1}$ are counted separately, also when $v=0$. The uniform law gives each tuple mass $|\cU|^{-k}|\cJ|^{-k}$.
+
+(d) Move the cover to the bins $\bin Xh$ by (b). Discard bins of probability below $R^{-w-\epsilon}$; this removes probability $o(1)$. A remaining bin $\kappa$ with $\beta\in L(\kappa)$ forces $\Prob(\beta\in L)\ge R^{-w-\epsilon}$, which contradicts diffuseness if $w<1$, as $\epsilon\to0$. So if $w<1$ no remaining bin carries an index, any two remaining bins are within $O(h)$, and there are $O(1)$ of them. One of them has probability bounded below; restricting to it gives $a(X)=0$ and hence $w=0$.
+\end{proof}
+
+\subsection{Decoding sums}
+The next lemma is the main counting tool: a sum of variables with diffuse scales determines the summands up to boundedly many choices outside a negligible event.
+
+\begin{lemma}[decoder]\label{lem:decoder}
+Let $H$ be a mesh, $c_I\ge1$ a constant and $X_1,\ldots,X_k$ real variables, $k$ fixed, such that the family $(\bin{X_i}H)_i$ has defect $o(1)$ and all but at most one $X_i$ have diffuse covers at mesh $H$. There is a set $\cG$ of bin tuples with $\Prob((\bin{X_i}H)_i\in\cG)\ge1-R^{-1/32}$ and a constant $K_1$, depending only on $k,D_*,c_I$ and the fixed tolerances, such that for every interval $I$ of length at most $c_IH$ at most $K_1$ tuples $(\kappa_i)_i\in\cG$ satisfy $\sum_iH\kappa_i+s\in I$ for some $s\in[0,kH)$. This counts every tuple in $\cG$ with $\sum_iH\kappa_i\in I$ and, since $0\le\sum_iX_i-\sum_iH\bin{X_i}H<kH$, the bin tuple of every realization in $\cG$ with $\sum_iX_i\in I$. Consequently, for every such interval $I$,
+\[
+  \Prob\bigl((\bin{X_i}H)_i\in\cG,\ \textstyle\sum_iX_i\in I\bigr)\le K_1R^{-a((\bin{X_i}H)_i)},
+\]
+and if $(X_i)$ is regular with weights $w_i$ at mesh $H$, then after restriction to $\cG$ the sum $\sum_iX_i$ is regular of weight $\sum_iw_i$ at mesh $H$.
+\end{lemma}
+
+\begin{proof}
+Work with the keys $\kappa_i=\bin{X_i}H$ at locations $H\kappa_i$; the sum of locations is within $kH$ of $\sum X_i$. Given an interval $I$ of length at most $c_IH$, let the observation $y$ be its midpoint and put $C_1=\max(1,k+c_I/2)$. Every tuple counted in the statement then has $|y-\sum_iH\kappa_i|\le C_1H$, so one tolerance $C_1H$ serves both the rounded sum $\sum_iH\kappa_i$ and the true sum $\sum_iX_i$. In applications $c_I$ is the fixed constant implicit in the tolerance $O(H)$ used there. Move the covers to the keys by Lemma~\ref{lem:covers}(b), and let $C_c$ denote from now on the constant of the moved covers. Let $N_i=|\supp\kappa_i|$ and $N=\max N_i$. Discard keys of probability below $R^{-1/16}/N_i$, at total cost $kR^{-1/16}$. Fix an integer $M>1000(C_1+C_c+1)$ and split each coordinate into residue classes of $\kappa_i$ modulo $M$, so that distinct keys of a class are at least $MH$ apart. For each class form the cluster tree of Lemma~\ref{lem:covers}(c), the representative of a node being the leaf reached by preferred children.
+
+\emph{Error bins.} For a leaf $x$, the representatives $\alpha\ne x$ of nodes containing $x$ satisfy $g/2<|x-\alpha|\le Ng$ at the cutoff $g$ where $x$ leaves the preferred path; so the \emph{actual error bins} $\floor{\log_2|x-\alpha|}$ of a path number $O((\log R)^2)$. Fix a cutoff $g$ and a split node. Leaves with no cover index in $[\log_2(g/2)-1,\log_2(Ng)]$ all lie in one child, since two of them in different children would be an uncovered pair at distance more than $g/2\ge MH/2$. Hence the non-preferred children of the node contain at most twice as many leaves as carry such an index. Nodes at one cutoff are disjoint. A given actual error bin can arise only at the cutoffs $g$ for which it lies in $[\log_2(g/2)-1,\log_2(Ng)]$, and there are at most $\ceil{\log_2N}+3$ of them. Summing over these cutoffs only, for a diffuse coordinate the proportion of leaves, under the uniform law on all $N_i$ keys, having a given actual error bin is at most $R^{-1+1/16+o(1)}$; the factor $R^{1/16}$ converts the frequency bound by the discarding step.
+
+\emph{Potential bins.} At each node add every bin of nonzero errors, including index $0$, occupied by at least the fraction $R^{-1/4}$ of its leaves. Here the errors are $x-\alpha$ for the leaves $x\ne\alpha$ of the node, measured from the representative $\alpha$ of that node, and their bins $\floor{\log_2|x-\alpha|}$ range over all integers, $0$ included. Along a path the representative is constant on each preferred stretch, and on a range where node sizes differ by at most a factor two every such bin occupies at least $R^{-1/4}/2$ of the largest node; so each path carries at most $R^{1/4}(\log R)^{O(1)}$ potential bins, also in the exceptional coordinate. For a fixed bin the maximal nodes adding it are disjoint and each has $R^{-1/4}$ of its leaves with that actual error bin, so in a diffuse coordinate its path frequency is at most $R^{-1+1/16+1/4+o(1)}$. Let $\Lambda_i(\kappa_i)$ be the union of the actual and potential bins on the path of $\kappa_i$, widened by $w_0=\ceil{(D_*+10)\log_2R}$ on each side.
+
+\emph{Good tuples.} Let $\cG$ consist of the tuples of retained keys whose lists $\Lambda_i(\kappa_i)$ are pairwise disjoint. Count with the original uniform denominator: under independent keys, each uniform on all $N_i$ keys of its coordinate, with discarded keys given empty lists, a fixed pair of coordinates, at least one diffuse, meets with probability at most $R^{1/4+o(1)}\cdot R^{-1+1/16+1/4+o(1)}$. As the law is at most $R^{o(1)}$ times the product of uniform laws, $\Prob(\text{not }\cG)\le kR^{-1/16}+k^2R^{-7/16+o(1)}\le R^{-1/32}$.
+
+\emph{Decoding.} The search below uses only $y$. We check it along the \emph{transcript} of a good tuple $(\kappa_i)_i$ with $|y-\sum_iH\kappa_i|\le C_1H$, that is, the run that guesses the residue classes of this tuple and, whenever the search branches over coordinates, chooses its dominant coordinate; the guarantees in this paragraph hold along such a transcript. Guess the residue classes ($M^k$ choices) and start every coordinate at the root of its tree. Let $r$ be the observation minus the sum of current representatives. On a good tuple the nonzero errors (true key minus representative) lie in disjoint widened lists, so their sizes differ by factors at least $R^{D_*+9}$, and each is at least $MH$. If $|r|\le2C_1H$, all errors vanish and we output. Otherwise the dominant error $e_*$, of size $E$, satisfies $|r-e_*|\le E/500$. If a current node has a potential bin within four of $\floor{\log_2|r|}$, the dominant coordinate must be that one, since otherwise two lists would meet; if two coordinates qualify, discard the branch. If none does, branch over the $k$ coordinates. If $|r|\le1000(N+1)C_1H$, all other errors vanish, and the leaf of the chosen class nearest to the corrected prediction is the true key; output. Otherwise the corrected prediction is within $E/(100(N+1))$ of the true leaf; take the largest dyadic cutoff $g'\le|r|/(8(N+1))$ and pass to the cluster at cutoff $g'$ containing the leaf nearest to the corrected prediction. It contains the true leaf, and since $E\le Ng$ for the cutoff $g$ at which the true leaf left the preferred path, $g'<g/2$, so the new node lies inside the non-preferred child that the true leaf enters below the cutoff $g$; that child is contained in the old node and has at most half its size. Its diameter is at most $E/4$, so all its leaves have error bins within two of $\floor{\log_2|r|}$, errors being measured from the representative of the old node; after an unforced step its size is therefore at most $9R^{-1/4}$ times the old one. A wrong guess need not satisfy these guarantees; it may, for instance, return the same node with the same residual and branch again indefinitely. The search therefore rejects every move to a new node, abandoning that branch, unless the new node is contained in the old one, has at most half its size and, after an unforced step, has at most $9R^{-1/4}$ times its size. By the preceding bounds this never rejects a move of the transcript of a good tuple. Every accepted move at least halves the size of one current node, and sizes lie between $1$ and $N\le R^{D_*}$, so a branch makes at most $k\floor{\log_2N}$ moves before it outputs or is abandoned, and the search terminates. If a coordinate makes $t$ accepted moves after unforced steps, then $1\le R^{D_*}(9R^{-1/4})^t$. If $D_*=0$, then $N=1$ and $t=0$. Otherwise $t\le D_*/(1/4-\log_R9)\le4D_*+1$ once $R\ge9^{16D_*+4}$. Along any branch there are therefore at most $k(4D_*+1)+1$ branchings of arity at most $k$, the last for an unforced output, and the procedure has at most $M^kk^{k(4D_*+1)+1}\le K_1=M^kk^{k(4D_*+1)+2}$ outputs. They depend only on $y$, and every good tuple with sum within $C_1H$ of $y$ is among them, because its transcript is never rejected and ends by outputting it.
+
+The probability bound follows since each tuple has probability at most $R^{-a}$. For the last assertion, since $c_I\ge1$, every bin of the sum at mesh $H$ is an admissible interval $I$. The sum has at most $R^{\sum w_i+o(1)}$ bins, and on $\cG$ each bin has probability at most $K_1R^{-\sum w_i+o(1)}$; conditioning on $\cG$ multiplies this by at most $1/(1-R^{-1/32})$.
+\end{proof}
+
+\subsection{Transfer of covers}
+\begin{lemma}[transfer]\label{lem:transfer}
+Let $\xi=(x,z)$ be a label with $x\in U$, $z\in V$, where $U,V$ are the marginal supports, and suppose $\Prob(\xi=(x,z))\le R^{o(1)}/(|U||V|)$. Let $Y=f(x)+g(z)+c+O(h)$ for real functions $f,g$ and a constant $c$, and suppose $Y$ has a diffuse $l$-fold cover for each $l$ in a fixed set $\mathcal L$. Then on a large event, of the form $\{x\in U',\ \xi\in G\}$, the variable $f(x)$ has a diffuse $l$-fold cover on $(U')^l$ for every $l\in\mathcal L$, with frequencies under the new law of $x$ and also under the uniform law on $U'$.
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the set of $(x,z)$ with $\Prob(\xi=(x,z))\ge R^{-\epsilon}/(|U||V|)$. It carries probability $1-o(1)$, hence $|G|\ge R^{-o(1)}|U||V|$. Lemma~\ref{lem:drc} with $l=2$ gives $U'$ such that any two points of $U'$ have at least $\rho|V|$ common completions in $G$, $\rho=R^{-o(1)}$, and the event $\{x\in U',\xi\in G\}$ is large. For $\mathbf x\in(U')^l$ let $L'(\mathbf x)$ consist of the indices $\beta$ for which at least $\rho^l|V|^l/3$ tuples $\mathbf z\in V^l$ with all $(x_a,z_a)\in G$ have $L(\mathbf x,\mathbf z)$ meeting $[\beta-2,\beta+2]$. If $\mathbf x,\mathbf x'\in(U')^l$ have $\sum f(x_a)$ and $\sum f(x'_a)$ farther apart than a large multiple of $h$, then for each of the at least $\rho^l|V|^l$ common completions $\mathbf z$, chosen coordinate by coordinate ($z_a$ a common completion of $x_a$ and $x'_a$, independently across positions), the two labels $(\mathbf x,\mathbf z),(\mathbf x',\mathbf z)$ have values differing by $\sum f(x_a)-\sum f(x'_a)+O(h)$, so one of them carries an index within two of the right one; one of $\mathbf x,\mathbf x'$ does so for half the completions. The lists have size at most $15\rho^{-l}R^{o(1)}$. For the frequency, the uniform probability that $\beta\in L'(\mathbf x)$ is at most $3\rho^{-l}(|U|/|U'|)^l$ times the proportion of $(U\times V)^l$ formed by $G$-tuples carrying an index near $\beta$, and $G$-tuples have probability at least $R^{-l\epsilon}(|U||V|)^{-l}$. So the frequency is at most $R^{-1+o(1)}$, under the uniform law on $U'$ and under the new law of $x$, which is at most $R^{o(1)}/|U'|$ per point.
+\end{proof}
+
+\section{Packets and the row rule}\label{sec:packets}
+
+Throughout this section $h_0>h_1>\cdots>h_n=h$ are meshes, $n$ fixed, and $\lambda\ge4$, $\cU$, $\cJ$ are as in Lemma~\ref{lem:covers}(c).
+
+\begin{definition}\label{def:packet}
+A \emph{packet family} on slots $1,\ldots,n$ with weights $w_1,\ldots,w_n\ge0$ is a family of real labelled variables $P_1,\ldots,P_n$ such that
+\begin{enumerate}[label=\textup{(P\arabic*)}]
+\item the fine bins $(\bin{P_i}h)_i$ form a regular family with weights $w_i$;
+\item $s(\bin{P_i}{h_{i-1}})=o(1)$ for each $i$ \textup{(}$P_i$ is coarsely small at the previous mesh\textup{)};
+\item $a(\bin{P_i}{h_i})\ge w_i-o(1)$ for each $i$ \textup{(}$P_i$ is resolved at its own mesh, in the sense of atoms\textup{)};
+\item each $P_i$ has a diffuse cover and a diffuse double cover at mesh $h$.
+\end{enumerate}
+A \emph{completion} of the family is a label $W$, jointly distributed with the labels of the packets, such that the family $((\bin{P_i}h)_i,W)$ has defect $o(1)$ and
+\begin{equation}\label{eq:completion}
+  \sum_iP_i+g(W)=c'+\sum_{\alpha=1}^qu_\alpha\lambda^{-j_\alpha}+O(h)
+\end{equation}
+for a function $g$, a constant $c'$, a fixed $q$, and pairs $(u_\alpha,j_\alpha)\in\cU\times\cJ$, functions of the labels, whose joint law is at most $R^{o(1)}$ times the uniform law on $(\cU\times\cJ)^q$.
+\end{definition}
+
+A slot may be empty, meaning $P_i=0$ and $w_i=0$. Note that (P3) concerns the maximal atom of $\bin{P_i}{h_i}$, not only its support. All of (P1)--(P4) concern bins and covers at the stated meshes; nothing is assumed about the exact values of $P_i$ inside a fine bin. The labels of the packets may carry more information than their fine bins, and they are kept, because the pairs $(u_\alpha,j_\alpha)$ of a completion are functions of the labels.
+
+\begin{remark}\label{rem:atom}
+A support bound in place of (P3) would not suffice, because it is not stable under restriction. Let $h_1=4^{-R}$, $h=4^{-2R}$, and let $P$ take the values $4^{-j}$, $1\le j\le2R$, uniformly within each half of this range, with total mass $R^{-2}$ on $j\le R$. Then $\bin Ph$ has weight $1$ and $\bin P{h_1}$ has $R+1$ values, but the event $j>R$ has probability $1-R^{-2}$ and lies in a single bin of $\bin P{h_1}$. After restriction to it, $P$ is no longer resolved at $h_1$, and the conclusion of Proposition~\ref{prop:factor} below, which includes the atom bound (P3) for the output entry, fails for the one-slot identity $Y=P$ followed by an empty slot. Condition (P3) excludes this: $a(\bin P{h_1})=o(1)$ here.
+\end{remark}
+
+\begin{lemma}\label{lem:completion}
+\textup{(a)} A completion persists under restriction to large events, under joining packet families on disjoint slots that are sampled independently \textup{(}concatenate the completions and add the sums\textup{)}, and under moving packets into $W$.
+
+\textup{(b)} If a packet family has a completion, then after restriction to a large event every sum $\sum_{i\in I}P_i$ over a fixed set $I$ of slots has a diffuse cover and a diffuse double cover at mesh $h$, on the product of copies of its restricted support.
+\end{lemma}
+
+\begin{proof}
+(a) is immediate from the definitions, since defects and domination factors add under independent joins and restriction changes them by $o(1)$. Moving a packet into $W$ means storing its fine bin $\bin{P_i}h$ in $W$ and adding its lattice location $h\bin{P_i}h$ to $g$, at a cost $O(h)$ in \eqref{eq:completion}; the original labels stay available, and covers pull back along the richer labels without changing frequencies. For (b), Lemma~\ref{lem:covers}(c) with $k=q$ and $k=2q$ gives diffuse exact covers of the right side of \eqref{eq:completion} and of the sum of two independent copies. Move them to the key $((\bin{P_i}h)_i,W)$ by Lemma~\ref{lem:covers}(b); the location of this key is $\sum_iP_i+g(W)$ up to $O(h)$. Group the coordinates in $I$ as $x$ and all others, including $W$, as $z$. The defect hypothesis is the domination required in Lemma~\ref{lem:transfer}, which gives the two covers for $\sum_{i\in I}P_i$ on a large event. Treat the fixed list of sets $I$ one after another; later restrictions preserve earlier covers by Lemma~\ref{lem:covers}(a).
+\end{proof}
+
+\begin{proposition}[factorization]\label{prop:factor}
+Let $(P_i)_{i\le n}$ be a packet family with weights $w_i$ and a completion. Let $Y_1,\ldots,Y_m$, $m$ fixed, be real labelled variables on the same space such that $(\bin{Y_j}h)_j$ is regular with weights $v_j$, $\sum_jv_j=\sum_iw_i$, each $Y_j$ has a diffuse cover at mesh $h$, and
+\begin{equation}\label{eq:factorhyp}
+  Y_1+\cdots+Y_m=c+\sum_{i=1}^nP_i+O(h)
+\end{equation}
+for a constant $c$. Then along a subsequence and on a large event there are constants $c_j,b_i$ and real variables $Z_{ji}$ with
+\begin{equation}\label{eq:array}
+  Y_j=c_j+\sum_iZ_{ji}+O(h),\qquad P_i=b_i+\sum_jZ_{ji}+O(h),
+\end{equation}
+and weights $z_{ji}\ge0$ with row sums $v_j$ and column sums $w_i$, such that: the entries with $z_{ji}>0$ form a regular family with these weights; each such entry has $z_{ji}\ge1$, satisfies \textup{(P2)} and \textup{(P3)} in slot $i$ and has a diffuse cover and double cover; the remaining entries are constant and absorbed in the constants; and for each $j$ the row $(Z_{ji})_i$ is a packet family with a completion.
+\end{proposition}
+
+\begin{proof}
+\emph{Working values.} Put $\tilde Y_j=h\bin{Y_j}h$. Then $0\le Y_j-\tilde Y_j<h$, so \eqref{eq:factorhyp} holds for the $\tilde Y_j$ with a larger constant in $O(h)$: if $C_0h$ bounds the error term in \eqref{eq:factorhyp}, then $|\sum_j\tilde Y_j-c-\sum_iP_i|\le Ch$ with $C=C_0+m$. The variables $\tilde Y_j$ and $\bin{Y_j}h$ determine each other, so the hypotheses on the fine bins hold unchanged for the $\tilde Y_j$, and the covers of the $Y_j$ move to the $\tilde Y_j$ by Lemma~\ref{lem:covers}(b) with $H=h$; no coarser property of $Y_j$ is assumed. Each $\tilde Y_j$ keeps the label of $Y_j$. Until the end of Step~7 we write $Y_j$ for $\tilde Y_j$. Then every $Y_j$ takes values in $h\Z$, every quantity computed from $Y_j$ below, in particular every prefix key, is a function of the single fine bin $\bin{Y_j}h$, and $s$ and $a$ without a mesh are applied only to finite keys and to $h\Z$-valued variables, for which they agree with their values at mesh $h$. The conclusions concern $Y_j$ only up to $O(h)$, so at the end they hold for the original variables.
+
+Write $E_i=c+\sum_{a\le i}P_a$, $L_i=\sum_{a>i}P_a$, $e_i=\sum_{a\le i}w_a$ and $W_*=\sum_iw_i$. Each step below restricts to a large event; restriction preserves all conclusions already obtained (Lemmas~\ref{lem:restrict}(a), \ref{lem:covers}(a), \ref{lem:completion}(a)), and the identities hold pointwise. First restrict so that, by Lemma~\ref{lem:completion}(b), every $L_i$ has a diffuse cover and double cover, and to the good event of Lemma~\ref{lem:decoder} for $(Y_j)$ at mesh $h$ with $c_I=2(C+n)$, so that it applies to every interval of radius $(C+n)h$.
+
+\emph{Step 1: one cut.} Fix $0<i<n$, put $H=h_i$, and let $p_j=(\bin{Y_j}{h_1},\ldots,\bin{Y_j}{h_i})$ be the prefix key of $Y_j$, computed from the working value; it is a function of $\bin{Y_j}h$, and its last entry determines the others up to $2^i$ choices. For $a>i$ we have $h_{a-1}\le H$, so by (P2) the later sum $L_i$ has $R^{o(1)}$ bins at $H$. For $a\le i$ we have $h_a\ge H$, so (P3) gives $a(\bin{P_a}H)\ge w_a-o(1)$. By Lemma~\ref{lem:restrict}(c) we may assume that each $H$-bin of $P_a$ contains $R^{o(1)}$ fine bins; then the early bins $(\bin{P_a}H)_{a\le i}$ are regular with weights $w_a$, because the fine early tuple has $a\ge e_i-o(1)$. They have diffuse covers at $H$ by Lemma~\ref{lem:covers}(b). Partition the prefix keys of each $Y_j$ by the dyadic size of their fibers (the fine bins $\bin{Y_j}h$ over a prefix; the fibers partition the fine bins) and restrict to a tuple of classes of probability $R^{-o(1)}$; let $R^{d_j}$ be the number of prefixes of class $j$ and $R^{b_j}$ the largest fiber size there, and use the full fibers. Then $v_j-o(1)\le d_j+b_j\le v_j+o(1)$, and counting $\prod_jR^{b_j}$ fine tuples over a prefix tuple against the fine atom bound shows that $(p_j)_j$ is regular with weights $d_j$. The prefixes have diffuse covers at $H$ by Lemma~\ref{lem:covers}(b).
+
+For a fixed prefix tuple, $\sum_jHp_j^{(i)}=E_i+L_i+O(H)$, so $E_i$ is known to $O(H)$ up to $R^{o(1)}$ choices of the bin of $L_i$; for each such choice Lemma~\ref{lem:decoder} for the early bins leaves $O(1)$ early $H$-tuples, each with $R^{o(1)}$ fine lifts. Thus a prefix tuple has boundedly many early $H$-tuples per late bin, and $R^{o(1)}$ in all. Conversely a fine early tuple fixes $E_i$ to within $ih$, hence $\sum_jHp_j^{(i)}$ to $O(H)$ up to $R^{o(1)}$ choices of the bin of $L_i$, and for each such choice Lemma~\ref{lem:decoder} for the last prefix bins $\bin{Y_j}H$, each of which has at most $2^i$ histories, leaves $O(1)$ prefix tuples. Thus a fine early tuple has boundedly many prefix tuples per late bin, and $R^{o(1)}$ in all. We restrict to the intersection of the good events of these two applications of Lemma~\ref{lem:decoder}. By Lemma~\ref{lem:restrict}(d),
+\begin{equation}\label{eq:cutdims}
+  \sum_jd_j=e_i+o(1),\qquad \sum_jb_j=W_*-e_i+o(1).
+\end{equation}
+For each prefix tuple $p$ keep one most probable compatible fine early tuple $\eta(p)$; this costs a factor $R^{-o(1)}$, and with $E(p)=c+h\sum_{a\le i}\eta(p)_a$ it gives $0\le E_i-E(p)<ih$, so $E_i$ is a function of the prefix tuple to within $ih$. Finally discard late tuples $\xi=(\bin{P_a}h)_{a>i}$ of probability below $R^{-(W_*-e_i)-\epsilon}$ under the law $\mu_{\rm late}$ at the start of this step, and then, under the law after that discarding, fine $Y$-tuples of probability below $R^{-W_*-\epsilon}$. Let $\cE$ be the set of fine $Y$-tuples that remain. It lies in the box $\prod_j\Phi_j$, where $\Phi_j$ is the union of the full fibers over the prefixes of the selected class of $Y_j$; the box has size $R^{W_*+o(1)}$, and $\cE$ has $R^{W_*-o(1)}$ elements, so the density of $\cE$ in the box is $\alpha\ge R^{-o(1)}$.
+
+\emph{Step 2: conditional domination.} Assign to each $y\in\cE$ one late tuple $\xi(y)$ occurring with it; no lower bound on the probability of this pairing is needed. For fixed prefixes $p$ and late tuple $\xi$, the tuples $y\in\cE$ over $p$ with $\xi(y)=\xi$ have $\sum_jY_j$ within $(C+n)h$ of $E(p)+L(\xi)$, where $L(\xi)=h\sum_{a>i}\xi_a$ satisfies $0\le L_i-L(\xi)<(n-i)h$. This is a fixed interval of radius $(C+n)h$, so there are $O(1)$ of them by the decoder for $(Y_j)$. Hence, if the entries $y_j$ are drawn independently and uniformly from the fibers over $p_j$,
+\begin{equation}\label{eq:condsub}
+  \Prob(y\in\cE,\ \xi(y)=\xi\mid p)\le R^{-(W_*-e_i)+o(1)}\le R^{o(1)}\mu_{\rm late}(\xi),
+\end{equation}
+the last step by the trimming of late tuples. This is a bound on a subprobability, with the goodness indicator included; we never divide by the probability that $y\in\cE$.
+
+\emph{Step 3: three-level grid.} For each $j$ draw three independent uniform points $y_j^1,y_j^2,y_j^3$ of the box coordinate $j$, with replacement. The levels $1,2,3$ are the indices of the draws; two levels may carry the same point, and such repetitions are not removed. Doing this one coordinate at a time and using convexity, all $3^m$ corner tuples lie in $\cE$ with probability at least $\alpha^{3^m}$. Choose two levels in each coordinate; this gives a two-level subbox, and two of its corners are \emph{complementary} if they differ in every coordinate. For two complementary pairs $(y^{\epsilon},y^{\bar\epsilon})$ and $(y^{\epsilon'},y^{\bar\epsilon'})$ of one subbox the totals $\sum_j(y_j^{\epsilon_j}+y_j^{\bar\epsilon_j})$ agree exactly, so by \eqref{eq:factorhyp}
+\[
+  \bigl[E(p^\epsilon)+E(p^{\bar\epsilon})\bigr]-\bigl[E(p^{\epsilon'})+E(p^{\bar\epsilon'})\bigr]
+  =-\bigl[L(\xi^\epsilon)+L(\xi^{\bar\epsilon})\bigr]+\bigl[L(\xi^{\epsilon'})+L(\xi^{\bar\epsilon'})\bigr]+O(h).
+\]
+The left side is a function of the sampled prefixes. Condition on all prefixes. Complementary corners use disjoint draws, which are independent given the prefixes, so by \eqref{eq:condsub} the pair $(\xi^\epsilon,\xi^{\bar\epsilon})$ on the event that both corners lie in $\cE$ is a subprobability bounded by $R^{o(1)}\mu_{\rm late}^{\otimes2}$. Before using this domination, move the double cover of $L_i$, which may use labels richer than $\xi$, by Lemma~\ref{lem:covers}(b) to the key $(\xi,\xi')$ of two independent copies of the late fine tuple under $\mu_{\rm late}$, with location $L(\xi)+L(\xi')$, which is within $2(n-i)h$ of the sum of the two lifted copies of $L_i$. The moved double cover is diffuse under $\mu_{\rm late}^{\otimes2}$ and is defined on the whole product of supports, so it applies to the pairs $(\xi^\epsilon,\xi^{\bar\epsilon})$ although these need not occur together in one realization. If the left side exceeds a large multiple of $h$, the distance between the two double sums $L(\xi^\epsilon)+L(\xi^{\bar\epsilon})$ and $L(\xi^{\epsilon'})+L(\xi^{\bar\epsilon'})$ lies in $O(1)$ prescribed bins, so one of the two pairs carries a prescribed index on the moved double cover; this has probability $R^{-1+o(1)}$. Different complementary pairs need not be independent, so we bound each pair separately and take a union bound over the fixed menu of comparisons. The loss $R^{-1+o(1)}$ is uniform in the prefixes, and the probability that all corners lie in $\cE$ and all comparisons hold to $O(h)$ is at least $\alpha^{3^m}/2$.
+
+\emph{Step 4: additivity.} On such a grid fix $j$ and two levels $1,2$ of coordinate $j$. If $\sigma,\sigma'$ are settings of the other coordinates that differ in every coordinate, comparing the complementary pairs $\{(1,\sigma),(2,\sigma')\}$ and $\{(2,\sigma),(1,\sigma')\}$ shows that $E(2,\sigma)-E(1,\sigma)=E(2,\sigma')-E(1,\sigma')+O(h)$. For arbitrary $\sigma,\sigma'$ there is a third setting differing from both in every coordinate, because there are three levels. So the change of $E$ caused by replacing $y_j^1$ by $y_j^2$ does not depend on the other coordinates up to $O(h)$. Telescoping from the all-$1$ corner to the all-$2$ corner, one coordinate at a time, gives $E(p^2)=E(p^1)+\sum_j\delta_j+O(h)$ with $\delta_j=E(p_j^2,p_{-j}^3)-E(p_j^1,p_{-j}^3)$, the increment at the all-$3$ setting of the coordinates other than $j$, arguments in their original positions. At the switch of coordinate $j$ the other coordinates use only levels $1$ and $2$, so the all-$3$ setting differs from the current one in every coordinate and a single comparison of complementary pairs gives each increment. Fix the levels $1$ and $3$ by averaging. Then for a set of level-$2$ tuples of uniform box measure at least $\alpha^{3^m}/2$,
+\begin{equation}\label{eq:additive}
+  E_i(p)=\sum_jA_{ji}(p_j)+O(h),
+\end{equation}
+with functions $A_{ji}$ of the individual prefixes (the constant $E(p^1)$ is put into $A_{1i}$). Since retained $Y$-tuples have probability at least $R^{-W_*-\epsilon}$ and the box has $R^{W_*+o(1)}$ cells, this set is a large event for the current law; restrict to it. Replacing each $A_{ji}$ by $h\floor{A_{ji}/h}$ changes \eqref{eq:additive} by at most $mh$, so we may assume that every $A_{ji}$ takes values in $h\Z$.
+
+\emph{Step 5: suffixes.} Put $B_{ji}=Y_j-A_{ji}(p_j)$. It takes values in $h\Z$, it is a function of $\bin{Y_j}h$, and $\sum_jB_{ji}=L_i+O(h)$ by \eqref{eq:factorhyp} and \eqref{eq:additive}. Apply Lemma~\ref{lem:restrict}(b) to $(\bin{Y_j}h)_j$ with the two lists of maps $\bin{Y_j}h\mapsto B_{ji}$ and $\bin{Y_j}h\mapsto\bin{B_{ji}}H$, restrict to the resulting large event, on which $(B_{ji})_j$ and $(\bin{B_{ji}}H)_j$ have defect $o(1)$, and pass to a subsequence on which both families are regular.
+
+(a) \emph{Coarse support.} Put $\beta_j=\bin{B_{ji}}H$. For $a>i$ the packet $P_a$ has $R^{o(1)}$ bins at $h_{a-1}\le H$ by (P2), hence at $H$, so $L_i$ has $R^{o(1)}$ bins at $H$. As $\sum_jH\beta_j=L_i+O(H)$, each value of $(\beta_k)_{k\ne j}$ occurs with at most $R^{o(1)}$ values of $\beta_j$. So the support of $(\beta_k)_k$ has at most $R^{o(1)}\prod_{k\ne j}|\supp\beta_k|$ elements, while defect $o(1)$ gives it at least $R^{a((\beta_k)_k)}\ge R^{-o(1)}\prod_k|\supp\beta_k|$ elements. Hence $s(\bin{B_{ji}}{h_i})=o(1)$ for each $j$.
+
+(b) \emph{Covers.} By the first restriction, $L_i$ has a diffuse cover and double cover at mesh $h$. Pull them back to the joint label of the packets and the key $\kappa=(B_{ji})_j$, which does not change frequencies, and move them to $\kappa$ with location $\sum_jB_{ji}=L_i+O(h)$ by Lemma~\ref{lem:covers}(b) with $H=h$. For fixed $j$ apply Lemma~\ref{lem:transfer} with $\kappa=(x,z)$, $x=B_{ji}$ and $z=(B_{ki})_{k\ne j}$. Its domination hypothesis holds because $(B_{ki})_k$ has defect $o(1)$ and $z$ has at most $\prod_{k\ne j}|\supp B_{ki}|$ values. So on a large event $B_{ji}$ has a diffuse cover and double cover at mesh $h$. Treat $j=1,\ldots,m$ in turn.
+
+(c) \emph{Lower bound.} The pair $(p_j,B_{ji})$ determines $Y_j=A_{ji}(p_j)+B_{ji}$. Since $a(Y_j)\ge v_j-o(1)$ and $p_j$ has at most $R^{d_j}$ values, $R^{v_j-o(1)}\le|\supp Y_j|\le R^{d_j}|\supp B_{ji}|$, so $s(B_{ji})\ge v_j-d_j-o(1)$. The same argument applies after every later restriction to a large event.
+
+(d) \emph{Upper bound.} Lemma~\ref{lem:decoder} applies at mesh $h$ to $(B_{ji})_j$, which has defect $o(1)$ and diffuse covers by (b); restrict to its good set. Every $B$-tuple that occurs does so together with some late fine tuple $\xi=(\bin{P_a}h)_{a>i}$, and then $\sum_jB_{ji}$ lies within $O(h)$ of $\sum_{a>i}h\bin{P_a}h$. So each $\xi$ admits at most $K_1$ tuples $(B_{ji})_j$. By (P1) there are at most $R^{W_*-e_i+o(1)}$ late fine tuples, and with defect $o(1)$ we get $\sum_js(B_{ji})\le a((B_{ji})_j)+o(1)\le s((B_{ji})_j)+o(1)\le W_*-e_i+o(1)$.
+
+(e) By (c), (d), \eqref{eq:cutdims} and $\sum_jv_j=W_*$,
+\begin{equation}\label{eq:suffix}
+  s(B_{ji})=v_j-d_j+o(1)\qquad\text{for each }j,
+\end{equation}
+and \eqref{eq:suffix} persists under later restrictions to large events: the upper bound because supports only shrink, the lower bound by (c).
+
+\emph{Step 6: increments.} Carry out Steps 1--5 for $i=1,\ldots,n-1$ in turn, and write $p_{ji},d_{ji},A_{ji},B_{ji}$ for the data at cut $i$. Put $p_{j0}=\emptyset$, $A_{j0}=0$, $d_{j0}=0$, $B_{j0}=Y_j$, and let $p_{jn}=(\bin{Y_j}{h_1},\ldots,\bin{Y_j}{h_n})$, $A_{jn}(p_{jn})=Y_j$, $d_{jn}=v_j$, $B_{jn}=0$. This is legitimate because $h_n=h$ and $Y_j\in h\Z$, so the last entry of $p_{jn}$ determines $Y_j$, and $(p_{jn})_j$ is regular with weights $v_j$. With these conventions \eqref{eq:suffix} also holds for $i=0$ and $i=n$. All prefix keys of $Y_j$ are computed from the same value $Y_j$, so $p_{j,i-1}$ is an initial segment of $p_{ji}$, and
+\[
+  Z_{ji}=A_{ji}(p_{ji})-A_{j,i-1}(p_{j,i-1})
+\]
+is an $h\Z$-valued function of $p_{ji}$ with $B_{j,i-1}=Z_{ji}+B_{ji}$.
+
+\emph{Coarse bounds.} By Lemma~\ref{lem:restrict}(b) the family $(\bin{Y_j}{h_0})_j$ has defect $o(1)$ on a large event, and $\sum_jY_j=c+\sum_iP_i+O(h)$ has $R^{o(1)}$ bins at $h_0$ by (P2). The argument of Step~5(a) gives $s(\bin{Y_j}{h_0})=o(1)$. With Step~5(a), for $1\le i\le n$ both $B_{j,i-1}$ and $B_{ji}$ have $R^{o(1)}$ bins at $h_{i-1}$, since an $h_i$-bin meets at most two $h_{i-1}$-bins. Hence $Z_{ji}=B_{j,i-1}-B_{ji}$ satisfies (P2) in slot $i$.
+
+\emph{Pairs.} For $1\le i\le n-1$ the pair $(p_{ji},B_{ji})$ determines $Y_j$ and is a function of it, so its maximal atom is at most $R^{-v_j+o(1)}$, while the product of its marginal supports is at most $R^{d_{ji}+(v_j-d_{ji})+o(1)}$ by Steps~1 and~5. So the pair has defect $o(1)$, and by Lemma~\ref{lem:restrict}(b) with the maps $p\mapsto Z_{ji}$ and the identity, the pair $(Z_{ji},B_{ji})$ has defect $o(1)$ on a large event. (Regularity of $Z_{ji}$ and $B_{ji}$ separately would not suffice for the next step.) All pairs are treated in a finite sequence of restrictions.
+
+\emph{Supports of the increments.} For $1\le i\le n-1$ apply Lemma~\ref{lem:decoder} at mesh $h$ to $(Z_{ji},B_{ji})$, with $B_{ji}$ diffuse by Step~5(b) and $Z_{ji}$ the exceptional coordinate, and restrict to its good set. Each value of $Z_{ji}+B_{ji}=B_{j,i-1}$ then comes from at most $K_1$ pairs, and defect $o(1)$ gives $s(Z_{ji})+s(B_{ji})\le s(B_{j,i-1})+o(1)$. By \eqref{eq:suffix} at the cuts $i$ and $i-1$, $s(Z_{ji})\le d_{ji}-d_{j,i-1}+o(1)$. For $i=n$ we have $Z_{jn}=B_{j,n-1}$, and the same bound is \eqref{eq:suffix}. Pass to a subsequence along which all $d_{ji}$ converge. The limits $z_{ji}$ of $d_{ji}-d_{j,i-1}$ are nonnegative, since $s\ge0$.
+
+\emph{Atoms.} Fix $1\le i\le n$ and a value $\zeta$ of $\bin{Z_{ji}}{h_i}$. For each value $p$ of $p_{j,i-1}$ the number $A_{j,i-1}(p)$ is fixed, and $\bin{B_{ji}}{h_i}$ has $R^{o(1)}$ values (one if $i=n$). Each choice places $Y_j=A_{j,i-1}(p)+Z_{ji}+B_{ji}$ in an interval of length $2h_i$, which meets at most three $h_i$-bins, and appending such a bin to $p$ gives $p_{ji}$. So at most $3R^{o(1)}|\supp p_{j,i-1}|$ values of $p_{ji}$ are compatible with $\zeta$. By the regularity of $(p_{ji})_j$ from Step~1, which survives later restrictions,
+\[
+  \Prob(\bin{Z_{ji}}{h_i}=\zeta)\le3R^{o(1)}|\supp p_{j,i-1}|\max_u\Prob(p_{ji}=u)\le R^{-(d_{ji}-d_{j,i-1})+o(1)},
+\]
+which is (P3) with weight $z_{ji}$. No conditional atom bound given the old prefix is used; for $i=1$ the old prefix is empty.
+
+\emph{The array.} The row sums of the $z_{ji}$ telescope to $d_{jn}-d_{j0}=v_j$, and by \eqref{eq:cutdims} the column sums are $\lim(\sum_jd_{ji}-\sum_jd_{j,i-1})=e_i-e_{i-1}=w_i$. The array determines every $Y_j=\sum_iZ_{ji}$, so its joint atom is at most $R^{-W_*+o(1)}$, while $\sum_{j,i}s(Z_{ji})\le W_*+o(1)$; hence the array is regular with weights $z_{ji}$. By \eqref{eq:additive} at consecutive cuts, $\sum_jZ_{ji}=E_i-E_{i-1}+O(h)=P_i+O(h)$ for $2\le i\le n-1$. Also $\sum_jZ_{j1}=c+P_1+O(h)$, and $\sum_jZ_{jn}=\sum_jY_j-E_{n-1}+O(h)=P_n+O(h)$ if $n\ge2$. This is \eqref{eq:array}.
+
+\emph{Step 7: covers, integrality, completions.} Transfer the cover and double cover of $P_i$ to each entry of column $i$ as in Step~5(b): pull them back to the joint label, move them to the key $(Z_{ji})_j$ with location the column sum $\sum_jZ_{ji}$ plus its deterministic offset ($-c$ in column one, $0$ in the other columns), which is within $O(h)$ of $P_i$, and apply Lemma~\ref{lem:transfer} to each entry, using the defect $o(1)$ of the column. By Lemma~\ref{lem:covers}(d) every entry has limiting weight $0$ or at least $1$; fix the entries of weight $0$ jointly (each has $O(1)$ values up to $O(h)$ on a large event) and absorb them into the constants. The column sums determine each fine bin $\bin{P_i}h$ up to $O(1)$ choices, so the array together with $W$ determines the packet bins and $W$ up to $O(1)$ choices. With the support bound for the array, this shows that the family consisting of the array and $W$ has defect $o(1)$. For row $j$, take as its completion the other rows together with $W$. The entries keep the original labels, so the pairs $(u_\alpha,j_\alpha)$ are still functions of the labels, and by \eqref{eq:completion} and \eqref{eq:array}, $\sum_iZ_{ji}$ plus a function of this label equals a constant plus the same shifted terms up to $O(h)$. Finally, the original $Y_j$ differ from the working values by less than $h$, so \eqref{eq:array} holds for them.
+\end{proof}
+
+\subsection{Rows}
+Fix $B>0$ and a finite set $S\subset\R$ with $|S|\le R^{B+o(1)}$ and an exact cover in which every index lies on the lists of at most $R^{B-1+o(1)}$ points of $S$.
+
+\begin{definition}\label{def:row}
+A \emph{row} on a set $I$ of slots is a packet family $(P_i)_{i\in I}$ (other slots empty) with positive weights summing to $B$ and with a completion, together with an $S$-valued variable $Y$, regular of weight $B$ at mesh $h$, and a constant $c$ such that $Y=c+\sum_{i\in I}P_i+O(h)$. Its \emph{length} is $|I|$.
+\end{definition}
+
+The variable $Y$ of a row is the $S$-valued variable itself, not the working value $h\bin Yh$ used inside the proof of Proposition~\ref{prop:factor}, which need not lie in $S$.
+
+By Lemma~\ref{lem:covers}(d) every packet of a row has weight at least $1$, so a row has length at most $\floor B$.
+
+\begin{proposition}[row rule]\label{prop:rowrule}
+Let rows on pairwise disjoint slot sets be sampled independently, and let $U$ be a set of their slots with $\sum_{i\in U}w_i=mB$. Suppose that on a large event there are $S$-valued variables $y_1,\ldots,y_m$, chosen in any way as functions of the sample, and a constant $c$ with
+\[
+  y_1+\cdots+y_m=c+\sum_{i\in U}P_i+O(h).
+\]
+Then along a subsequence and on a large subevent there are rows $(y_j;(Z_{ji})_{i\in I_j})$, $1\le j\le m$, with $I_j\subset U$, constants $b_i$ with $P_i=b_i+\sum_jZ_{ji}+O(h)$ for $i\in U$, and every $i\in U$ lies in some $I_j$. If every $i\in U$ lies in exactly one $I_j$, then $y_j=c_j+\sum_{i\in I_j}P_i+O(h)$ for constants $c_j$.
+\end{proposition}
+
+\begin{proof}
+Join the rows into one packet family on all slots, keeping the full chain of meshes, putting the packets of slots outside $U$ into the completion (Lemma~\ref{lem:completion}(a)) and treating those slots as empty. Restrict to the given large event and add $y_1,\ldots,y_m$ to the labels. Restrict to the good event of Lemma~\ref{lem:decoder} for $(P_i)_{i\in U}$ at mesh $h$. For a fixed tuple $(s_1,\ldots,s_m)$ of fine bins, $\{\bin{y_j}h=s_j\ \forall j\}$ confines $\sum_{i\in U}P_i$ to an interval of length $O(h)$, so it has probability at most $R^{-mB+o(1)}$. As each $y_j$ has at most $|S|=R^{B+o(1)}$ values, summing over the other coordinates shows that $(\bin{y_j}h)_j$ is regular with weights $B$. The cover of $S$ gives each $y_j$ the frequency bound $R^{B-1+o(1)}\cdot R^{-B+o(1)}$, so each $y_j$ has a diffuse cover. Proposition~\ref{prop:factor} applies. Each output row has weight $B$ and is a row with the original witness $y_j\in S$ as its variable $Y$; the identity $y_j=c_j+\sum_iZ_{ji}+O(h)$ of \eqref{eq:array} holds for $y_j$ itself. A slot $i\in U$ has $w_i\ge1>0$, so some entry of column $i$ is nonconstant. If that entry is unique, $Z_{ji}=P_i-b_i+O(h)$ up to absorbed constants, and substituting into the row identity gives the last assertion.
+\end{proof}
+
+\section{A matching bound for nilpotent forms}\label{sec:matching}
+
+Let $K$ be a field, $V$ a finite set and $A_V=K[z_v:v\in V]/(z_v^2:v\in V)$. A homogeneous $f\in A_V$ of degree $k$ is a weighting of the $k$-subsets of $V$; for $W\subset V$ let $f|_W$ delete the terms meeting $V\setminus W$. For $v\in V$ let $f_v\in A_{V\setminus\{v\}}$ be the coefficient of $z_v$, so $f=z_vf_v+f|_{V\setminus\{v\}}$. Since $z_v^2=0$, $(gh)_v=g_v\,h|_{V\setminus\{v\}}+g|_{V\setminus\{v\}}\,h_v$. The coefficient of $z_{v_1}\cdots z_{v_{dk}}$ in $f^d$ is the \emph{ordered shuffle sum} $\sum\prod_{t=1}^df(I_t)$ over ordered partitions of $\{v_1,\ldots,v_{dk}\}$ into $k$-sets $I_1,\ldots,I_d$.
+
+\begin{lemma}\label{lem:identity}
+Let $f\in A_V$ be homogeneous with $f^d=0$, where $\operatorname{char}K=0$ or $\operatorname{char}K>d$. For $1\le r\le d$ and distinct $v_1,\ldots,v_{2r-1}\in V$,
+\[
+  f^{d-r}f_{v_1}\cdots f_{v_{2r-1}}=0\qquad\text{in }A_{V\setminus\{v_1,\ldots,v_{2r-1}\}}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $r=1$ take the coefficient of $z_{v_1}$ in $f^d=0$: $df^{d-1}f_{v_1}=0$. Suppose the claim holds for some $r<d$ and let $I=\{v_1,\ldots,v_{2r-1}\}$ and $y,z\notin I$ be distinct. Taking the coefficient of $z_y$ in the identity for $I$ gives
+\[
+  (d-r)f^{d-r-1}f_y\prod_af_{v_a}+f^{d-r}\sum_a(f_{v_a})_y\prod_{b\ne a}f_{v_b}=0
+\]
+on $V\setminus(I\cup\{y\})$. Multiply by $f_z$ and restrict all factors to $V\setminus(I\cup\{y,z\})$. The term with index $a$ contains $f^{d-r}f_z\prod_{b\ne a}f_{v_b}$, which vanishes by the identity for the $2r-1$ indices $(I\setminus\{v_a\})\cup\{z\}$. What remains is $(d-r)f^{d-r-1}f_yf_z\prod_af_{v_a}=0$, and $d-r$ is invertible.
+\end{proof}
+
+\begin{lemma}\label{lem:dense}
+Define $M(0,d,u)=1$ and, for $k\ge1$, $M(k,d,u)=\ceil{2m+4d\binom m{k-1}/u+2k}$ with $m=M(k-1,2d-1,u/2)$. Let $0<u\le1$, $\operatorname{char}K=0$ or $\operatorname{char}K>1+2^k(d-1)$, and let $f\in A_V$ be homogeneous of degree $k$ with $|V|=n\ge M(k,d,u)$. If at least the fraction $u$ of the $k$-subsets have nonzero coefficient, then $f^d\ne0$.
+\end{lemma}
+
+\begin{proof}
+For $k=0$, $f$ is a nonzero constant. Let $k\ge1$ and suppose $f^d=0$. Choose a uniform $m$-set $S\subset V$ and a uniform $x\notin S$. A uniform $(k-1)$-subset $T\subset S$ makes $\{x\}\cup T$ a uniform $k$-set, so the expected nonzero density of $f_x|_S$ is at least $u$. Fix $S$ achieving this; then at least $(n-m)u/2$ points $x\notin S$ have $f_x|_S$ of density at least $u/2$. Their coefficient vectors lie in a space of dimension $\binom m{k-1}$. Remove a basis of the span of the remaining vectors $2d-1$ times. As $(n-m)u/2\ge2d\binom m{k-1}$, a point $x_0$ remains, and $f_{x_0}|_S$ lies in the span of each removed basis. Expanding $(f_{x_0}|_S)^{2d-1}$ through these $2d-1$ disjoint bases writes it as a combination of products $f_{x_1}\cdots f_{x_{2d-1}}|_S$ with distinct $x_t\notin S$, each zero by Lemma~\ref{lem:identity} with $r=d$. But $f_{x_0}|_S$ has degree $k-1$, density at least $u/2$ on $m=M(k-1,2d-1,u/2)$ points, and the characteristic bound for $(k-1,2d-1)$ is $1+2^{k-1}(2d-2)=1+2^k(d-1)$, the same number, so the induction preserves it; by induction its $(2d-1)$-th power is nonzero, a contradiction.
+\end{proof}
+
+The recurrence gives $M(k,d,u)\ge dk$ and shows that $M$ is nonincreasing in $u$. Put $\beta(k,d,u)=u/\bigl(2\binom{M(k,d,u/2)}{dk}\bigr)$, which is nondecreasing in $u$.
+
+\begin{lemma}\label{lem:probform}
+Let $\phi$ be a symmetric $K$-valued function of $k$ independent samples of a law, nonzero with probability at least $u$. Then the ordered shuffle sum of $\phi$ on $dk$ independent samples is nonzero with probability at least $\beta(k,d,u)$, if the characteristic is as in Lemma~\ref{lem:dense}.
+\end{lemma}
+
+\begin{proof}
+Take $M=M(k,d,u/2)$ samples and $f=\sum_I\phi(\omega_I)z_I$ over $k$-sets of indices. Independent samples may coincide as values, but the indices are distinct, so the $z_I$ are distinct variables. Its expected nonzero density is at least $u$, so it is at least $u/2$ with probability at least $u/2$, and then $f^d\ne0$ by Lemma~\ref{lem:dense}, so some $dk$-set of indices has nonzero shuffle sum. A union bound over the $\binom M{dk}$ sets proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:matching}
+For integers $k\ge1$, $d\ge2$ there is $C_{k,d}$ such that if $\operatorname{char}K=0$ or $\operatorname{char}K>1+2^k(d-1)$, and $f\in A_V$ is homogeneous of degree $k$ with more than $C_{k,d}$ pairwise disjoint $k$-sets of nonzero coefficient, then $f^d\ne0$.
+\end{proposition}
+
+\begin{proof}
+Let the $n$ disjoint $k$-sets be blocks with labelled positions, and suppose $f^d=0$. A random \emph{vertex} is a uniform block together with an independent uniform nonempty set of its positions. For $s$ independent vertices let $G_s$ be the coefficient of the union of their position sets if the blocks are distinct and the union has $k$ elements, and $0$ otherwise; $G_s$ is symmetric. Let $u_s=\Prob(G_s\ne0)$, so $u_1\ge2^{-k}$ and $u_s=0$ for $s>k$. Put $C'=(dk+1)^2+d^{dk}2^{2dk^2}$. We claim that for $s\le k$ with $u_s>0$ (the function $\beta$ is defined only for positive $u$)
+\begin{equation}\label{eq:matchstep}
+  \beta(s,d,u_s)\le C'/n+C'\max_{s<j\le dk}u_j.
+\end{equation}
+Draw $ds$ vertices. Their blocks collide with probability at most $(dk)^2/n$. Otherwise a nonzero shuffle sum of $G_s$ requires the union $\Omega$ of all position sets to have $dk$ elements, and the shuffle sum of $G_s$ consists of the terms of the vanishing coefficient of $z_\Omega$ in $f^d$ whose parts are unions of the position sets of exactly $s$ vertices each. So some other ordered partition of $\Omega$ into $k$-sets has nonzero product. In it either a position set is split, or the parts receive unequal numbers of vertices; in both cases some part meets $j>s$ of the vertices, $j\le dk$. Condition on the position sets. There are at most $d^{dk}$ assignments of positions to parts and $d$ choices of part, and for given subsets $\sigma_1,\ldots,\sigma_j$ of the positions of $j$ vertices with independent uniform blocks, the event that their blocks are distinct and the coefficient of their union is nonzero has probability at most $u_j/\Prob(\text{subsets}=\sigma)=(2^k-1)^ju_j$. This bounds a joint event; we never divide by the probability that no blocks collide. This proves \eqref{eq:matchstep}.
+
+Put $v_1=2^{-k}$ and $v_{s+1}=\min(v_s,\beta(s,d,v_s)/(3C'))$ for $s\le k$, and $C_{k,d}=\ceil{1/v_{k+1}}$. If $n>C_{k,d}$ and $u_s\ge v_s$ for some $s\le k$, then $\beta(s,d,u_s)\ge\beta(s,d,v_s)\ge3C'v_{k+1}>3C'/n$, so \eqref{eq:matchstep} gives $j>s$ with $u_j\ge\beta(s,d,v_s)/(2C')\ge v_j$, and $j\le k$ since $u_j>0$. Starting from $s=1$ this produces an infinite increasing sequence in $\{1,\ldots,k\}$, which is impossible.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:finite}}\label{sec:finite}
+
+\subsection{A minimal exponent}\label{ss:minimal}
+Fix $d\ge2$ and $A_0$, and suppose Theorem~\ref{thm:finite} fails. Let $R_1=R_1(d)$ be the least integer with $d\,4^{-100R_1}<1$. Call an \emph{instance} a tuple $(R,\lambda,\F,P,f)$ with $R\ge R_1$ satisfying the hypotheses of Theorem~\ref{thm:finite}, with $\operatorname{char}\F$ counted as $\infty$ when it is $0$. Every instance has $Q\ge1$: if $f$ were constant, equal to $\gamma$, then $P(F)=P(\gamma)e_0$ on $[d\lambda^{-100R},\infty)$ since $F^{\st k}=\gamma^ke_{k\lambda^{-100R}}$; as $d\lambda^{-100R}<1$, the step $P(F)$ equals $P(\gamma)\ne0$ on $[1,\lambda^4]$, whose length exceeds $\lambda^{-50R}$, contradicting \eqref{eq:hyp}. (Without the condition $R\ge R_1$ this fails: for $\lambda=4$, $R=1$, $d=4^{105}$, $P=X^d-X+1$ over $\R$ and $f\equiv1$, the step $P(F)$ is nonzero on $[0,\lambda^4]$ only on $[0,4^{-100})$. The condition is harmless, since only $R\to\infty$ matters below.) Let $A$ be the infimum, over all sequences of instances with $R\to\infty$ and $\operatorname{char}\F\to\infty$, of $\liminf\log Q/\log R$. The failure of the theorem gives $A\le A_0$. Choosing for each $j$ an instance with $R\ge j$, $\operatorname{char}\F\ge j$ and $\log Q/\log R\le A+1/j$, we obtain a sequence with
+\[
+  Q=R^{A+o(1)},
+\]
+and every sequence of instances with $R\to\infty$ and characteristic tending to infinity has $\liminf\log Q/\log R\ge A$. Put $B=A+1$. We work along this sequence and its subsequences. Let $\cU$ be the set of jump locations of $f$ in $[1,\lambda)$ together with $1$, and $\cJ$ the integers in $[-4,100R]$. Every jump of $F$ in $(0,\lambda^4]$ is $u\lambda^{-j}$ with $(u,j)\in\cU\times\cJ$ (the exponent $-4$ occurs for a jump at $\lambda^4$ itself, where $u=1$); let $\cJ_F$ be the list of these jumps, with their masses. Then $|\cU|\le Q+1=R^{B-1+o(1)}$ and $|\cJ_F|\le R^{B+o(1)}$.
+
+\begin{lemma}\label{lem:groups}
+Let $D_1=\floor{R/(\log R)^2}$. There are $R^{A-o(1)}$ disjoint sets of jumps of $f$ in $[\lambda^{-2},1]$, called groups, each with nonzero total mass and at most $R^{o(1)}$ jumps, such that each group is separated from all other jumps of $f$ by at least $\lambda^{-D_1-2}$.
+\end{lemma}
+
+\begin{proof}
+A longest run of constancy of $f$ in $[1,\lambda)$ has length at least $(\lambda-1)/(Q+1)$. Let $z$ be its midpoint and use the period $[z,\lambda z)$. Call a run long if its length is at least $\lambda^{-D_1}$; both pieces of the chosen run at the ends of $[z,\lambda z)$ are long. Let $f'$ be the $\lambda$-periodic step that on $[z,\lambda z)$ equals, at each point, the value of the last long run beginning at or before it. Its jumps are the transitions between consecutive long runs with different values, so the jumps of $f$ between two such runs form a group with nonzero total, separated from other jumps by long runs. On each period $\lambda^s[z,\lambda z)$ the functions $f$ and $f'$ differ on length at most $(Q+1)\lambda^{s+1-D_1}$. With $R'=\floor{D_1/200}$ and $F'$ the cutoff of $f'$ at $\lambda^{-100R'}$, we get $\len{F-F'}{\lambda^4}\le\lambda^{-100R'}+O(Q\lambda^{5-D_1})$, and both have $R^{O(1)}$ jumps in $[0,\lambda^4]$. By \eqref{eq:perturb},
+\[
+  \len{P(F')}{\lambda^4}\le\lambda^{-50R}+R^{O(1)}\bigl(\lambda^{-100R'}+\lambda^{5-D_1}\bigr)\le\lambda^{-50R'}
+\]
+for large $R$, because $\lambda^{50R'}\ge4^{50R'}$ grows faster than every power of $R$. So $(R',\lambda,\F,P,f')$ are instances for large $R$ (in particular $R'\ge R_1$). The number of jumps of $f'$ per period is the same on the rotated period $[z,\lambda z)$, and each such jump comes from exactly one group. As $R'\to\infty$ and $\log R'/\log R\to1$, minimality gives $R'^{A-o(1)}=R^{A-o(1)}$ groups. The groups together have at most $O(Q+1)$ jumps, so at least half of them have at most $R^{o(1)}$ jumps. They lie in $[1,\lambda^2)$; dilating by $\lambda^{-2}$ moves them into $[\lambda^{-2},1]$ with separation $\lambda^{-D_1-2}$.
+\end{proof}
+
+\subsection{Starting rows}\label{ss:start}
+Fix an integer $n$ (chosen in \S\ref{ss:batch}) and $K_0>100(d+1)(B+2)$. Choose disjoint integer intervals $I_1<\cdots<I_n$ in $[R/4,R/2]$, with lengths and gaps between them at least a fixed multiple of $R$ depending on $n$. For a group $\Gamma$ of Lemma~\ref{lem:groups} and $j\in I_i$ consider the scaled group $\lambda^{-j}\Gamma$, a set of jumps of $F$ in $[\lambda^{-j-2},\lambda^{-j}]$, which lies in the interior of $(\lambda^{-100R},\lambda^4)$. For $T\in[3R,4R]$ and $h=\lambda^{-T}$ call $(\Gamma,j)$ bad if some pair of points of $\lambda^{-j}\Gamma$ has distance in $[hR^{-10K_0},hR^{10K_0}]$. Each pair excludes $O(\log R)$ values of $T$ and a group has $R^{o(1)}$ pairs, so some integer $T$ makes the proportion of bad pairs $(\Gamma,j)$ equal to $o(1)$ in every $I_i$. Fix it and put $h=\lambda^{-T}$. For good $(\Gamma,j)$, clustering $\lambda^{-j}\Gamma$ at gap $hR^{-10K_0}$ gives clusters of diameter below $hR^{-9K_0}$, pairwise farther than $hR^{10K_0}$ apart, and farther than $hR^{10K_0}$ from all other jumps of $F$ by the separation $\lambda^{-j-D_1-2}$. As $\Gamma$ has nonzero total, one cluster has nonzero total.
+
+Now cluster all of $\cJ_F$ at gap $hR^{-4K_0}$, and let $S$ be the set of starts of the clusters with nonzero total mass, each with its total as coefficient $\mu(y)$. Cluster diameters are below $|\cJ_F|hR^{-4K_0}<hR^{-3K_0}$, and distinct points of $S$ differ by more than $hR^{-4K_0}$. The clusters chosen for good pairs are clusters of this clustering. In each $I_i$ keep the good pairs with $j$ in a most frequent residue class modulo $6$, and let $S_i\subset S$ be the set of starts of their chosen clusters; $|S_i|=R^{B-o(1)}$. Put $h_0=1$, $h_n=h$, and $h_i=\lambda^{-t_i}$ with $t_i$ the integer nearest the middle of the gap following $I_i$. Since the ranges $[\lambda^{-j-2},\lambda^{-j}]$ for retained $j$ are disjoint with wide gaps, and groups at one $j$ are separated by $\lambda^{-j-D_1-2}$, the points of $S_i$ lie below $h_{i-1}$ and are pairwise more than $10h_i$ apart.
+
+Choose for each point of $S$ one pair $(u,j)\in\cU\times\cJ$ representing it. Lemma~\ref{lem:covers}(c) gives, for every fixed $k$, an exact cover of the sums of $k$-tuples of $S$ in which every index lies on the lists of at most
+\begin{equation}\label{eq:masks}
+  |\cU|^k|\cJ|^{k-1}(\log R)^{O(1)}=R^{kB-1+o(1)}
+\end{equation}
+ordered $k$-tuples. In particular $S$ satisfies the standing assumption of \S\ref{sec:packets}.
+
+\begin{lemma}\label{lem:startrows}
+Let $P_i$ be uniform on $S_i$. Then $(P_i;P_i)$, with $Y=P_i$ and $c=0$, is a row of length one on slot $\{i\}$.
+\end{lemma}
+
+\begin{proof}
+$P_i$ is regular of weight $B$. As $S_i$ lies below $h_{i-1}$, $\bin{P_i}{h_{i-1}}=0$, which is (P2). As points of $S_i$ are more than $10h_i$ apart, $\bin{P_i}{h_i}$ determines $P_i$, which is (P3) with $a=s=B+o(1)$. Each point has probability $R^{-B+o(1)}\le R^{o(1)}|\cU\times\cJ|^{-1}$, so the representing pair gives a completion with $W$ constant and $q=1$, and Lemma~\ref{lem:covers}(c) gives the cover and double cover. Finally $Y=P_i\in S$.
+\end{proof}
+
+\subsection{A batch of maximal length}\label{ss:batch}
+An \emph{admissible row} on a set $I\subset\{1,\ldots,n\}$ of slots, along a subsequence, is any sequence of finite probability spaces carrying a row on $I$ in the sense of Definition~\ref{def:row} for the meshes $h_i$ and the set $S$ fixed above, with fixed arities, a fixed $q$, and some fixed $D_*$ in the sense of \S\ref{ss:conventions}, which may depend on the row and need not be the value used for the starting rows. (A join of $M$ rows, for instance, has labels with up to $R^{MD_*}$ values.) No relation to the laws of the starting rows is required. In particular, the output rows of Proposition~\ref{prop:rowrule}, applied on a large event of a product of admissible rows, are admissible rows on the subsequence supplied by Proposition~\ref{prop:rowrule}, and independent copies of admissible rows on disjoint slot sets can always be sampled jointly. Every admissible row has length at most $b_0=\floor B$.
+
+Let $M_s=C_{s,d}+1$ with $C_{s,d}$ from Proposition~\ref{prop:matching}, $M_*=\max_{s\le b_0}M_s$ and $n=(2b_0M_*)^{b_0+1}$. Start with the $n$ rows of length one of Lemma~\ref{lem:startrows}. At a stage with a list of disjoint admissible rows of common length $s$, group them into disjoint batches of $M_s$ rows and inspect the batches in turn. If a batch admits no admissible row of length greater than $s$ on slots inside its union along any subsequence of the current one, stop with that batch. Otherwise choose such a row, pass to its subsequence, and go on to the next batch. If no batch stops the procedure, keep the most frequent new length. Each stage leaves at least a fraction $1/(2b_0M_*)$ of the rows when there are at least $2M_*$ of them, the length increases strictly, and at length $b_0$ the procedure stops at the first batch. By the choice of $n$ there are always enough rows, so we obtain:
+
+\begin{lemma}\label{lem:batch}
+Along a subsequence there are $M=M_r=C_{r,d}+1$ admissible rows of a common length $r\le b_0$ on pairwise disjoint slot sets, with union $V$, $|V|=Mr$, such that no admissible row of length greater than $r$ on slots inside $V$ exists along any further subsequence, for any law.
+\end{lemma}
+
+Fix this batch and sample its rows independently. Write $\Pi$ for the product law, $w_i$ for the limiting weight of slot $i\in V$, $X_I=\sum_{i\in I}P_i$ and $w(I)=\sum_{i\in I}w_i$. The packets in $V$ form a regular family with weights $w_i\ge1$, each with a diffuse cover.
+
+\begin{lemma}[no splitting]\label{lem:nosplit}
+Let $U\subset V$ have $|U|=dr$ and $w(U)=dB$, and suppose Proposition~\ref{prop:rowrule} applies on a large event of $\Pi$ with $m=d$. Then, along a further subsequence, its output rows have slot sets forming a partition of $U$ into $d$ sets of size $r$ and weight $B$, and $y_j=c_j+X_{I_j}+O(h)$ for each output.
+\end{lemma}
+
+\begin{proof}
+Given the outputs of Proposition~\ref{prop:rowrule}, the argument is incidence counting. Pass to a subsequence on which the incidence pattern is constant and the weights converge. The outputs are admissible rows inside $V$, so each has length at most $r$ by Lemma~\ref{lem:batch}. Every slot of $U$ is used, so the $d$ rows use at least $dr$ slot incidences. Hence each row has exactly $r$ slots and each slot occurs once. The column identities then give each entry the weight of its slot, so each part has weight $B$, and Proposition~\ref{prop:rowrule} gives the last assertion.
+\end{proof}
+
+\subsection{Edges, tests and comparisons}
+An \emph{edge} is an $r$-set $I\subset V$ with $w(I)=B$. An edge is given an \emph{offset} $c_I$, a real number depending on $R$, and a fixed tolerance $\tau_I$; a \emph{candidate} is a point $y\in S$ with $|y-X_I-c_I|\le\tau_Ih$, and the edge is \emph{present} if it has a candidate. A \emph{test} is a $dr$-set $U\subset V$ with $w(U)=dB$. If each edge carries a list of offsets, the \emph{test offsets} of $U$ are the sums $c_{I_1}+\cdots+c_{I_d}$ over ordered partitions of $U$ into edges and over the lists, and a \emph{candidate $d$-tuple} for $U$ is $(y_1,\ldots,y_d)\in S^d$ with $|\sum y_t-X_U-c|\le\tau'h$ for a test offset $c$, where $\tau'$ is the sum of the largest $d$ tolerances plus $3$.
+
+\begin{lemma}\label{lem:compare}
+Suppose each edge carries a deterministic list (not depending on the sample) of at most $R^{\sigma}$ offsets, $0\le\sigma\le1/(1000d)$, with tolerances bounded uniformly in $R$. Outside an event of $\Pi$-probability at most $R^{-1/50}$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item each edge has at most one candidate over its whole list;
+\item any two candidate $d$-tuples for the same test have sums within $h/100$;
+\item no tuple in $S^e$ with $e<d$ \textup{(}including $e=0$\textup{)} has sum within $\tau'h$ of $X_U+c$ for a test $U$ and test offset $c$, and every entry of a candidate $d$-tuple lies in $[100h,1/(10d)]$;
+\item distinct edges never have a common candidate, so distinct ordered partitions of a test into present edges give distinct ordered tuples of candidates.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\cD$ be the intersection of the good events of Lemma~\ref{lem:decoder} for the families $(P_i)_{i\in I}$, $I\subset V$, so $\Pi(\cD^c)\le2^{|V|}R^{-1/32}$, and on $\cD$
+\begin{equation}\label{eq:atombound}
+  \Pi(\cD,\ |X_I-x|\le C h)\le R^{-w(I)+o(1)}\qquad\text{uniformly in }x,
+\end{equation}
+for each fixed $C$. (i) Fix an edge $I$ and two offsets $c,c'$ on its list. Two distinct candidates satisfy $hR^{-4K_0}<|y-y'|\le|c-c'|+2\tau_Ih$, so $\floor{\log_2|y-y'|}$ lies in a predetermined set of $O(\log R)$ indices: near $\log_2h$ if $|c-c'|=O(h)$, within $O(1)$ of $\log_2|c-c'|$ otherwise. By the exact cover \eqref{eq:masks} with $k=1$, one of $y,y'$ carries such an index. For a fixed index $\beta$, $\Pi(\cD,\ \exists\text{ candidate at }c\text{ carrying }\beta)\le R^{B-1+o(1)}\cdot R^{-B+o(1)}$ by \eqref{eq:atombound}. (ii) is the same argument for two tuples, with \eqref{eq:masks} for $k=d$ and \eqref{eq:atombound} for $w(U)=dB$, at cost $R^{dB-1+o(1)}R^{-dB+o(1)}$ per pair of test offsets and index. (iii) There are $R^{eB+o(1)}\le R^{(d-1)B+o(1)}$ tuples in $S^e$, each confining $X_U$ to an interval of length $O(h)$, at cost $R^{-B+o(1)}$. An entry below $100h$ is handled by fixing the other $d-1$ entries and widening the interval by $100h$. Points of $S$ above $1/(10d)$ have $j\le O_d(1)$, so there are $O_d(Q+1)=R^{B-1+o(1)}$ of them, and fixing such an entry and the others costs $R^{-1+o(1)}$. (iv) If edges $I\ne I'$ share a candidate at offsets $c,c'$, pick $i\in I\triangle I'$; then $P_i$ lies in an interval of length $O(h)$ determined by $c,c'$ and the other packets of $I\cup I'$. By regularity this has probability at most $R^{-w_i+o(1)}\le R^{-1+o(1)}$. If two ordered partitions gave the same tuple, two distinct edges would share a candidate.
+
+The total over the at most $O(R^{2d\sigma})$ pairs of offsets is $R^{-1+2d\sigma+o(1)}+2^{|V|}R^{-1/32}\le R^{-1/50}$.
+\end{proof}
+
+For a deterministic list of a bounded number of offsets per edge the exceptional event has probability $R^{-1/50}$, which is negligible relative to every large event.
+
+\begin{lemma}[missing tuple]\label{lem:missing}
+Let $\cA$ be a set of edges containing the $M$ edges of the batch rows, each with one offset, and consider a sample outside the event of Lemma~\ref{lem:compare} at which all edges of $\cA$ are present. Let $y_I$ be the candidate of $I\in\cA$ and $f=\sum_{I\in\cA}\mu(y_I)z_I\in A_V$. Then $f^d\ne0$. If $U$ is a test whose coefficient in $f^d$ is nonzero, $(I_1,\ldots,I_d)$ an ordered partition of $U$ into edges of $\cA$ contributing to it, $Z=\sum_ty_{I_t}$ and $c=\sum_tc_{I_t}$, then $Z=X_U+c+O(h)$ and there is a tuple $(y_1,\ldots,y_d)\in S^d$ with $|\sum_ty_t-Z|\le2h$ that is not of the form $(y_{I'_1},\ldots,y_{I'_d})$ for an ordered partition of $U$ into edges of $\cA$.
+\end{lemma}
+
+\begin{proof}
+The batch edges are $M=C_{r,d}+1$ pairwise disjoint $r$-sets with nonzero coefficients $\mu(y_I)$, and the characteristic eventually exceeds $1+2^r(d-1)$, so $f^d\ne0$ by Proposition~\ref{prop:matching}. Any $dr$-set with nonzero coefficient in $f^d$ is a union of $d$ edges and so is a test. Choose $t_-\in[Z-2h,Z-h]$ and $t_+\in[Z+h,Z+2h]$ with $P(F)(t_\pm)=0$ and at distance at least $hR^{-2K_0}$ from every sum of at most $d$ elements of $\cJ_F$; this is possible because the excluded length is at most $\lambda^{-50R}+R^{dB+o(1)}hR^{-2K_0}=o(h)$. By (iii), $0<t_-<t_+<\lambda^4$, so the tested interval $(t_-,t_+]$ lies in the interior of $(0,\lambda^4)$. For $1\le e\le d$, $F^{\st e}(t_+)-F^{\st e}(t_-)$ is the sum of $\prod_a\Delta F(x_a)$ over $(x_1,\ldots,x_e)\in\cJ_F^e$ with $\sum x_a\in(t_-,t_+]$. Replacing each jump by its cluster start moves such sums by less than $dhR^{-3K_0}$, which is below the clearance, so this sum equals $\sum\prod_a\mu(y_a)$ over $(y_1,\ldots,y_e)\in S^e$ with $\sum y_a\in(t_-,t_+]$; clusters of zero total drop out. For $e<d$ this is zero by (iii), since $(t_-,t_+]$ lies within $\tau'h$ of $X_U+c$. The constant term $e_0$ takes the same value at $t_\pm$. As $P$ is monic, $\sum\prod_t\mu(y_t)=0$ over $(y_1,\ldots,y_d)\in S^d$ with sum in $(t_-,t_+]$. The tuples $(y_{I'_1},\ldots,y_{I'_d})$ for ordered partitions of $U$ into edges of $\cA$ are candidate $d$-tuples for $U$, so their sums are within $h/100$ of $Z$ by (ii); they are distinct by (iv), so the ordered shuffle sum of $f$ on $U$ runs over distinct ordered tuples; and their products add up to the nonzero coefficient of $U$ in $f^d$. Hence another tuple occurs in $(t_-,t_+]$.
+\end{proof}
+
+\subsection{Maximal simultaneous realization}\label{ss:maximal}
+Call a set $\cA$ of edges \emph{realizable} if, along some subsequence, there are offsets $c_I$ and fixed tolerances $\tau_I$ for $I\in\cA$ such that all edges of $\cA$ are present simultaneously on an event of $\Pi$-probability $R^{-o(1)}$. The set $\cA_0$ of the $M$ batch edges is realizable with probability one: the batch row on $I$ has $Y=c+X_I+O(h)$ with $Y\in S$, and $w(I)=B$. There are finitely many edges, so we may fix a realizable $\cA\supset\cA_0$ of largest size, together with its subsequence, offsets, tolerances and event $\cE_\cA$.
+
+Remove from $\cE_\cA$ the exceptional event of Lemma~\ref{lem:compare} for the one-element lists $\{c_I\}$; what remains is large. At each sample choose, by a fixed rule, a test $U$ with nonzero coefficient in $f^d$ and a contributing ordered partition $\pi$ (Lemma~\ref{lem:missing}). There are finitely many pairs $(U,\pi)$, so along a further subsequence one pair occurs on a large event, and $c=\sum_{I\in\pi}c_I$ is deterministic. At each such sample let $(y_1,\ldots,y_d)$ be the first missing tuple of Lemma~\ref{lem:missing} in a fixed enumeration of $S^d$. Then $y_1+\cdots+y_d=X_U+c+O(h)$ on a large event.
+
+Apply Proposition~\ref{prop:rowrule} to the batch rows, the test $U$ and this witness. By Lemma~\ref{lem:nosplit}, along a further subsequence and on a large subevent, $U=I'_1\sqcup\cdots\sqcup I'_d$ with edges $I'_t$ and $y_t=c'_t+X_{I'_t}+O(h)$ with deterministic $c'_t$ and fixed tolerance. If some $I'_t$ lies in $\cA$, apply Lemma~\ref{lem:compare}(i) in the law $\Pi$ with the two-element list $\{c_{I'_t},c'_t\}$. The offsets $c'_t$ are numbers for each $R$, so this list is deterministic and fixed before Lemma~\ref{lem:compare} is applied again. Its exceptional probability $R^{-1/50}$ is negligible relative to the retained event, although $c'_t$ was found using that event; removing it, the candidates of $I'_t$ at its two offsets coincide, so $y_t=y_{I'_t}$. If every $I'_t$ were in $\cA$, the tuple $(y_1,\ldots,y_d)$ would be $(y_{I'_1},\ldots,y_{I'_d})$, which is not missing. So some $I'_{t_0}\notin\cA$. On the retained event, which lies in $\cE_\cA$, every edge of $\cA$ is present at its offset and $I'_{t_0}$ is present at $c'_{t_0}$ with candidate $y_{t_0}$. Thus $\cA\cup\{I'_{t_0}\}$ is realizable, contradicting the maximality of $\cA$. This contradiction proves Theorem~\ref{thm:finite}.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\paragraph{Ineffectivity.} The proof of Theorem~\ref{thm:finite} chooses a minimal growth exponent over all countersequences and passes to subsequences many times, so it gives no value for $R_0$, and Theorem~\ref{thm:main} gives no value for its threshold in $N$. The constants $C_{k,d}$ of Proposition~\ref{prop:matching} are explicit but very large.
+
+\paragraph{Where the characteristic is used.} Large characteristic enters only through Lemma~\ref{lem:identity} and Lemma~\ref{lem:dense}, that is, through Proposition~\ref{prop:matching}. Some such restriction is needed for the matching bound: if every $r$-set of a $dr$-set carries the value $1$, the ordered shuffle sum is $(dr)!/(r!)^d$, which vanishes in characteristic $p$ when $r<p\le dr$.
+
+\paragraph{A quantitative alternative.} A natural first approach to the enlargement step adds, round after round, every offset bin whose event has probability at least $R^{-\epsilon}$. From the second round on this fails for a single fixed $\epsilon$: fixing an old test offset costs a factor $R^{-2d\epsilon}$, and the bins recovered by the row rule then fall below the inclusion threshold. Section~\ref{sec:finite} avoids lists altogether by maximizing the number of simultaneously present edges. An alternative keeps the lists and makes all losses explicit. One proves every lemma of Sections~\ref{sec:language}--\ref{sec:packets} on events of probability $R^{-\eta}$ with all losses bounded by an explicit $\omega(\eta)\to0$, and uses round thresholds $\epsilon_1<\epsilon_2<\cdots$ with $\epsilon_j\ge4\,\omega((2d+4)\epsilon_{j-1})$. In that route the no-split step inside a round is justified because the round exponents $\epsilon_j=\epsilon_j(R)$ tend to $0$ along the sequence, so the outputs of the row rule are admissible rows in the sense of \S\ref{ss:batch}. A variant with fixed exponents chosen backward needs a tolerance $\delta>0$ below which the no-split conclusion holds for all large $R$; it is obtained by compactness, choosing arrays with errors at most $1/j$ at strictly increasing values of $R$ along a subsequence of the batch sequence and passing to a further subsequence on which the test, the incidence pattern and the weights converge. There is also a qualitative diagonal form: with old lists of subpower size fixed, the one-round contradiction works for each fixed $\epsilon=1/s$ on an interval $[R_s,R_{s+1})$ of values of $R$, and diagonalizing gives the next list. We do not carry out this explicit calculus here, and nothing in this paper depends on it.
+
+\paragraph{Scope.} Theorem~\ref{thm:main} is a statement about the sparsity of the support of $\sum_i(a_{i+r}-a_i)b^{-i}$. It does not imply that any digit occurs with positive frequency, and it is far from the linear number of changes that normality requires.
+
+\section*{Use of AI tools}
+
+This work was carried out with substantial assistance from AI models (OpenAI Codex and Anthropic Claude), used under the author's direction to search for arguments, draft proofs and text, and check the proofs and computations. The author is responsible for the content.
+
+\begin{thebibliography}{BBCP04}
+
+\bibitem[AB07]{AB07}
+B.~Adamczewski and Y.~Bugeaud, On the complexity of algebraic numbers I. Expansions in integer bases, \emph{Ann. of Math. (2)} \textbf{165} (2007), 547--565.
+
+\bibitem[BBCP04]{BBCP04}
+D.~H.~Bailey, J.~M.~Borwein, R.~E.~Crandall and C.~Pomerance, On the binary expansions of algebraic numbers, \emph{J. Th\'eor. Nombres Bordeaux} \textbf{16} (2004), 487--518.
+
+\bibitem[BE08]{BE08}
+Y.~Bugeaud and J.-H.~Evertse, On two notions of complexity of algebraic numbers, \emph{Acta Arith.} \textbf{133} (2008), 221--250; arXiv:0709.1560.
+
+\bibitem[Bu07]{Bu07}
+Y.~Bugeaud, On the $b$-ary expansion of an algebraic number, \emph{Rend. Sem. Mat. Univ. Padova} \textbf{118} (2007), 217--233.
+
+\bibitem[Ka10]{Ka10}
+H.~Kaneko, On the binary digits of algebraic numbers, \emph{J. Aust. Math. Soc.} \textbf{89} (2010), 233--244.
+
+\bibitem[Ka12]{Ka12}
+H.~Kaneko, On the number of digit changes in base-$b$ expansions of algebraic numbers, \emph{Unif. Distrib. Theory} \textbf{7} (2012), 141--168.
+
+\bibitem[Le]{Le}
+H.~W.~Lenstra, Jr., \emph{The Chebotarev density theorem}, lecture notes, Universiteit Leiden, \url{https://websites.math.leidenuniv.nl/algebra/Lenstra-Chebotarev.pdf}; Fact~2.1 with the remark following it, and Theorem~3.1.
+
+\bibitem[Mo26]{Mo26}
+M.~Moenius, Digit changes and ones in expansions of algebraic irrationals, preprint, Zenodo, 14 December 2026, \href{https://doi.org/10.5281/zenodo.25216055}{doi:10.5281/zenodo.25216055}.
+
+\end{thebibliography}
+
+\end{document}
