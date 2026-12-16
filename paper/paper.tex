@@ -40,12 +40,12 @@
 \g@addto@macro\@setauthors{\par\vspace{3pt}{\centering\normalfont\small Stanford University\par}}
 \makeatother
 \address{Stanford University}
-\date{15 December 2026}
+\date{16 December 2026}
 
 \begin{document}
 
 \begin{abstract}
-Let $x$ be a real algebraic irrational with base-$b$ digits $a_1a_2\ldots$, where $b\ge2$ is an integer. We prove that for all fixed $C,K>0$ and all sufficiently large $N$, every shift $1\le r\le(\log N)^C$ has more than $(\log N)^K$ indices $i<N$ with $a_i\ne a_{i+r}$. For $r=1$ this says that the number of changes between consecutive digits among the first $N$ digits grows faster than every power of $\log N$. The best general bound previously published in a refereed journal is of order $(\log N)^{3/2}(\log\log N)^{-1/2}$, due to Bugeaud and Evertse. One prime of rootless reduction and the Frobenius map reduce the problem to step functions over a field of large characteristic that are invariant under a dilation and satisfy a monic rootless polynomial equation for the convolution of steps. We show that such a step function needs more than every fixed power of the number of periods in jumps per period. The proof is ineffective and gives no information on normality.
+Let $x$ be a real algebraic irrational with base-$b$ digits $a_1a_2\ldots$, where $b\ge2$ is an integer. We prove that for all fixed $C,K>0$ and all sufficiently large $N$, every shift $1\le r\le(\log N)^C$ has more than $(\log N)^K$ indices $i<N$ with $a_i\ne a_{i+r}$. For $r=1$ this says that the number of changes between consecutive digits among the first $N$ digits grows faster than every power of $\log N$. The best general bound previously published in a refereed journal is of order $(\log N)^{3/2}(\log\log N)^{-1/2}$, due to Bugeaud and Evertse. One prime of rootless reduction and the Frobenius map reduce the problem to step functions over a field of large characteristic that are invariant under a dilation and satisfy a monic rootless polynomial equation for the convolution of steps. We show that such a step function needs more than every fixed power of the number of periods in jumps per period. Making every tolerance explicit, we also prove that the bound $(\log N)^K$ may be replaced by $(\log N)^{f(N)}$ with $f(N)=\frac1{10}(\log_{(6)}N/\log_{(7)}N)^{1/2}$, where $\log_{(j)}$ is the $j$-fold iterated logarithm. The proof needs a supply threshold for primes of rootless reduction of the minimal polynomial of $x$; we do not make it explicit and make no claim about whether it is effective. The results give no information on normality.
 \end{abstract}
 
 \maketitle
@@ -62,7 +62,7 @@ For algebraic $x$, Ridout's theorem gives $T_b(x,N)/\log N\to\infty$. Bugeaud \c
 \[
   T_b(x,N)\ge c_1\frac{(\log N)^{3/2}}{(\log\log N)^{1/2}(\log6d)^{1/2}}\qquad(N\ge c_2(x,b)),
 \]
-where $d$ is the degree of $x$. Under arithmetic conditions on the minimal polynomial that fail for $\sqrt2$ in base $2$, Kaneko \cite{Ka10,Ka12} obtained bounds of order $N^{1/d}$. For the number of ones in binary expansions, Bailey, Borwein, Crandall and Pomerance \cite[Theorem~7.1]{BBCP04} proved a lower bound of order $N^{1/d}$; ones can occur in long runs, so this gives no bound for changes. In an earlier paper \cite{Mo26} we used reduction modulo primes of rootless reduction to prove $T_b(x,N)\gg J^3/(\log J)^3$ for quadratic $x$ and $T_b(x,N)\gg J^{2+1/E}(\log J)^{-3-(s+1)/E}$ in general, where $J=\floor{\log_2N}$, $s$ is the number of cycles of a fixed-point-free element of the Galois group of the minimal polynomial, and $E=s(d-s)\le\floor{d^2/4}$. The earlier bound of order $(\log N)^3$ (up to a power of $\log\log N$) for quadratic $x$ is therefore from our preprint \cite{Mo26}, archived on Zenodo and not refereed; the best general bound previously published in a refereed journal is that of Bugeaud and Evertse \cite{BE08} displayed above.
+where $d$ is the degree of $x$. Under arithmetic conditions on the minimal polynomial that fail for $\sqrt2$ in base $2$, Kaneko \cite{Ka10,Ka12} obtained bounds of order $N^{1/d}$. For the number of ones in binary expansions, Bailey, Borwein, Crandall and Pomerance \cite[Theorem~7.1]{BBCP04} proved a lower bound of order $N^{1/d}$; ones can occur in long runs, so this gives no bound for changes. In an earlier paper \cite{Mo26} we used reduction modulo primes of rootless reduction to prove $T_b(x,N)\gg J^3/(\log J)^3$ for quadratic $x$ and $T_b(x,N)\gg J^{2+1/E}(\log J)^{-3-(s+1)/E}$ in general, where $J=\floor{\log_2N}$, $s$ is the number of cycles of a fixed-point-free element of the Galois group of the minimal polynomial, and $E=s(d-s)\le\floor{d^2/4}$. The earlier bound of order $(\log N)^3$ (up to a power of $\log\log N$) for quadratic $x$ is therefore from our preprint \cite{Mo26}, archived on Zenodo; the best general bound previously published in a refereed journal is that of Bugeaud and Evertse \cite{BE08} displayed above.
 
 Our main result removes the restriction to a fixed exponent.
 
@@ -74,13 +74,26 @@ Let $x$ be a real algebraic irrational, $b\ge2$ an integer, and $C,K>0$. Then fo
 In particular $T_b(x,N)/(\log N)^K\to\infty$ for every $K>0$.
 \end{theorem}
 
-The threshold for $N$ depends on $x$, $b$, $C$ and $K$ and is not effective. The theorem says nothing about digit frequencies or normality: a normal number has about $N$ changes, and our bound is far below any power of $N$. It is also weaker than the $N^{1/d}$ bounds of \cite{Ka10,Ka12} where those apply.
+The threshold for $N$ depends on $x$, $b$, $C$ and $K$. Making every tolerance of the proof explicit gives a rate. Write $\log_{(1)}=\log$ and $\log_{(j+1)}=\log\circ\log_{(j)}$ for the iterated natural logarithm.
+
+\begin{theorem}\label{thm:rate}
+Let $x$ be a real algebraic irrational, $b\ge2$ an integer, and $C>0$. Put
+\[
+  f(N)=\frac1{10}\Bigl(\frac{\log_{(6)}N}{\log_{(7)}N}\Bigr)^{1/2}.
+\]
+Then for all sufficiently large $N$,
+\[
+  \min_{1\le r\le(\log N)^C}T_b^{(r)}(x,N)>(\log N)^{f(N)} .
+\]
+\end{theorem}
+
+Since $f(N)\to\infty$, Theorem~\ref{thm:rate} implies Theorem~\ref{thm:main}. The proof of Theorem~\ref{thm:rate} is given in Section~\ref{sec:explicit}. It uses the lemmas of Sections~\ref{sec:reduction}--\ref{sec:finite} with explicit tolerances. It also needs a supply threshold for the fixed polynomial, namely a point beyond which Lemma~\ref{lem:prime} supplies primes of rootless reduction; we make no claim about whether this threshold is effective. The threshold for $N$ in Theorem~\ref{thm:rate} depends on $x$, $b$ and $C$, and we do not compute it. The constant $1/10$ may be replaced by any constant below $1/8$. Both theorems say nothing about digit frequencies or normality: a normal number has about $N$ changes, and our bound is far below any power of $N$. It is also weaker than the $N^{1/d}$ bounds of \cite{Ka10,Ka12} where those apply.
 
 \paragraph{Method.} Algebraicity is used in three places, all in Section~\ref{sec:reduction}. Writing $D_r=b^r-1$, the number $D_rx$ has the bounded signed expansion $A_r+\sum_{i\ge1}(a_{i+r}-a_i)b^{-i}$, whose support below $N$ is the set counted by $T^{(r)}_b(x,N)$ together with the integer part. The minimal polynomial of $x$ makes the coefficients of a certain power series integers equal to small tails, so they vanish outside a set of polynomial size in the support. A prime $p\asymp J/\log J$ at which the minimal polynomial has no root, supplied by Chebotarev's theorem, turns the prefix sums modulo $p$ into a step function that satisfies a rootless polynomial equation for the convolution of steps and is invariant under the dilation $t\mapsto t/p^{d!}$, both up to tiny sets. If $T_b^{(r)}(x,N)\le(\log N)^K$, this step function has at most a fixed power of $J$ jumps per period while the number $R$ of periods available is about $J/\log J$. Theorem~\ref{thm:finite} below excludes this: a dilation-invariant step function satisfying a rootless equation of fixed degree $d$, over a field of large characteristic, has more than $R^{A_0}$ jumps per period for every fixed $A_0$ once $R$ is large. That statement involves no number theory.
 
 The proof of Theorem~\ref{thm:finite} is by contradiction from a minimal growth exponent $A$ of the number of jumps. Minimality produces, at a single fine mesh $h$ and in several well-separated ranges of scales (slots), families of $R^{A+1+o(1)}$ jumps that are resolved at a mesh specific to the slot. These starting families have a strong independence property: their exponents are uniformly distributed over intervals of length comparable to $R$. Section~\ref{sec:language} develops an asymptotic calculus of supports and maximal atoms of finite random variables, and proves that sums of independent variables with \emph{diffuse scales} have no unexpected coincidences (a decoding lemma) and that diffuse scales pass from a sum to its summands. Section~\ref{sec:packets} uses these to factor an approximate identity between sums of independent packets at successive meshes. This gives a row rule: if a sum of $m$ jumps reproduces a sum of independent packets, the jumps split into rows, each a fixed offset plus a sum of sub-packets. Section~\ref{sec:matching} proves that a homogeneous squarefree polynomial with a large matching has a nonzero $d$-th power. In Section~\ref{sec:finite} the starting families are combined into a batch of rows of maximal length. The matching bound forces a nonzero shuffle of present edges; the polynomial equation then forces another $d$-tuple of jumps with the same sum, and the row rule turns that tuple into a new edge. A family of simultaneously present edges of maximal size therefore cannot exist, a contradiction.
 
-\paragraph{Organization.} Section~\ref{sec:reduction} proves Theorem~\ref{thm:main} from Theorem~\ref{thm:finite}. Sections~\ref{sec:language}--\ref{sec:matching} contain the tools, and Section~\ref{sec:finite} proves Theorem~\ref{thm:finite}. Section~\ref{sec:remarks} contains remarks on quantitative versions.
+\paragraph{Organization.} Section~\ref{sec:reduction} proves Theorem~\ref{thm:main} from Theorem~\ref{thm:finite}. Sections~\ref{sec:language}--\ref{sec:matching} contain the tools, and Section~\ref{sec:finite} proves Theorem~\ref{thm:finite}. Section~\ref{sec:explicit} makes every tolerance explicit: it states the scheme of losses once as a proposition (Principle~Q, Proposition~\ref{prop:Q}), replaces the three ineffective choices of Section~\ref{sec:finite} by finite procedures, and proves Theorem~\ref{thm:rate}. Section~\ref{sec:remarks} contains remarks.
 
 \section{Reduction to periodic step functions}\label{sec:reduction}
 
@@ -253,7 +266,7 @@ Work with the keys $\kappa_i=\bin{X_i}H$ at locations $H\kappa_i$; the sum of lo
 
 \emph{Good tuples.} Let $\cG$ consist of the tuples of retained keys whose lists $\Lambda_i(\kappa_i)$ are pairwise disjoint. Count with the original uniform denominator: under independent keys, each uniform on all $N_i$ keys of its coordinate, with discarded keys given empty lists, a fixed pair of coordinates, at least one diffuse, meets with probability at most $R^{1/4+o(1)}\cdot R^{-1+1/16+1/4+o(1)}$. As the law is at most $R^{o(1)}$ times the product of uniform laws, $\Prob(\text{not }\cG)\le kR^{-1/16}+k^2R^{-7/16+o(1)}\le R^{-1/32}$.
 
-\emph{Decoding.} The search below uses only $y$. We check it along the \emph{transcript} of a good tuple $(\kappa_i)_i$ with $|y-\sum_iH\kappa_i|\le C_1H$, that is, the run that guesses the residue classes of this tuple and, whenever the search branches over coordinates, chooses its dominant coordinate; the guarantees in this paragraph hold along such a transcript. Guess the residue classes ($M^k$ choices) and start every coordinate at the root of its tree. Let $r$ be the observation minus the sum of current representatives. On a good tuple the nonzero errors (true key minus representative) lie in disjoint widened lists, so their sizes differ by factors at least $R^{D_*+9}$, and each is at least $MH$. If $|r|\le2C_1H$, all errors vanish and we output. Otherwise the dominant error $e_*$, of size $E$, satisfies $|r-e_*|\le E/500$. If a current node has a potential bin within four of $\floor{\log_2|r|}$, the dominant coordinate must be that one, since otherwise two lists would meet; if two coordinates qualify, discard the branch. If none does, branch over the $k$ coordinates. If $|r|\le1000(N+1)C_1H$, all other errors vanish, and the leaf of the chosen class nearest to the corrected prediction is the true key; output. Otherwise the corrected prediction is within $E/(100(N+1))$ of the true leaf; take the largest dyadic cutoff $g'\le|r|/(8(N+1))$ and pass to the cluster at cutoff $g'$ containing the leaf nearest to the corrected prediction. It contains the true leaf, and since $E\le Ng$ for the cutoff $g$ at which the true leaf left the preferred path, $g'<g/2$, so the new node lies inside the non-preferred child that the true leaf enters below the cutoff $g$; that child is contained in the old node and has at most half its size. Its diameter is at most $E/4$, so all its leaves have error bins within two of $\floor{\log_2|r|}$, errors being measured from the representative of the old node; after an unforced step its size is therefore at most $9R^{-1/4}$ times the old one. A wrong guess need not satisfy these guarantees; it may, for instance, return the same node with the same residual and branch again indefinitely. The search therefore rejects every move to a new node, abandoning that branch, unless the new node is contained in the old one, has at most half its size and, after an unforced step, has at most $9R^{-1/4}$ times its size. By the preceding bounds this never rejects a move of the transcript of a good tuple. Every accepted move at least halves the size of one current node, and sizes lie between $1$ and $N\le R^{D_*}$, so a branch makes at most $k\floor{\log_2N}$ moves before it outputs or is abandoned, and the search terminates. If a coordinate makes $t$ accepted moves after unforced steps, then $1\le R^{D_*}(9R^{-1/4})^t$. If $D_*=0$, then $N=1$ and $t=0$. Otherwise $t\le D_*/(1/4-\log_R9)\le4D_*+1$ once $R\ge9^{16D_*+4}$. Along any branch there are therefore at most $k(4D_*+1)+1$ branchings of arity at most $k$, the last for an unforced output, and the procedure has at most $M^kk^{k(4D_*+1)+1}\le K_1=M^kk^{k(4D_*+1)+2}$ outputs. They depend only on $y$, and every good tuple with sum within $C_1H$ of $y$ is among them, because its transcript is never rejected and ends by outputting it.
+\emph{Decoding.} The search below uses only $y$. We check it along the \emph{transcript} of a good tuple $(\kappa_i)_i$ with $|y-\sum_iH\kappa_i|\le C_1H$, that is, the run that guesses the residue classes of this tuple and, whenever the search branches over coordinates, chooses its dominant coordinate; the guarantees in this paragraph hold along such a transcript. Guess the residue classes ($M^k$ choices) and start every coordinate at the root of its tree. Let $r$ be the observation minus the sum of current representatives. On a good tuple the nonzero errors (true key minus representative) lie in disjoint widened lists, so their sizes differ by factors at least $R^{D_*+9}$, and each is at least $MH$. If $|r|\le2C_1H$, all errors vanish and we output. Otherwise the dominant error $e_*$, of size $E$, satisfies $|r-e_*|\le E/500$. If a current node has a potential bin within four of $\floor{\log_2|r|}$, the dominant coordinate must be that one, since otherwise two lists would meet; if two coordinates qualify, discard the branch. If none does, branch over the $k$ coordinates. If $|r|\le1000(N+1)C_1H$, all other errors vanish, and the leaf of the chosen class nearest to the corrected prediction is the true key; output. Otherwise the corrected prediction is within $E/(100(N+1))$ of the true leaf; take the largest dyadic cutoff $g'\le|r|/(8(N+1))$ and pass to the cluster at cutoff $g'$ containing the leaf nearest to the corrected prediction. It contains the true leaf, and since $E\le Ng$ for the cutoff $g$ at which the true leaf left the preferred path, $g'<g/2$, so the new node lies inside the non-preferred child that the true leaf enters below the cutoff $g$; that child is contained in the old node and has at most half its size. The new node is the new cluster at the prediction cutoff $g'$, so its diameter is at most $(N-1)g'<E/4$; this bound concerns the new cluster, not the non-preferred child containing it, which may be larger. So all leaves of the new node have error bins within two of $\floor{\log_2|r|}$, errors being measured from the representative of the old node; after an unforced step its size is therefore at most $9R^{-1/4}$ times the old one. A wrong guess need not satisfy these guarantees; it may, for instance, return the same node with the same residual and branch again indefinitely. The search therefore rejects every move to a new node, abandoning that branch, unless the new node is contained in the old one, has at most half its size and, after an unforced step, has at most $9R^{-1/4}$ times its size. By the preceding bounds this never rejects a move of the transcript of a good tuple. Every accepted move at least halves the size of one current node, and sizes lie between $1$ and $N\le R^{D_*}$, so a branch makes at most $k\floor{\log_2N}$ moves before it outputs or is abandoned, and the search terminates. If a coordinate makes $t$ accepted moves after unforced steps, then $1\le R^{D_*}(9R^{-1/4})^t$. If $D_*=0$, then $N=1$ and $t=0$. Otherwise $t\le D_*/(1/4-\log_R9)\le4D_*+1$ once $R\ge9^{16D_*+4}$. Along any branch there are therefore at most $k(4D_*+1)+1$ branchings of arity at most $k$, the last for an unforced output, and the procedure has at most $M^kk^{k(4D_*+1)+1}\le K_1=M^kk^{k(4D_*+1)+2}$ outputs. They depend only on $y$, and every good tuple with sum within $C_1H$ of $y$ is among them, because its transcript is never rejected and ends by outputting it.
 
 The probability bound follows since each tuple has probability at most $R^{-a}$. For the last assertion, since $c_I\ge1$, every bin of the sum at mesh $H$ is an admissible interval $I$. The sum has at most $R^{\sum w_i+o(1)}$ bins, and on $\cG$ each bin has probability at most $K_1R^{-\sum w_i+o(1)}$; conditioning on $\cG$ multiplies this by at most $1/(1-R^{-1/32})$.
 \end{proof}
@@ -303,7 +316,7 @@ A support bound in place of (P3) would not suffice, because it is not stable und
 \end{proof}
 
 \begin{proposition}[factorization]\label{prop:factor}
-Let $(P_i)_{i\le n}$ be a packet family with weights $w_i$ and a completion. Let $Y_1,\ldots,Y_m$, $m$ fixed, be real labelled variables on the same space such that $(\bin{Y_j}h)_j$ is regular with weights $v_j$, $\sum_jv_j=\sum_iw_i$, each $Y_j$ has a diffuse cover at mesh $h$, and
+Let $(P_i)_{i\le n}$ be a packet family with weights $w_i$ and a completion. All variables are defined on one finite sample space $\Omega$, and every probability, support, atom and cover below is taken with respect to one law $\mu$ on $\Omega$, the law under which the packets are given, and every double cover with respect to $\mu\otimes\mu$. In Section~\ref{sec:finite}, $\mu=\Pi(\cdot\mid E)$, where $\Pi$ is the product of the laws of independently sampled rows and $E$ is the current event. Let $Y_1,\ldots,Y_m$, $m$ fixed, be real labelled variables on $\Omega$ such that $(\bin{Y_j}h)_j$ is regular with weights $v_j$, $\sum_jv_j=\sum_iw_i$, each $Y_j$ has a diffuse cover at mesh $h$, and
 \begin{equation}\label{eq:factorhyp}
   Y_1+\cdots+Y_m=c+\sum_{i=1}^nP_i+O(h)
 \end{equation}
@@ -311,7 +324,7 @@ for a constant $c$. Then along a subsequence and on a large event there are cons
 \begin{equation}\label{eq:array}
   Y_j=c_j+\sum_iZ_{ji}+O(h),\qquad P_i=b_i+\sum_jZ_{ji}+O(h),
 \end{equation}
-and weights $z_{ji}\ge0$ with row sums $v_j$ and column sums $w_i$, such that: the entries with $z_{ji}>0$ form a regular family with these weights; each such entry has $z_{ji}\ge1$, satisfies \textup{(P2)} and \textup{(P3)} in slot $i$ and has a diffuse cover and double cover; the remaining entries are constant and absorbed in the constants; and for each $j$ the row $(Z_{ji})_i$ is a packet family with a completion.
+and weights $z_{ji}\ge0$ with row sums $v_j$ and column sums $w_i$, such that: the entries with $z_{ji}>0$ form a regular family with these weights; each such entry has $z_{ji}\ge1$, satisfies \textup{(P2)} and \textup{(P3)} in slot $i$ and has a diffuse cover and double cover; the remaining entries are constant and absorbed in the constants; and for each $j$ the row $(Z_{ji})_i$ is a packet family with a completion. The large event is a subset of $\Omega$, the conclusions hold under the restriction of $\mu$ to it (when $E$ is large for $\Pi$, as in Section~\ref{sec:finite}, the large event is large for $\Pi$ as well), the variables $Z_{ji}$ and the outputs are functions on the same $\Omega$, and every variable keeps its label.
 \end{proposition}
 
 \begin{proof}
@@ -558,13 +571,522 @@ Remove from $\cE_\cA$ the exceptional event of Lemma~\ref{lem:compare} for the o
 
 Apply Proposition~\ref{prop:rowrule} to the batch rows, the test $U$ and this witness. By Lemma~\ref{lem:nosplit}, along a further subsequence and on a large subevent, $U=I'_1\sqcup\cdots\sqcup I'_d$ with edges $I'_t$ and $y_t=c'_t+X_{I'_t}+O(h)$ with deterministic $c'_t$ and fixed tolerance. If some $I'_t$ lies in $\cA$, apply Lemma~\ref{lem:compare}(i) in the law $\Pi$ with the two-element list $\{c_{I'_t},c'_t\}$. The offsets $c'_t$ are numbers for each $R$, so this list is deterministic and fixed before Lemma~\ref{lem:compare} is applied again. Its exceptional probability $R^{-1/50}$ is negligible relative to the retained event, although $c'_t$ was found using that event; removing it, the candidates of $I'_t$ at its two offsets coincide, so $y_t=y_{I'_t}$. If every $I'_t$ were in $\cA$, the tuple $(y_1,\ldots,y_d)$ would be $(y_{I'_1},\ldots,y_{I'_d})$, which is not missing. So some $I'_{t_0}\notin\cA$. On the retained event, which lies in $\cE_\cA$, every edge of $\cA$ is present at its offset and $I'_{t_0}$ is present at $c'_{t_0}$ with candidate $y_{t_0}$. Thus $\cA\cup\{I'_{t_0}\}$ is realizable, contradicting the maximality of $\cA$. This contradiction proves Theorem~\ref{thm:finite}.\qed
 
+\section{An explicit rate}\label{sec:explicit}
+
+In this section $\log_{(1)}=\log$ and $\log_{(j+1)}=\log\circ\log_{(j)}$ denote iterated natural logarithms, $\log_2$ is the logarithm to base $2$ and $\log_R$ the logarithm to base $R$. The quantities $s$ and $a$ are those of \S\ref{ss:conventions}, with logarithms to base $R$.
+
+\subsection{Statements}\label{ss:xstate}
+For integers $k\ge1$ and $d\ge2$ let $C_{k,d}$ be the integer constructed in the proof of Proposition~\ref{prop:matching}: $C_{k,d}=\ceil{1/v_{k+1}}$, where $v_1=2^{-k}$, $v_{s+1}=\min(v_s,\beta(s,d,v_s)/(3C'))$, and $\beta$ and $M(k,d,u)$ are given by the ceiling recursion of Lemma~\ref{lem:dense} and the definition following it.
+
+\begin{definition}\label{def:xparam}
+For integers $a\ge3$ and $d\ge2$ put
+\[
+  b_0=2a+3,\qquad M_s=C_{s,d}+1,\qquad M_*=\max_{1\le s\le b_0}M_s,
+\]
+\[
+  n=(2b_0M_*)^{b_0+1},\qquad L=d(6b_0M_*)^{2b_0+2}.
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:xfinite}
+Let $a\ge3$ and $d\ge2$ be integers and let $b_0$ and $L$ be as in Definition~\ref{def:xparam}. Let $R$ be an integer with $\log_{(3)}R\ge2L$, let $\lambda\ge4$, let $\F$ be a field of characteristic $0$ or greater than $2+2^{b_0}(d-1)$, let $P\in\F[X]$ be monic of degree $d$ without roots in $\F$, and let $f$ be a $\lambda$-periodic step over $\F$. If the cutoff $F$ satisfies \eqref{eq:hyp}, then $f$ has more than $R^a$ jumps per period.
+\end{theorem}
+
+The only condition on the scale is $\log_{(3)}R\ge2L$. In the proof we write $R_0$ for the scale of the given instance; the proof descends from $R_0$ to smaller scales, and it uses no property of $R_0$ beyond this lower bound. So the conclusion holds at every integer $R$ with $\log_{(3)}R\ge2L$, which is the form used in Corollary~\ref{cor:xexp}.
+
+\begin{corollary}\label{cor:xexp}
+Let $d\ge2$ and let $R$ be an integer with $\log_{(5)}R\ge(16(d+3))^4$. Put
+\[
+  a(R)=\Bigl\lfloor\tfrac14\sqrt{\log_{(5)}R/\log_{(6)}R}\Bigr\rfloor .
+\]
+Let $\lambda\ge4$, let $\F$ be a field of characteristic $0$ or greater than $R^{1/2}$, let $P\in\F[X]$ be monic of degree $d$ without roots in $\F$, and let $f$ be a $\lambda$-periodic step over $\F$ whose cutoff satisfies \eqref{eq:hyp}. Then $f$ has more than $R^{a(R)}$ jumps per period.
+\end{corollary}
+
+Theorem~\ref{thm:rate} follows from Corollary~\ref{cor:xexp} by the reduction of Section~\ref{sec:reduction}, run with an exponent that grows with $N$ (\S\ref{ss:xdigits}).
+
+\subsection{Outline}\label{ss:xoutline}
+The proof of Theorem~\ref{thm:finite} in Section~\ref{sec:finite} makes three choices that give no rate. In \S\ref{ss:minimal} the exponent $A$ is an infimum over all sequences of instances, and Lemma~\ref{lem:groups} bounds the number of groups from below by minimality. In \S\ref{ss:batch} a row of maximal length is chosen along subsequences. In \S\ref{ss:maximal} a realizable family of edges of largest size is chosen.
+
+We replace the first choice by a pigeonhole argument along a finite chain of coarsenings (Lemma~\ref{lem:xD}). At the selected level we put $A=\log_RQ$ exactly and $B=A+1$. After Lemma~\ref{lem:groups} the argument of Section~\ref{sec:finite} uses the exponent only through the sizes $|\cU|$, $|\cJ_F|$ and the number of groups, so no further minimality is needed. The second choice becomes an escape rule: an output row longer than the current common length is kept for the next stage. The third choice is replaced by a loop that adds one new edge per round; the number of rounds is bounded by the number of $r$-subsets of the batch. Every $o(1)$ of Sections~\ref{sec:language}--\ref{sec:finite} becomes an explicit tolerance, and all tolerances follow one schedule (\S\ref{ss:xbudget} and Lemma~\ref{lem:xS}). The finite argument permits a weight discrepancy on each output; in particular a union of $d$ output edges need not have weight exactly $dB$.
+
+\subsection{Budgets, charges and records}\label{ss:xbudget}
+Fix integers $a\ge3$, $d\ge2$ and the parameters of Definition~\ref{def:xparam}. In \S\S\ref{ss:xbudget}--\ref{ss:xrow}, $R$ is an integer with
+\begin{equation}\label{eq:xscale}
+  y:=\log_{(2)}R\ge e^{2L}-\log2,
+\end{equation}
+so that $\log R\ge\frac12\exp(e^{2L})\ge\exp(e^{2L}/2)$. Put
+\[
+  t_0=\frac{L^{40}y}{\log R},\qquad \delta=L^{-200},\qquad \omega(t)=L^{60}\sqrt t,\qquad t_j=\omega^j(t_0),\qquad H_j=L^{100(j+1)},\qquad D=L^2 .
+\]
+The integer $j$ is called the \emph{depth}. Lemma~\ref{lem:xS} shows $t_0\le t_j\le\delta$ for $j\le L$; every budget $t$ used below is some $t_j$ with $j\le L$.
+
+\emph{Elementary bounds.} We have $L>10^6$ and $n^2\le L$. The proof of Proposition~\ref{prop:matching} gives $v_2\le1/(3C')$ for $k=1$, hence $C_{1,d}\ge3C'\ge3^d$ and $3^d\le M_*\le L$. For $j\le L$, $\log H_j\le100(L+1)\log L\le L^3$.
+
+\emph{Counting allowance.} Every counting factor below that depends only on $L$, $d$ and $\log R$ is charged to
+\begin{equation}\label{eq:allow}
+  \mathcal P:=\exp(L^{20})(1+\log R)^{L^{10}}\le R^{t_0}.
+\end{equation}
+Indeed $\log\mathcal P\le L^{20}+2L^{10}y\le L^{40}y=t_0\log R$, since $\log(1+\log R)\le2y$ and $y\ge e^{2L}-\log2\ge1$. For example a product of at most $L^4$ factors, each at most $\exp(L^{12})(1+\log R)^{L^5}$, fits \eqref{eq:allow}. For $t\ge t_0$ we have $R^{-t}\le\exp(-L^{40}y)$, so losing half of the mass costs at most $t$ in the exponent, and a union of at most $L^4$ events of probability at most $R^{-t}$ each has probability below $1/2$. Products of powers $R^{t}$ are charged by adding exponents.
+
+\emph{Charges.} The proof of Theorem~\ref{thm:xfinite} is a sequence of blocks of estimates called \emph{charges}. A charge starts at depth $j$ with budget $t=t_j$ and mesh cap $C=H_j$ and ends at depth $j+1$. In a \emph{linear charge} the estimates lose at most $L^{30}t$ in total; in a \emph{transfer charge} they lose at most $L^{30}\sqrt t$. Both fit the next budget, since $t+L^{30}\sqrt t\le L^{60}\sqrt t=\omega(t)$ for $t\le1$. Within a charge every estimate uses the input budget $t$ until the charge is finished. Unused charges may be inserted (padding), since a record at tolerance $t$ holds at every larger tolerance and $\omega(t)\ge t$. The mesh multipliers produced inside one charge are at most $L^{10}C$, below $H_{j+1}=L^{100}C$; they are integer multiples of $h$ in error terms and cover thresholds and are kept separate from exponent errors. Offsets are arbitrary deterministic real numbers; their sizes never enter a counting bound.
+
+\emph{Reference law and records.} A finite sample space $\Omega$ carries a \emph{reference law} $\Pi$. All variables are functions on $\Omega$, and every choice made below is a function on $\Omega$ or a deterministic number. At each moment we work with the conditional law $\mu=\Pi(\cdot\mid E)$ on a current event $E$; supports, atoms and frequencies are computed under $\mu$. The \emph{cost} of an event $E'$ under $\mu$ is $-\log_R\mu(E')$, and the \emph{absolute cost} of $E$ is $-\log_R\Pi(E)$. Fix meshes $h_0>h_1>\cdots>h_n=h$, $\lambda\ge4$, a finite set $\cU\subset\R$ with $|\cU|\le2R^{B-1}$ and an interval $\cJ$ of integers with $R\le|\cJ|\le105R$, where $1\le B\le b_0$.
+
+\begin{definition}[records]\label{def:records}
+Let $t\ge0$ and $C\ge1$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A family $(X_i)_{i\le k}$ is \emph{regular with weights $w_i\ge0$ at tolerance $t$} if $s(X_i)\le w_i+t$ for each $i$ and $a((X_i)_i)\ge\sum_iw_i-t$. A \emph{defect bound $t$} means $\sum_is(X_i)-a((X_i)_i)\le t$.
+\item A \emph{one-copy cover at $(t,C)$} of a real variable $Y=\Phi(\xi)$ with label $\xi$ assigns to each $\xi$ in the support a set $L(\xi)\subset\Z$ with $|L(\xi)|\le R^t$ such that $\floor{\log_2|\Phi(\xi)-\Phi(\xi')|}\in L(\xi)\cup L(\xi')$ whenever $|\Phi(\xi)-\Phi(\xi')|>Ch$, and $\mu(\beta\in L(\xi))\le R^{-1+t}$ for every $\beta\in\Z$. A \emph{two-copy cover at $(t,C)$} is the same for $\Phi(\xi^{(1)})+\Phi(\xi^{(2)})$ on the whole product of the support with itself, with frequencies under $\mu\otimes\mu$.
+\item A \emph{packet family at $(t,C)$ with weights $w_i$} is a family $(P_i)_{i\le n}$ with: \textup{(P1)} the fine bins $(\bin{P_i}h)_i$ are regular with weights $w_i$ at tolerance $t$; \textup{(P2)} $s(\bin{P_i}{h_{i-1}})\le t$; \textup{(P3)} $a(\bin{P_i}{h_i})\ge w_i-t$; \textup{(P4)} each $P_i$ has a one-copy and a two-copy cover at $(t,C)$. A slot is \emph{empty} if $P_i=0$ and $w_i=0$.
+\item A \emph{completion at $(t,C)$ with $q$ shifted terms} is a variable $W$ such that $((\bin{P_i}h)_i,W)$ has defect bound $t$ and
+\[
+  \Bigl|\sum_iP_i+g(W)-c'-\sum_{\alpha=1}^qu_\alpha\lambda^{-j_\alpha}\Bigr|\le Ch\quad\text{on }E,
+\]
+where $g$ is a function, $c'$ a constant and $(u_\alpha,j_\alpha)_{\alpha\le q}$ are functions on $\Omega$ with values in $\cU\times\cJ$ whose joint law under $\mu$ is at most $R^t$ times the uniform law on $(\cU\times\cJ)^q$.
+\item Let $S$ be as in \S\ref{ss:start}. A \emph{row at $(t,C)$} on a slot set $I$ is a packet family at $(t,C)$ on $I$ (the other slots empty) with a completion at $(t,C)$, whose weights satisfy $|\sum_{i\in I}w_i-B|\le t$ and $w_i\ge1-t$ for $i\in I$, together with an $S$-valued variable $Y$ such that $\bin Yh$ is regular with weight $B$ at tolerance $t$, and a constant $c$ with $|Y-c-\sum_{i\in I}P_i|\le Ch$ on $E$.
+\end{enumerate}
+\end{definition}
+
+The labels of packets and witnesses are kept throughout; the shifted terms $(u_\alpha,j_\alpha)$ are always computed from the original labels. A row is a law on a finite sample space, which may serve as one common label. When a cover is moved to a key or pulled back to a richer label, its frequencies are computed under the law of that key or label.
+
+\begin{lemma}\label{lem:xrestrict}
+\textup{(a)} Restricting the current law to an event of cost $u$ shrinks supports, worsens every recorded atom bound, defect bound and domination exponent by at most $u$, and every cover frequency exponent by at most $2u$. In a block with total new cost $u$, all records held at tolerance $t$ before the block hold at tolerance $t+2u$ after it.
+
+\textup{(b)} If $(X_i)_{i\le k}$ is regular with weights $w_i$ at tolerance $t$, then for every $I\subset\{1,\ldots,k\}$ we have $a((X_i)_{i\in I})\ge\sum_{i\in I}w_i-(k+1)t$, and $(X_i)_{i\in I}$ has defect at most $(k+1)t$. Deleting or grouping coordinates does not increase a defect.
+\end{lemma}
+
+\begin{proof}
+(a) Conditioning on an event of probability $R^{-u}$ multiplies each point mass by at most $R^u$, and the product law of two copies by at most $R^{2u}$. (b) The probability of a value of $(X_i)_{i\in I}$ is at most $\prod_{i\notin I}R^{w_i+t}$ times the largest atom $R^{-\sum_iw_i+t}$. Deleting $X_k$ lowers $\sum s$ by $s(X_k)$ and $a$ by at most $s(X_k)$; grouping uses $s((X,X'))\le s(X)+s(X')$.
+\end{proof}
+
+We keep the cumulative cost of all restrictions within one application of Proposition~\ref{prop:Q}, including the input event, below the current budget; by (a) this is automatic once each charge pays for its own restrictions.
+
+\subsection{Elementary operations with explicit losses}\label{ss:xops}
+
+\begin{lemma}[projections]\label{lem:xproj}
+Let $t$ be a budget.
+
+\textup{(a)} Let $(X_i)_{i\le k}$, $k\le L$, have defect at most $v$ and $|\supp X_i|\le R^D$, and let $\phi_i$ act on the coordinate $X_i$. For at most $L^4$ such maps, possibly on different families, one restriction of cost at most $t$ makes every projected family have defect at most $v+2t$.
+
+\textup{(b)} The values of $X$ having more than $R^{s((X,Y))-a(X)+t}$ partners $Y$ carry probability at most $R^{-t}$.
+
+\textup{(c)} If every value of $X$ has at most $R^u$ partners $Y$ and vice versa, then $|s(X)-s(Y)|\le u$ and $|a(X)-a(Y)|\le u$.
+
+\textup{(d)} For meshes $H\le H'$ every bin at $H$ meets at most two bins at $H'$, whether or not $H'/H$ is an integer.
+\end{lemma}
+
+\begin{proof}
+(a) Partition the values of each map by the dyadic size of their fibers, as in Lemma~\ref{lem:restrict}(b). Each map has at most $2+D\log_2R$ classes, so all maps together have at most $(2+D\log_2R)^{L^4}\le R^{t}$ tuples of classes by \eqref{eq:allow}, and a most probable tuple costs at most $t$. All counts use the fibers before the restriction. For a projected $k$-tuple whose class $i$ has $N_i$ values with fibers in $[\nu_i,2\nu_i)$, we have $N_i\nu_i\le|\supp X_i|$, so the projected tuple has probability at most $\prod_i(2\nu_i)\cdot R^{v}/\prod_i|\supp X_i|\le2^kR^v/\prod_iN_i$ before the restriction. After it this is at most $2^kR^{v+t}/\prod N_i\le R^{v+2t}/\prod N_i$, as $2^L\le R^t$. (b) Count pairs: such values number at most $R^{a(X)-t}$. (c) is Lemma~\ref{lem:restrict}(d) with explicit factors. (d) is clear.
+\end{proof}
+
+\begin{lemma}[moving covers]\label{lem:xmove}
+Let $Y=\Phi(\xi)$ have a one-copy \textup{(}or two-copy\textup{)} cover with threshold $C_ch$, lists of size at most $R^\tau$ and frequencies at most $R^{-1+\tau}$. Let $\kappa=\kappa(\xi)$ be a key with location $\psi(\kappa)$ and $|\Phi(\xi)-\psi(\kappa)|\le C'H$ for a mesh $H\ge h$. Then $\psi(\kappa)$ has a cover of the same kind, for the induced law of $\kappa$, with threshold at most $10(C_c+2C'+1)H$, lists of size at most $15R^\tau$ and frequencies at most $15R^{-1+\tau}$. Pulling a cover back to a richer label costs nothing. If $Y$ is perturbed pointwise by at most $C'h$ with the label kept, the cover with the threshold $10(C_c+2C'+1)h$ of the preceding sentence, taken with $H=h$, and every list widened by two on either side is a cover of the perturbed variable.
+\end{lemma}
+
+\begin{proof}
+Keep $\beta$ in $L'(\kappa)$ if, for a conditional lift $\xi$ of $\kappa$, $\Prob(L(\xi)\cap[\beta-2,\beta+2]\ne\emptyset\mid\kappa)\ge1/3$. If $|\psi(\kappa)-\psi(\kappa')|>10(C_c+2C'+1)H$, then for any lifts (one or two copies) the distance of the values differs from it by at most $4C'H$, so the two dyadic indices differ by at most two and the lifted distance exceeds $C_ch$. For independent lifts the two conditional probabilities of hitting the window add up to at least one, so one is at least $1/3$. Each list entry of $L(\xi)$ lies in five windows, which gives the factor $15$ for sizes and frequencies. For the perturbation statement take $H=h$: above the threshold $10(C_c+2C'+1)h$ the perturbed and original distances differ by at most $4C'h$, so as above the original distance exceeds $C_ch$ and the two dyadic indices differ by at most two.
+\end{proof}
+
+\begin{lemma}[exact masks]\label{lem:xmask}
+Let $1\le B\le b_0$, $|\cU|\le2R^{B-1}$, $R\le|\cJ|\le105R$, $k\le2L$, and
+\[
+  P_k=2000\cdot2^k(5+L^3\log_2R)^2 .
+\]
+The exact cover of Lemma~\ref{lem:covers}\textup{(c)} has lists of size at most $P_k$, and every index lies on the lists of at most $P_k|\cU|^k|\cJ|^{k-1}$ ordered tuples of $(\cU\times\cJ)^k$, counted as representations \textup{(}also when values coincide or vanish\textup{)}. In particular the uniform frequency is at most $P_k/R$. If $S$ is a set of points each with one chosen representation, then every index lies on the lists of at most $210^kP_kR^{kB-1}\le R^{kB-1+t_0}$ ordered tuples of $S^k$.
+\end{lemma}
+
+\begin{proof}
+A set $T$ of $N$ points has a tree cover with lists of size at most $(4+\ceil{\log_2N})^2$: a leaf enters a non-preferred child at most $\log_2N$ times and is charged at most $4+\ceil{\log_2N}$ indices each time. In the proof of Lemma~\ref{lem:covers}(c), $N\le|\cU|^k(2|\cJ|)^{k-1}(|\cJ|+R)\le R^{L^3}$. An index is kept for $(v,j)$ on success for at least $(R+1)/3$ of the $R+1$ translates; for every pair, one of the two endpoints succeeds at each translate, so every pair is covered. For fixed $v$ and $\beta$, grouping successes by the translated exponent $e=j+a$ shows that at most $15(|\cJ|+R)/(R+1)\le1590$ times the tree list size of first exponents $j$ retain $\beta$. For fixed $u_1,\ldots,u_k$ and fixed differences $j_a-j_1$ (at most $(2|\cJ|)^{k-1}$ choices) the value $v$ is fixed and $j_1$ determines the tuple. This gives the count with $P_k$. Dividing by $|\cU|^k|\cJ|^k$ gives the uniform frequency. For $S$, $|\cU|^k|\cJ|^{k-1}\le2^k105^{k-1}R^{kB-1}$, and $210^kP_k\le\mathcal P$. A zero term gets the empty list.
+\end{proof}
+
+\begin{lemma}[decoder with explicit constants]\label{lem:xdecoder}
+Let $t$ be a budget at depth $j\le L$ and $H$ a mesh. Let $X_1,\ldots,X_k$, $k\le L$, be real variables such that $(\bin{X_i}H)_i$ has defect at most $L^{20}t$, $N_i=|\supp\bin{X_i}H|\le R^D$, and all but at most one $X_i$ have one-copy covers at mesh $H$ with lists of size at most $R^{L^{20}t}$, frequencies at most $R^{-1+L^{20}t}$ and threshold multiplier at most $L^{50}H_j$. Let $1\le c_I\le L^{50}H_j$, and let $C_c$ be the largest threshold multiplier after moving the covers to the keys $\bin{X_i}H$. Put $C_1=\max(1,k+c_I/2)$ and
+\[
+  M_{\rm dec}=1+\ceil{1000(C_1+C_c+1)},\qquad K_1=M_{\rm dec}^k\,k^{k(4D+1)+2}.
+\]
+Then $M_{\rm dec}\le L^{55}H_j$, $\log K_1\le L^6$, so $K_1\le R^t$, and the conclusions of Lemma~\ref{lem:decoder} hold with this $K_1$: there is a set $\cG$ of bin tuples with $\Prob((\bin{X_i}H)_i\notin\cG)\le R^{-1/32}$ such that, for every interval $I$ of length at most $c_IH$ simultaneously, at most $K_1$ tuples of $\cG$ satisfy $\sum_iH\kappa_i+s\in I$ for some $s\in[0,kH)$, and $\Prob((\bin{X_i}H)_i\in\cG,\ \sum_iX_i\in I)\le K_1R^{-a((\bin{X_i}H)_i)}$. Joining at most $L^4$ such good events costs at most $t$.
+\end{lemma}
+
+\begin{proof}
+\emph{Constants.} By Lemma~\ref{lem:xmove} with $C'=1$, $C_c\le10(L^{50}H_j+3)$, and $C_1\le L+L^{50}H_j$, so $M_{\rm dec}\le L^{55}H_j$ and $\log M_{\rm dec}\le55\log L+L^3$. Hence $\log K_1\le L(55\log L+L^3)+(L(4L^2+1)+2)\log L\le L^6\le t\log R$. Also $\log R\ge\exp(e^{2L}/2)$ gives $R\ge9^{16D+4}$.
+
+\emph{Frequencies.} Follow the proof of Lemma~\ref{lem:decoder}, with $M=M_{\rm dec}$, and put $q_i=4+\ceil{\log_2N_i}$. Discard keys of probability below $R^{-1/16}/N_i$, at total cost at most $kR^{-1/16}$, and count under the uniform law on all $N_i$ keys of each coordinate, giving discarded keys empty lists. On retained keys the uniform probability of a set is at most $R^{1/16}$ times its probability, so a moved index has uniform frequency at most $F=15R^{-1+1/16+L^{20}t}$ in a covered coordinate. An actual error bin can arise at a split $g\to g/2$ only if it lies in the window $[\log_2(g/2)-1,\log_2(N_ig)]$, which has at most $q_i$ integer indices; summing consecutive gaps shows that $N_i$ may be used here in place of the global $N$. At a fixed cutoff the nodes over all residue classes are disjoint, leaves outside the preferred child number at most twice the leaves carrying a window index, and a given error bin arises at at most $q_i$ cutoffs. So an actual error bin has frequency at most $2q_i^2F$, and a path has at most $q_i^2$ actual error bins, also in the uncovered coordinate. A potential bin (fraction at least $\rho=R^{-1/4}$ of the leaves of a node) costs a further factor $1/\rho$ in frequency, by the disjointness of the maximal nodes adding it. On a path there are at most $1+\log_2N_i$ preferred stretches, each with at most $1+\floor{\log_2N_i}$ dyadic size ranges, and at most $2R^{1/4}$ potential bins per range. Widening by $w_0=\ceil{(D+10)\log_2R}$ on each side, every list has size at most $\mathsf PR^{1/4}$ and every bin has frequency at most $15\mathsf PR^{-1+1/16+1/4+L^{20}t}$ in a covered coordinate, where $\mathsf P=100(10+(D+10)\log_2R)^4$.
+
+\emph{Failure probability.} For a pair of coordinates, one covered, expose the list of the other first under the product of the uniform laws. The true law costs the single factor $R^{L^{20}t}$ by the defect bound. Hence
+\[
+  \Prob(\text{not }\cG)\le kR^{-1/16}+15k^2\mathsf P^2R^{-7/16+2L^{20}t}\le R^{-1/32},
+\]
+using \eqref{eq:allow} and $t\le L^{-200}$. The set $\cG$ is fixed before any interval is given.
+
+\emph{Search.} On a good tuple, nonzero errors (true key minus current representative) lie in disjoint widened lists, so their sizes differ by factors at least $R^{D+9}$. If $E$ is the largest error size, the others sum in absolute value to at most $kER^{-D-9}\le E/(10^4(N+1))$, where $N=\max N_i\le R^D$, and $C_1H<E/1000$ by the residue spacing $MH$. So the residual $r$ satisfies $|r-e_*|\le E/500$ unless all errors vanish. In the case $|r|\le1000(N+1)C_1H$ of the proof of Lemma~\ref{lem:decoder}, $E\le1100(N+1)C_1H$ forces all other errors to vanish. Otherwise $C_1H\le1.002E/(1000(N+1))$ and the corrected prediction errs by less than $E/(100(N+1))$. The largest dyadic $g'\le|r|/(8(N+1))$ satisfies $g'>|r|/(16(N+1))$, so the nearest leaf and the true leaf lie in one cluster at cutoff $g'$. The new cluster at this prediction cutoff $g'$ has diameter at most $(N-1)g'<E/4$; this bound concerns the new cluster, not the non-preferred child containing it, which may be larger. Hence every leaf of the new cluster, measured from the old representative, has error bin within two of $\floor{\log_2|r|}$, and after an unforced step the nine bins within four of it each had fraction below $\rho$ in the old node, so the new cluster has at most $9\rho$ times its size. With the rejection rule of the proof of Lemma~\ref{lem:decoder}, a coordinate with $u$ accepted unforced moves satisfies $1\le R^D(9R^{-1/4})^u$, so $u\le D/(1/4-\log_R9)\le4D+1$. One further branching is used at the output. Including the $M^k$ residue choices, the search has at most $K_1$ outputs, and the good set serves every interval of length at most $c_IH$ at once. The last assertion holds because $L^4R^{-1/32}\le1/2$.
+\end{proof}
+
+\subsection{Transfer and completions}\label{ss:xtransfer}
+
+\begin{lemma}[transfer with explicit losses]\label{lem:xtransfer}
+Let $t$ be a budget and $\theta=L^6t$. Let $\xi=(x,z)$ be a label with values in $U\times V$, $|U|,|V|\le R^D$, with $\mu(\xi=(x,z))\le R^\theta/(|U||V|)$. Let $Y=f(x)+g(z)+c+e$ with $|e|\le C_0h$, and suppose that $Y$ has one-copy and two-copy covers \textup{(}or one of them\textup{)} with threshold multiplier $C$ and list and frequency exponents at most $\theta$, after moving from any richer label. Then there are $U'\subset U$ and $G\subset U\times V$ such that the event $\{x\in U',\ \xi\in G\}$ has probability $p\ge R^{-\theta-3\sqrt{2\theta}}/2$ and, under the conditional law, $f(x)$ has covers of the same kinds on the whole of $(U')^l$, $l\in\{1,2\}$, with threshold multiplier at most $10(C+2lC_0+1)$, lists of size at most $15\rho^{-l}R^\theta$ and frequencies multiplied by at most
+\begin{equation}\label{eq:xtransferloss}
+  15\rho^{-l}(|U|/|U'|)^lR^{l\theta}(R^\theta/p)^l,\qquad\rho=R^{-(2D+4)\sqrt{2\theta}} .
+\end{equation}
+The base-$R$ logarithm of \eqref{eq:xtransferloss}, together with the restriction and the earlier slacks, is below $L^{15}\sqrt t$; so one transfer charge pays for the transfer.
+\end{lemma}
+
+\begin{proof}
+\emph{Common completions.} Let $G'\subset U\times V$ have density at least $R^{-v}$, $0<v<1$, and let $\ell$ be a tuple length. Draw $q=\ceil{v^{-1/2}}$ independent uniform points of $V$ and let $U''$ be the set of $x$ joined to all of them. By convexity the expected fraction $|G'\cap(U''\times V)|/(|U||V|)$ is at least $R^{-v(q+1)}\ge R^{-3\sqrt v}$. An $\ell$-tuple of points of $U$ with fewer than $\rho_\ell|V|$ common completions, $\rho_\ell=R^{-(\ell D+4)\sqrt v}$, survives with probability at most $\rho_\ell^q\le R^{-\ell D-4}$, so the expected number of surviving such tuples is at most $R^{-4}$. Subtracting this integer count from the fraction and maximizing gives an outcome with no bad tuple and fraction at least $R^{-3\sqrt v}/2$. Only the resulting deterministic set $U'=U''$ is used; no sampled point is appended to a label.
+
+\emph{Transfer.} Let $G$ be the set of $(x,z)$ with $\mu(\xi=(x,z))\ge R^{-\theta}/(|U||V|)$. It carries probability at least $1-R^{-\theta}$, and the upper atom bound gives it density at least $R^{-2\theta}$. Apply the previous paragraph with $\ell=2$, $v=2\theta$. Then $|U'|/|U|\ge R^{-3\sqrt v}/2$ and $p\ge R^{-\theta-3\sqrt v}/2$. For $l=1,2$ and $\mathbf x\in(U')^l$ keep $\beta$ if at least $\rho^l|V|^l/3$ tuples $\mathbf z$ with all $(x_a,z_a)\in G$ have a list of $(\mathbf x,\mathbf z)$ meeting $[\beta-2,\beta+2]$. If $\mathbf x,\mathbf x'$ have $|\sum f(x_a)-\sum f(x'_a)|>10(C+2lC_0+1)h$, then for each of the at least $\rho^l|V|^l$ tuples $\mathbf z$ of common completions, chosen independently in each position, the values at $(\mathbf x,\mathbf z)$ and $(\mathbf x',\mathbf z)$ differ by $\sum f(x_a)-\sum f(x'_a)$ up to $2lC_0h$, since $g$ cancels; so one of $\mathbf x,\mathbf x'$ carries an index of the window for half of them. This gives coverage on the whole product. Each $\mathbf x$ has at most $5|V|^lR^\theta$ window hits, so lists have at most $15\rho^{-l}R^\theta$ entries. For the frequency, the uniform probability on $(U')^l$ that $\beta$ is kept is at most $3\rho^{-l}(|U|/|U'|)^l$ times the proportion of $(U\times V)^l$ formed by $G$-tuples hitting the window of $\beta$, and $G$-tuples have mass at least $R^{-l\theta}(|U||V|)^{-l}$; this accounts for the first factors of \eqref{eq:xtransferloss}. The last factor changes from the uniform law on $U'$ to the new law, by $\Prob(x\mid\text{event})\le R^\theta/(p|U|)$. The logarithm of \eqref{eq:xtransferloss} to base $R$ is at most
+\[
+  t+2\bigl[(2D+4)\sqrt v+3\sqrt v+t+2\theta+\theta+3\sqrt v+t\bigr],
+\]
+and with $v=2L^6t$ and $D=L^2$ this, the restriction cost $\theta+3\sqrt v+t$ and a final pointwise perturbation stay below $L^{15}\sqrt t$.
+\end{proof}
+
+\begin{lemma}[completions and small entries]\label{lem:xcompletion}
+Let $t$ be a budget at depth $j$ and $C=H_j$.
+
+\textup{(a)} Under independent joins, labels and shifted terms are concatenated, and defects, domination exponents, joint atom losses and mesh errors add. Moving a packet into $W$ stores its fine bin, increases the mesh error by at most $h$ and groups coordinates of the defect.
+
+\textup{(b)} Let a packet family at $(t,C)$ have a completion at $(t,C)$ with $q\le L$ shifted terms. For a set $I$ of slots, one transfer charge gives $\sum_{i\in I}P_i$ a one-copy and a two-copy cover at the next depth. The moves and the lift involved have multipliers below $L^{10}C$.
+
+\textup{(c)} Let $X$ be an $h\Z$-valued variable with $s(X)\le z+t$ and $a(X)\ge z-u$ that has a one-copy cover on the label $X$ with frequency at most $R^{-1+2t}$ and threshold multiplier at most $L^{10}C$. Discard values of probability below $R^{-z-2t}$, at cost at most $R^{-t}$. If $z<1-4t$, the remaining values lie in at most $2+L^{10}C\le R^t$ points and $z\le u+2t$. For several entries, intersect the surviving sets first and then fix the whole tuple by counting its possibilities.
+\end{lemma}
+
+\begin{proof}
+(a) is immediate. (b) Lemma~\ref{lem:xmask} with $k=q$ and $k=2q$, applied to the current law of the shifted terms, gives exact covers of the right side of the completion identity and of the sum of two copies, with exponents at most $3t$. Move them by Lemma~\ref{lem:xmove} to the key formed by all fine bins and $W$, with location $\sum_ih\bin{P_i}h+g(W)$, which is within $(C+n)h$ of the right side after translation by $c'$. Group the bins of $I$ as $x$ and all other coordinates with $W$ as $z$; the defect bound $t$ gives the atom hypothesis of Lemma~\ref{lem:xtransfer}. Transfer, then lift from the lattice sum to $\sum_{i\in I}P_i$, with error at most $nh$, by Lemma~\ref{lem:xmove}. (c) There are at most $R^{z+t}$ values, so the discarded probability is at most $R^{-t}$. A remaining value has probability above $R^{-1+2t}$ when $z<1-4t$, so it carries no index of the cover; hence any two remaining values are within the threshold, and there are at most $2+L^{10}C\le R^t$ of them. One of them has probability at least $R^{-t}/2$, so $z-u\le a(X)\le2t$.
+\end{proof}
+
+\subsection{Principle Q}\label{ss:Q}
+The following proposition is the finite form of Proposition~\ref{prop:factor}. Its inputs and outputs are records in the sense of Definition~\ref{def:records}, and its tolerance map is $t_j\mapsto t_{j+20nm}$, $H_j\mapsto H_{j+20nm}$.
+
+\begin{proposition}[Principle Q]\label{prop:Q}
+Let $R$ satisfy \eqref{eq:xscale}, and let $j\ge0$ and $1\le m\le d$ with $j+20nm\le L$. Put $t=t_j$, $C=H_j$, $t'=t_{j+20nm}$ and $C'=H_{j+20nm}$. Let $\Pi$ be the reference law on a finite sample space $\Omega$ with $|\Omega|\le R^L$, let $E\subset\Omega$ be an event with $\Pi(E)\ge R^{-t}$ \textup{(}possibly $E=\Omega$\textup{)}, and let $\mu=\Pi(\cdot\mid E)$. Suppose that under $\mu$:
+\begin{enumerate}[label=\textup{(I\arabic*)}]
+\item $(P_i)_{i\le n}$ is a packet family at $(t,C)$ with weights $w_i$, and it has a completion at $(t,C)$ with $q\le L$ shifted terms in $\cU\times\cJ$; put $W_*=\sum_iw_i$;
+\item $Y_1,\ldots,Y_m$ are real functions on $\Omega$ whose fine bins are regular with weights $v_l$ at tolerance $t$, each $Y_l$ has a one-copy cover at $(t,C)$, $|\sum_lv_l-W_*|\le t$, and for a constant $c$
+\[
+  \Bigl|\sum_lY_l-c-\sum_iP_i\Bigr|\le Ch\qquad\text{on }E.
+\]
+\end{enumerate}
+Then there are an event $E'\subset E$ with absolute probability $\Pi(E')\ge R^{-t'}$, a set $\mathcal Z\subset\{1,\ldots,m\}\times\{1,\ldots,n\}$, constants $c_l,b_i$, $h\Z$-valued functions $Z_{li}$ on $\Omega$ with $Z_{li}=0$ for $(l,i)\notin\mathcal Z$, and numbers $z_{li}\ge0$ with $z_{li}=0$ for $(l,i)\notin\mathcal Z$, such that under $\mu'=\Pi(\cdot\mid E')$:
+\begin{enumerate}[label=\textup{(O\arabic*)}]
+\item on $E'$, $|Y_l-c_l-\sum_iZ_{li}|\le C'h$ and $|P_i-b_i-\sum_lZ_{li}|\le C'h$;
+\item $|\sum_iz_{li}-v_l|\le t'$, $|\sum_lz_{li}-w_i|\le t'$, and $z_{li}\ge1-t'$ for $(l,i)\in\mathcal Z$;
+\item $(Z_{li})_{(l,i)\in\mathcal Z}$ is regular with weights $z_{li}$ at tolerance $t'$, and each $Z_{li}$, $(l,i)\in\mathcal Z$, satisfies \textup{(P2)} and \textup{(P3)} in slot $i$ and has a one-copy and a two-copy cover at $(t',C')$;
+\item for each $l$, the row $(Z_{li})_{i:(l,i)\in\mathcal Z}$ is a packet family at $(t',C')$ with weights $z_{li}$ and has a completion at $(t',C')$ with the same $q$ shifted terms $(u_\alpha,j_\alpha)$ as the input;
+\item every slot with $w_i\ge1-t$ meets $\mathcal Z$, and no empty slot does.
+\end{enumerate}
+The reference law of the conclusion is the same $\Pi$ on the same $\Omega$, and the cost of $E'$ under $\mu$ is at most $t'$; records of the input that are not listed above persist under $\mu'$ with the losses of Lemma~\ref{lem:xrestrict}(a). The event $E'$, the set $\mathcal Z$, the variables $Z_{li}$ and the completion labels of the rows are functions on $\Omega$ determined by the input; the original labels of packets and witnesses are kept, the sample space is not enlarged, and $q$ is unchanged. The output rows need not be independent of each other, and the conclusion requires no representation of them determined by the array alone: their completions evaluate the shifted terms through the original labels.
+\end{proposition}
+
+The proof occupies \S\ref{ss:Qproof}. It follows the proof of Proposition~\ref{prop:factor} step by step, with each $o(1)$ replaced by an explicit loss, and it is organized in charges. In the proof the late sums $\sum_{k>i}P_k$ are written $\Sigma_i$, since $L$ denotes the scale.
+
+\subsection{Proof of Principle Q}\label{ss:Qproof}
+We follow Steps 1--7 of the proof of Proposition~\ref{prop:factor}. Throughout, $t$ and $C$ denote the budget and mesh cap at the current depth; when a block is said to use a \emph{fresh} budget, $t$ and $C$ are updated to the current depth at its start. All restrictions are restrictions of the current law $\Pi(\cdot\mid E)$ to subevents of $E$, and all variables, prefixes, offsets and assignments below are functions on $\Omega$ or deterministic numbers. Rows of the array are indexed by $l\le m$ and columns by $i\le n$. Put
+\[
+  \Psi_i=c+\sum_{k\le i}P_k,\qquad \Sigma_i=\sum_{k>i}P_k,\qquad e_i=\sum_{k\le i}w_k .
+\]
+
+\emph{Initialization.}
+(1) Replace each $Y_l$ by $h\bin{Y_l}h$, keeping its label. The fine keys are unchanged, the error in \textup{(I2)} rises by $mh$, and moving the covers to the rounded values costs a factor $15$ and gives threshold at most $10(C+3)$ by Lemma~\ref{lem:xmove}. One linear charge. Until the end of Step~6, $Y_l$ denotes the rounded value.
+(2) By Lemma~\ref{lem:xcompletion}(b), every $\Sigma_i$ receives a one-copy and a two-copy cover, using at most $n$ transfer charges. Earlier covers persist, the restriction losses being included in these charges.
+(3) Apply Lemma~\ref{lem:xdecoder} to $(Y_l)_l$ at mesh $h$ with $c_I=2(C+n)$; by Lemma~\ref{lem:xrestrict}(b) the defect is at most $(m+1)t$. Restrict to its good set; one linear charge. The resulting multiplicity, denoted $K_Y\le R^t$, serves every later interval whose radius is the rounded equation error plus $nh$. Later bookkeeping raises recorded upper bounds but never this actual error.
+
+\emph{Steps 1 and 2: one cut.}
+Fix $0<i<n$, put $H=h_i$ and $F=W_*-e_i$, and use the budget $t$ and cap $C$ at the start of the cut until the end of Step~4. We call this $t$ the \emph{cut budget} of cut $i$. The indices $k\le i$ are early and $k>i$ late.
+\begin{enumerate}[label=(\arabic*)]
+\item By (P2) each late packet has at most $2R^t$ bins at $H$, so lattice sums and fractional parts give at most $(n+1)(2R^t)^n\le R^{3Lt}$ bins of $\Sigma_i$ at $H$. For an early packet, (P3) gives $a(\bin{P_k}H)\ge w_k-2t$, and the pair of its $H$-bin and fine bin has $s\le w_k+2t$. Discard all $H$-bins with more than $R^{5t}$ fine partners; by Lemma~\ref{lem:xproj}(b) the union costs at most $t$. The early fine tuple had atom exponent at least $e_i-(n+1)t$; the early $H$-tuple loses at most $5nt$ more by lifting and $t$ by the restriction, and its marginal supports have $s\le w_k+2t$.
+\item Let $p_l=(\bin{Y_l}{h_1},\ldots,\bin{Y_l}H)$ be the prefix of $Y_l$; its last bin has at most $2^i$ histories. Refine the $m$ prefix fibers once dyadically, at cost at most $t$. Write $R^{d_l}$ for the size of the selected class and $R^{b_l}$ for its largest fiber size, and keep the full class fibers as a box coordinate $\Phi_l$. Then
+\[
+  v_l-(m+3)t\le d_l+b_l\le v_l+2t,
+\]
+the lower bound by the remaining marginal atom bound and the upper bound by $R^{d_l+b_l}/2\le|\Phi_l|\le R^{v_l+t}$. Lifting a prefix tuple costs $\prod_lR^{b_l}$, so the prefix tuple has atom exponent at least $\sum_lv_l-3t-\sum_lb_l\ge\sum_ld_l-(2m+3)t$; the tuple of last bins loses at most $\log_R2^{im}\le t$ more.
+\item Apply Lemma~\ref{lem:xdecoder} at mesh $H$ to the early packets and, separately, to the $Y_l$ through their last bins, with $c_I=10(C+n+m+2)$ in both. The defects are at most $12Lt$ by (1) and (2), every cover at mesh $h$ is a cover at $H$, and the two restrictions so far cost at most $2t$. Restrict to both good sets, at cost at most $t$. A prefix tuple and one late $H$-bin confine the early sum to an interval of length at most $(2C+m+1)H$, so there are at most $K_1R^{5nt}$ early fine tuples per late bin. Conversely an early fine tuple and one late bin confine the sum of the $Y_l$ to length at most $(2C+n+1)H$, which leaves at most $K_12^{im}$ prefix tuples. With (1) each object has at most $R^{10Lt}$ partners of the other kind. The early fine support logarithm lies between $e_i-(n+4)t$ and $e_i+nt$, and the prefix support logarithm between $\sum_ld_l-(2m+4)t$ and $\sum_ld_l$. Therefore
+\begin{equation}\label{eq:xcut}
+  \Bigl|\sum_ld_l-e_i\Bigr|\le20Lt,\qquad\Bigl|\sum_lb_l-F\Bigr|\le30L^2t,
+\end{equation}
+where $t$ is the cut budget. Here and below, multiplicities of decoders run earlier in the proof are also bounded through \eqref{eq:allow}.
+\item For each prefix tuple $p$ keep a most probable compatible early fine tuple $\eta(p)$, at cost at most $10Lt$. Then $\Psi(p)=c+h\sum_{k\le i}\eta(p)_k$ differs from $\Psi_i$ by at most $nh$. Let $\mu_i$ be the law of the late fine tuple $\xi=(\bin{P_k}h)_{k>i}$ at the start of the cut; its support has at most $R^{F+nt}$ points. Discard the $\xi$ with $\mu_i(\xi)<R^{-F-L^4t}$; the current discarded mass is at most $R^{(n+3+10L-L^4)t}$, so this costs at most $t$. Under the resulting law discard fine $Y$-tuples of mass below $R^{-W_*-L^4t}$; there are at most $R^{W_*+(m+1)t}$ tuples, so this also costs at most $t$. Let $\cE$ be the set of remaining fine $Y$-tuples; each still has at least that mass. The total cost so far is at most $(10L+5)t$, so the atom bound for $Y$ gives $|\cE|\ge R^{W_*-(10L+7)t}$, and the density $\alpha$ of $\cE$ in $\prod_l\Phi_l$ is at least $R^{-L^4t}$.
+\item Assign to each $y\in\cE$ one compatible late tuple $\xi(y)$. For fixed $p$ and $\xi$, the sum of the $Y_l$ lies within the rounded equation error plus $nh$ of $\Psi(p)+h\sum_{k>i}\xi_k$, since the early and late rounding errors together use at most $n$ bins; so at most $K_Y$ tuples $y$ qualify. If the entries $y_l$ are drawn independently and uniformly from the fibers over $p_l$, the probability that $y\in\cE$ and $\xi(y)=\xi$ is at most
+\begin{equation}\label{eq:xdom}
+  K_Y2^mR^{-\sum_lb_l}\le R^{-F+(30L^2+2)t}\le R^{2L^4t}\mu_i(\xi).
+\end{equation}
+This is a bound on a subprobability with the indicator of $\cE$ included; if no tuple qualifies it holds trivially.
+\end{enumerate}
+
+\emph{Steps 3 and 4: grid and additivity.}
+\begin{enumerate}[label=(\arabic*),resume]
+\item Draw three independent uniform levels in each box coordinate, with replacement. Replacing one coordinate at a time by three copies cubes the preceding lower bound, by Jensen's inequality conditional on the other draws, so all $3^m$ corners lie in $\cE$ with probability at least $\alpha^{3^m}\ge R^{-L^5t}$.
+\item Move the two-copy cover of $\Sigma_i$ held at the start of the cut to the pair of late fine tuples, with their lattice sums as location. Under $\mu_i\otimes\mu_i$ its frequencies are at most $R^{-1+2t}$, and its threshold is $\Theta h$ with $\Theta\le10(C+2n+1)$. Condition on all sampled prefixes. Two complementary corners use disjoint draws, even if values repeat, so by \eqref{eq:xdom} their two assigned late tuples, with both indicators present, are dominated by $R^{4L^4t}\mu_i\otimes\mu_i$.
+\item For two complementary pairs of the same two-level subbox the total $Y$ sums agree. So the difference of the two sums of $\Psi(p)$ equals the opposite difference of the late lattice sums up to $4(C+n)h$. If the former exceeds $\Theta'h$ in absolute value, $\Theta'=10(\Theta+4(C+n)+1)$, the latter exceeds the moved threshold, and its index lies in a five-index window fixed by the prefixes. Prefix tuples outside the domain of $\Psi$ may be given arbitrary values, since success requires every corner to occur. A union bound over the two pairs, the window and at most $3^{4m}$ comparisons gives failure probability at most $10\cdot3^{4m}R^{-1+(4L^4+2)t}\le R^{-1+L^5t}$, which is below $\alpha^{3^m}/2$ since $2L^5t+\log_R2<1$. No independence between different pairs is used.
+\item Telescope from level $1$ to level $2$ as in Step~4 of the proof of Proposition~\ref{prop:factor}: at coordinate $l$ compare the current setting of the other coordinates with their all-$3$ setting; each comparison changes the increment by at most $\Theta'h$, and by nothing when there are no other coordinates. Fix levels $1$ and $3$ by averaging. On a set of level-$2$ tuples of uniform box measure at least $\alpha^{3^m}/2$ the increments at the all-$3$ setting are functions $A_{li}(p_l)$ of the individual prefixes. Put the reference constant into $A_{1i}$ and round every $A_{li}$ down to $h\Z$. Then
+\begin{equation}\label{eq:xadd}
+  \Bigl|\Psi_i-\sum_lA_{li}(p_l)\Bigr|\le(n+m\Theta'+m)h .
+\end{equation}
+Under the current law this set has probability at least $R^{-L^5t}|\cE|R^{-W_*-L^4t}/2\ge R^{-2L^5t}$ by item (4). Restrict to it. The conclusion holds at every realization over these $Y$-tuples, because the early choice $\eta$ was fixed.
+\item Steps 1--4 of the cut cost at most $3L^5t$ in restrictions. Besides \eqref{eq:xcut} we record $s(p_l)\le d_l$ and $a(p_l)\ge d_l-10L^5t$, by the prefix atom bound and marginalization. The largest mesh multiplier produced is at most $L^{10}C$. All records, old and new, fit one linear charge (loss at most $L^{10}t$).
+\end{enumerate}
+
+\emph{Step 5: suffixes.} We continue cut $i$ with a fresh budget $t$ and cap $C$.
+\begin{enumerate}[label=(\arabic*),resume]
+\item\label{it:xbeta} Put $B_{li}=Y_l-A_{li}(p_l)$. Then $\sum_lB_{li}=\Sigma_i$ up to $2Ch$. Both $B_{li}$ and $\beta_l=\bin{B_{li}}H$ are coordinatewise projections of the fine $Y_l$, whose family has defect at most $(m+1)t$. Refine both families at once by Lemma~\ref{lem:xproj}(a), at cost at most $t$; the two defects become at most $(m+3)t$. For fixed values of the other $\beta$'s, the remaining one has at most $(4C+2m+4)R^{3Lt}$ possible values by the late bins of (1). Comparing the total support with the product lower bound coming from the defect gives $s(\beta_l)\le(3L+m+4)t$. One linear charge.
+\item In $m$ successive transfer charges, move the two current covers of $\Sigma_i$ to the key $(B_{li})_l$ with location its sum, group the other coordinates as $z$, and apply Lemma~\ref{lem:xtransfer} with $\theta=L^6t$ at the current depth; the recorded defect bounds the grouped defect, which is the atom hypothesis. Both covers of $B_{li}$ come from one charge, and later restrictions are included in the slacks.
+\item With a fresh budget, Lemma~\ref{lem:xdecoder} applies to $(B_{li})_l$ at mesh $h$ with defect at most $t$, all covers present and $c_I=2(C+n+1)$, using the stored sum error. Restrict to its good set, at cost at most $t$. Each late fine tuple then admits at most $K_1$ suffix tuples, so $\sum_ls(B_{li})\le F+(n+3)t$ by the late support bound and the defect after restriction. Since $(p_l,B_{li})$ determines $Y_l$, $s(B_{li})\ge v_l-d_l-(m+2)t$. The targets $v_l-d_l$ sum to within $2t$ of $F$ by \eqref{eq:xcut} and the input weight error. Subtracting the lower bounds for the other rows,
+\begin{equation}\label{eq:xsuffix}
+  |s(B_{li})-(v_l-d_l)|\le(n+5+m(m+2))t .
+\end{equation}
+This is one linear charge. Upper bounds survive all later restrictions; lower bounds lose at most the cost of a restriction, since the atom bound $a(Y_l)\ge v_l-(m+1)t$ for the current law persists in that form.
+\end{enumerate}
+
+\emph{Step 6: increments.}
+After all $n-1$ cuts write $p_{li},d_{li},A_{li},B_{li}$ for the data of cut $i$. Put $p_{l0}=\emptyset$, $A_{l0}=d_{l0}=0$ and $B_{l0}=Y_l$; let $p_{ln}$ be the full prefix of $Y_l$ through mesh $h$, and $A_{ln}=Y_l$, $d_{ln}=v_l$, $B_{ln}=0$. The last bin of $p_{ln}$ determines $Y_l$. Step~6 uses one budget $t$ and cap $C$, those of its own charge; we call this $t$ the \emph{Step~6 budget}. It is a later budget than every cut budget $t_c$: the charges of Steps~1--5 separate them, so $t\ge\omega(t_c)\ge L^{60}t_c$. For the endpoints we allow $s(p_{li})\le d_{li}+t$ and $a(p_{li})\ge d_{li}-(m+1)t$, and for $i=0$ the suffix support logarithm lies between $v_l-(m+1)t$ and $v_l+t$. Define
+\[
+  Z_{li}=A_{li}-A_{l,i-1}=B_{l,i-1}-B_{li},
+\]
+a function of $p_{li}$ because the prefixes are nested.
+\begin{enumerate}[label=(\arabic*),resume]
+\item For every internal pair $(l,i)$, $(p_{li},B_{li})$ and $Y_l$ determine each other. The two support logarithms sum to at most $v_l+2t$, and the atom exponent is at least $v_l-(m+1)t$, so the pair has defect at most $(m+3)t$. Refine at once the projections to $(Z_{li},B_{li})$ for all pairs and the projection of $Y$ to $h_0$-bins. There are at most $2mn+m$ maps, so by Lemma~\ref{lem:xproj}(a) the cost is at most $t$ and every projected defect is at most $(m+5)t$.
+\item At mesh $h_0$ the sum of the $Y_l$ has at most $(2C+2n+4)(2R^t)^n$ bins, by (P2) and the identity in \textup{(I2)}. For fixed other bins one bin has at most $m+2$ times this many choices, and as in item~\ref{it:xbeta} this gives $s(\bin{Y_l}{h_0})\le10Lt$. At mesh $h_{i-1}$ both suffixes in the difference defining $Z_{li}$ have small supports, by this bound or by item~\ref{it:xbeta}, the second after coarsening by at most a factor two. A pair of bins gives at most three difference bins, so $s(\bin{Z_{li}}{h_{i-1}})\le20Lt$.
+\item Run the decoder of Lemma~\ref{lem:xdecoder} on each internal pair $(Z_{li},B_{li})$ at mesh $h$ with $c_I=1$; only $Z_{li}$ may lack a cover. Intersect all good sets, at cost at most $t$. Each value of $B_{l,i-1}$ then comes from at most $K_1$ pairs, and the defect bound gives $s(Z_{li})+s(B_{li})\le s(B_{l,i-1})+(m+7)t$. Using the upper bound \eqref{eq:xsuffix} at $i-1$ and the lower bound at $i$, after these two restrictions, and writing $u_{li}=d_{li}-d_{l,i-1}$, we get $s(Z_{li})\le u_{li}+10Lt$. The last slot follows from $Z_{ln}=B_{l,n-1}$, also when $n=1$.
+\item Fix a value of $\bin{Z_{li}}{h_i}$. Each old prefix $p_{l,i-1}$ and each possible value of $\bin{B_{li}}{h_i}$ confine $Y_l$ to an interval of length $2h_i$, which meets at most three half-open bins; each appended bin gives one new prefix. The old support is at most $R^{d_{l,i-1}+t}$, the suffix bin count is at most $R^t$ (one when $i=n$), and the new prefix has atom exponent at least $d_{li}-(m+3)t$. Hence $a(\bin{Z_{li}}{h_i})\ge u_{li}-10Lt$. A fine bin meets at most two bins at $h_i$, so the fine support logarithm of $Z_{li}$ is at least $u_{li}-(10L+1)t$.
+\item Freeze the weights $z_{li}=s(Z_{li})$ at this moment. They are nonnegative and within $12Lt$ of $u_{li}$. The row sums of the $u_{li}$ telescope to $v_l$. The column sums of the $u_{li}$ are $\sum_l(d_{li}-d_{l,i-1})$, and by \eqref{eq:xcut} at the cuts $i$ and $i-1$ (exact at the endpoints, up to the input error $t$ at $i=n$) they differ from $w_i$ by at most $20Lt_c+20Lt_c'$, where $t_c,t_c'$ are the cut budgets. Here $t$ in the bound $2t$ below is the Step~6 budget, and since $20Lt_c\le20L^{-59}t\le t$ for every cut budget, the column sums of the $u_{li}$ are within $2t$ of $w_i$. The array determines the rounded $Y$ exactly, so its joint atom exponent is at least $W_*-4t$, and $\sum_{l,i}z_{li}$ differs from $W_*$ by at most $(12Lmn+1)t$. This proves regularity of the array, its defect bound and (P3), with errors below $L^5t$. Subtracting consecutive instances of \eqref{eq:xadd} gives column sums within $2Ch$ of $P_i+c\,\one_{i=1}$, using \textup{(I2)} at $i=n$; this includes $n=1$. All estimates of Step~6 fit one linear charge.
+\end{enumerate}
+
+\emph{Step 7: covers, deletion and row completions.}
+\begin{enumerate}[label=(\arabic*),resume]
+\item At each entry, move the current two covers of $P_i$ to the column $(Z_{li})_l$, with location its sum minus the deterministic offset of the first column where it applies. The column defect is bounded by the recorded array defect. Apply Lemma~\ref{lem:xtransfer} to the entry and the rest of the column. This uses at most $mn$ transfer charges; each move has threshold at most $10(3C+1)$ before the transfer and uses the current restricted law, including all restrictions made in other columns.
+\item\label{it:xfix} With a fresh budget each entry has $s\le z_{li}+t$ and $a\ge z_{li}-(mn+1)t$. Apply Lemma~\ref{lem:xcompletion}(c) simultaneously to the entries with $z_{li}<1-4t$; their weights are at most $(mn+3)t$. Fix their tuple, at total cost at most $(mn+1)t$ including the discards, replace them by zero and absorb the fixed values into the offsets. The row and column weight errors are now at most $[1+(m+n)(mn+3)]t$. The remaining entries form the set $\mathcal Z$. The active array has joint atom exponent at least its weight sum minus $(mn+2)t$, since the other entries are fixed under the new law, and its subfamilies, rows in particular, inherit regularity with error at most $L^5t$. (P2)--(P4) survive with error at most $L^5t$. A column of weight zero has no active entry, and a column of input weight at least $1-t$ cannot be empty, since its active weights sum to within the weight error of $w_i$. Restoring the original $Y_l$ costs less than $h$.
+\item\label{it:xcomp} Let $W$ be the old completion label, $P^h$ the tuple of fine packet bins and $Z$ the active array. Under the law after fixing,
+\[
+  a(P^h,W)\ge\sum_is(P_i^h)+s(W)-(mn+2)t\ge W_*+s(W)-2(mn+2)t,
+\]
+the second inequality by the atom bound in (P1). Each value of $(Z,W)$ allows at most $(2C+4)^n\le R^t$ values of $(P^h,W)$ by the column identities, so $a(Z,W)\ge W_*+s(W)-(2mn+5)t$. Also $\sum_{\rm active}s(Z_{li})\le\sum_{l,i}z_{li}\le W_*+(m+1)t$ by the row sums before deletion. The resulting defect is at most $L^5t$. For row $l$, group $W$ with all other rows of entries, add their lattice sums to $g(W)$, absorb the column offsets into the constant, and add at most $n$ column errors to the old completion error. The same $q$ shifted terms serve, with domination loss increased only by the restriction cost, and all original labels are kept. Items~\ref{it:xfix} and~\ref{it:xcomp} together form one linear charge, with mesh multiplier at most $(n+2)C$.
+\end{enumerate}
+
+\emph{Count.} The blocks above use $n+2$ charges for the initialization, $(m+3)(n-1)$ for the cuts, one for Step~6 and $mn+1$ for Step~7, in total $2nm+4n-m+1\le6nm$. Even if the operations are charged separately (each internal cut: early trimming, classes, two decoders, early choice, two trims, grid and additivity in $9$ charges, then suffix projection, transfers and decoder in $m+2$; Step~6 with one coarse projection and one projection and one decoder per internal pair in $2+2m(n-1)$; Step~7 in $mn+2$), the total is
+\[
+  n+2+(m+11)(n-1)+2+2m(n-1)+mn+2=4mn+12n-3m-5\le16mn\le20nm .
+\]
+Simultaneous refinements and intersections are made once, and charges may be padded without changing the fibers before restriction. The number of transfer charges is at most $n+(n-1)m+mn$; an internal cut involves $m$ pairs in Step~6. Padding to exactly $20nm$ charges gives the output depth $j+20nm$, budget $t'$ and cap $C'$. The cost of $E'$ under $\mu$ is the sum of the restriction costs, each paid inside its charge, so it is at most $t'$, and with $\Pi(E)\ge R^{-t}$ we get $\Pi(E')\ge R^{-t'}$ since $t+\sum_kL^{30}\sqrt{t_k}\le t'$ over the charges used.
+
+All maps, including assignments of compatible tuples and the grid levels once fixed, are deterministic functions on $\Omega$, and conditioning never enlarges $\Omega$. The three-level grid, the cluster trees and the independent lifts are counting devices only. So the output labels live on the same sample space and $q$ is unchanged. A column uses at most $m$ entries, a row at most $n$, and a two-copy cover at most $2q$ shifted terms. Within each block the mesh multipliers are at most $L^{10}C$, including rounding and the addition of at most $n+m$ errors, and taking integer ceilings and allowing $L^{100}C$ per charge covers all of them. Decoder moduli and multiplicities do not enter mesh errors. This proves Proposition~\ref{prop:Q}.\qed
+
+\subsection{The row rule}\label{ss:xrow}
+Let $S$ be the set of \S\ref{ss:start}, built in \S\ref{ss:xstart} below, with $|S|\le R^{B+t_0}$ and the exact cover of Lemma~\ref{lem:xmask}.
+
+\begin{proposition}[row rule, explicit form]\label{prop:xrow}
+Let $j\ge0$ with $j+20nd+2\le L$, $t=t_j$, $C=H_j$. Let $M\le M_*$ rows at $(t,C)$ on pairwise disjoint slot sets, with total completion arity at most $L$, be joined as independent factors of one sample space $\Omega$ with $|\Omega|\le R^L$ and product law $\Pi$. Let $1\le m\le d$, let $U$ be a set of their slots with $|w(U)-mB|\le mt$, and let $E$ be an event of cost at most $t$ on which $S$-valued functions $y_1,\ldots,y_m$ on $\Omega$ and a constant $c$ satisfy $|\sum_ly_l-c-\sum_{i\in U}P_i|\le Ch$. Then Proposition~\ref{prop:Q} applies, after one linear charge, to the packets $(P_i)_{i\in U}$ and the witnesses $Y_l=y_l$. Its output rows, with the original witnesses $y_l$, are rows at $(t'',C'')$, where $t''=t_{j+20nm+1}$ and $C''=H_{j+20nm+1}$, on a subevent $E'$ with $\Pi(E')\ge R^{-t''}$. If every column of $U$ has exactly one active entry, then after one more linear charge $|y_l-c'_l-\sum_{i\in I_l}P_i|\le(n+1)C''h$ for constants $c'_l$, where $I_l$ is the slot set of the $l$-th output row.
+\end{proposition}
+
+\begin{proof}
+Put all slots outside $U$ into the completion, which gives the full chain of meshes with zeros there. The join has defects and domination losses at most $Mt$ before the restriction, and after it the retained packet atom loss is at most $(M+n+1)t$ by summing over omitted supports. The completion error is at most $(MC+n)h$ and its arity is the sum of the input arities. On the restricted law the retained fine bins have defect at most $(M+2n+1)t$ and all covers hold with loss at most $3t$. Apply Lemma~\ref{lem:xdecoder} with $c_I=2C+m+2$: every fixed tuple of witness bins confines $\sum_{i\in U}P_i$ to such an interval, so after restriction to the good set the witness tuple has atom exponent at least $mB-(M+n+m+3)t$. Since $|S|\le R^{B+t}$, marginalizing costs at most $(m-1)t$ in addition to subtracting $(m-1)B$, so the witnesses are regular with weights $B$, and the exact mask with $k=1$ gives each witness a one-copy cover with frequency at most $R^{-1+(M+n+2m+4)t}$; point masses are bounded by bin masses. All inputs of Proposition~\ref{prop:Q}, including the total weight error $mt$, fit one linear charge. The output row weights are within budget of $B$, so every output row is nonempty. If each column of $U$ has one active entry, substituting the column identities into the row identities costs at most $(n+1)C''h$ and gives the last assertion. The output sample space is $\Omega$, whose size exponent is the sum of the input exponents, and the witnesses are the original values in $S$.
+\end{proof}
+
+\subsection{The matching constant}\label{ss:xmatching}
+
+\begin{lemma}\label{lem:xC}
+For integers $k\ge1$ and $d\ge2$,
+\[
+  \log\log C_{k,d}\le\gamma(k):=k^2\log k+(k+2)\log(4dk).
+\]
+\end{lemma}
+
+\begin{proof}
+First, $M(k,d,u)\le Y^{k!}$ for $0<u\le1$, where $Y=Y(k,d,u)=2^{2k+5}dk/u$. For $k=1$ the ceiling in Lemma~\ref{lem:dense} gives at most $5+4d/u$. For $k\ge2$, $m=M(k-1,2d-1,u/2)\le Y^{(k-1)!}$ by induction, because $Y(k-1,2d-1,u/2)\le Y(k,d,u)$. Also $m\ge3(k-1)$ by the remark after Lemma~\ref{lem:dense}. Therefore $2m+2k+1\le8m\le4dm^{k-1}/u$ and $M(k,d,u)\le8dm^{k-1}/u\le Y^{1+(k-1)(k-1)!}\le Y^{k!}$.
+
+For the recursion in the proof of Proposition~\ref{prop:matching} write $\ell_s=\log(1/v_s)$, $A_s=ds\cdot s!$ and $H=\log(2^{2k+6}dk)$. The minimum there always takes its second argument. By $\binom M{ds}\le M^{ds}$,
+\[
+  \ell_{s+1}\le(1+A_s)\ell_s+A_sH+\log(6C').
+\]
+Let $\Lambda=16d^2k^2-k$. Using $(dk+1)^2\le d^{dk}2^{2dk^2}$, the quantity $H+\log(6C')$ is at most $(2k+6)\log2+\log(dk)+\log12+dk\log d+2dk^2\log2\le8(dk)^2\le\Lambda$, as $dk\ge2$. Since $A_s\ge2$, this gives $\ell_{s+1}+\Lambda\le2A_s(\ell_s+\Lambda)$. Now $\log C_{k,d}\le\ell_{k+1}+\log2$ and $\ell_1+\Lambda\le(4dk)^2$. Taking logarithms, $\log\log C_{k,d}$ is at most $2\log(4dk)+k\log(2dk)+\sum_{s=1}^k\log s!\le\gamma(k)$.
+\end{proof}
+
+\subsection{A descending chain of instances}\label{ss:xD}
+From here to \S\ref{ss:xproof} we prove Theorem~\ref{thm:xfinite}. Let $a,d$, the parameters of Definition~\ref{def:xparam}, and $\lambda,\F,P$ be as in Theorem~\ref{thm:xfinite}; write $R_0$ for the given scale and $f_0$ for the given step, and suppose that $f_0$ has $Q_0\le R_0^a$ jumps per period. Put
+\[
+  k_*=\Bigl\lfloor\frac{\log R_0}{4\log(400\log^2R_0)}\Bigr\rfloor,\qquad D_1(R)=\floor{R/\log^2R},\qquad R_{k+1}=\floor{D_1(R_k)/200}.
+\]
+For $k<k_*$ let $f_{k+1}$ be obtained from $f_k$ as $f'$ is obtained from $f$ in the proof of Lemma~\ref{lem:groups}, at the scale $R_k$: rotate to the midpoint of a longest constant run, keep the runs of length at least $\lambda^{-D_1(R_k)}$ and extend each kept run up to the next one. Let $Q_k$ be the number of jumps of $f_k$ per period.
+
+\begin{lemma}\label{lem:xD}
+For every $k\le k_*$ we have $R_k\ge R_0^{3/4}$, the cutoff of $f_k$ at $R_k$ satisfies \eqref{eq:hyp} with $R=R_k$, and $1\le Q_k\le Q_0$. There is $k<k_*$ such that, with $R=R_k$ and $Q=Q_k$,
+\begin{equation}\label{eq:xD}
+  Q\le R^{2a},\qquad G\ge QR^{-\epsilon},\qquad\epsilon=\frac{2a}{k_*}\le\frac{40a\log_{(2)}R_0}{\log R_0},
+\end{equation}
+where $G$ is the number of groups of $f_k$ in the sense of Lemma~\ref{lem:groups}, with $D_1=D_1(R)$: disjoint sets of jumps in $[\lambda^{-2},1]$ with nonzero total mass, each separated from all other jumps by at least $\lambda^{-D_1-2}$. At least $G/2$ of these groups have at most $2R^\epsilon$ jumps.
+\end{lemma}
+
+\begin{proof}
+\emph{Scales.} For $R\ge R_0^{1/2}$ we have $\log R\ge\exp(e^{2L}/2)$, $R'=\floor{R/(200\log^2R)}\ge R/(400\log^2R)$ and $R'\ge\log^2R$, the last because $R\ge400\log^4R$. Inductively $R_k\ge R_0/(400\log^2R_0)^k\ge R_0^{3/4}$ for $k\le k_*$, which justifies these estimates. In particular $d\,4^{-100R_{k}}<1$, so the argument at the start of \S\ref{ss:minimal} gives $Q_k\ge1$ once the cutoff of $f_k$ satisfies \eqref{eq:hyp}.
+
+\emph{One step.} Suppose the cutoff of $f=f_k$ at $R=R_k$ satisfies \eqref{eq:hyp}, and $Q=Q_k\le Q_0\le R^{2a}$. The longest constant run in $[1,\lambda)$ has length at least $(\lambda-1)/(Q+1)$. After rotating the period to its midpoint $z$, both ends of $[z,\lambda z)$ are long runs with equal value, because $2(Q+1)\lambda^{-D_1}<\lambda-1$; so no new jump appears at the seam. Each change between successive kept values corresponds to exactly one group of original jumps (including the two boundary jumps of intervening short runs, or a single jump when the runs are adjacent), and the masses of the group telescope to the nonzero difference of the two values. Other jumps are separated from the group by a long run, also at the ends. Hence $Q_{k+1}=G\le Q$, and scaling by $\lambda^{-2}$ puts the groups in $[\lambda^{-2},1]$ with separation at least $\lambda^{-D_1-2}$ from all other jumps. Up to $\lambda^4$ the difference of the two cutoffs is supported below $\lambda^{-100R'}$ or on scaled short runs, and summing $(Q+1)\lambda^{s+1-D_1}$ over $s\le4$ bounds its length by $\lambda^{-100R'}+2(Q+1)\lambda^{5-D_1}$. Both cutoffs have at most $m=(Q+1)(100R+5)$ jumps there. Since $D_1\ge200R'$, \eqref{eq:perturb} bounds $\len{P(F')}{\lambda^4}$ by
+\[
+  \lambda^{-50R}+d^2(1+m)^d\bigl(1+2(Q+1)\bigr)\lambda^{-100R'}.
+\]
+Here $1+m\le R^{2a+2}$ and $1+2(Q+1)\le R^{2a+1}$, so the prefactor is at most $R^{L^2}$, while $4^{50R'}\ge2R^{L^2}$ by $R'\ge\log^2R$ and $\log R\ge L^2$. As $R\ge R'+1$, the bound is at most $\lambda^{-50R'}$. This proves \eqref{eq:hyp} for $f_{k+1}$ at $R_{k+1}$ and closes the induction.
+
+\emph{Pigeonhole.} The product of the $k_*$ ratios $Q_{k+1}/Q_k$ is $Q_{k_*}/Q_0\ge R_0^{-a}$, so some ratio is at least $R_0^{-a/k_*}\ge R_k^{-2a/k_*}$, using $\log R_0/\log R_k\le2$. For this $k$ the number of groups is $G=Q_{k+1}\ge QR^{-\epsilon}$, and the same comparison gives $Q\le Q_0\le R_0^a\le R^{2a}$. Since $\log(400\log^2R_0)\le3\log_{(2)}R_0$ and the floor loses at most one, $k_*\ge\log R_0/(20\log_{(2)}R_0)$, which gives the bound on $\epsilon$. The groups together use at most $Q$ jumps, so at least half of them have at most $2Q/G\le2R^\epsilon$ jumps.
+\end{proof}
+
+The factor $2$ in \eqref{eq:xD} is a conservative conversion of both exponents to the scale $R$; the factor $4/3$ also works. From now on we fix the $k$ of Lemma~\ref{lem:xD} and write $R=R_k$, $f=f_k$, $Q=Q_k$ and $F$ for the cutoff. Since $R\ge R_0^{3/4}$, $R$ satisfies \eqref{eq:xscale}. Put
+\[
+  A=\log_RQ,\qquad B=A+1,\qquad\text{so that}\quad1\le B\le2a+1=b_0-2 .
+\]
+This replaces the minimal exponent of \S\ref{ss:minimal}; no minimality is used below. Let $\cU$ be the set of jump locations of $f$ in $[1,\lambda)$ together with $1$, and $\cJ$ the set of integers in $[-4,100R]$. Every jump of $F$ in $(0,\lambda^4]$ has a unique representation $u\lambda^{-j}$ with $(u,j)\in\cU\times\cJ$; let $\cJ_F$ be the list of these jumps. Then $|\cU|\le Q+1\le2R^{B-1}$, $R\le|\cJ|\le105R$ and $|\cJ_F|\le210R^B$.
+
+\subsection{Starting rows}\label{ss:xstart}
+Put $K_0=100(d+1)(b_0+3)\le L^3$ and $g=\floor{R/(8n)}$. Starting at $\ceil{R/4}$, take $n$ integer intervals $I_1<\cdots<I_n$ of length $g$, with $g$ integers between consecutive intervals. They lie in $[R/4,R/2]$, $g\ge R/(9n)$, and $g/2>D_1+10$ since $\log^2R>100n$. Use only the groups of Lemma~\ref{lem:xD} with at most $2R^\epsilon$ jumps; there are at least $QR^{-\epsilon}/2$ of them. Define bad pairs $(\Gamma,j)$, $j\in I_i$, as in \S\ref{ss:start}. For a pair of distinct scaled jumps the forbidden integers $T$ number at most $2+20K_0\log R/\log4$. For a uniform integer $T\in[3R,4R]$ the sum over the $n$ slots of the expected proportions of bad pairs is therefore at most
+\[
+  \frac{4nR^{2\epsilon}(2+20K_0\log R/\log4)}{R+1}<\frac12,
+\]
+because $\epsilon\le40ay/\log R$ (the function $\log_{(2)}x/\log x$ decreases for large $x$, and $R\le R_0$) and the other factors fit \eqref{eq:allow}. Fix one $T$ for which every proportion is below $1/2$, and put $h=\lambda^{-T}$.
+
+The argument of \S\ref{ss:start} now applies with explicit quantities. At gap $hR^{-10K_0}$ a good group has clusters of diameter at most $2R^\epsilon hR^{-10K_0}<hR^{-9K_0}$, separated by more than $hR^{10K_0}$; all other jumps are as far away, since $\lambda^{-j-D_1-2}>hR^{10K_0}$ for $j\le R/2$, and the cutoff point lies below these ranges. At least one cluster has nonzero mass. Cluster all of $\cJ_F$ at gap $hR^{-4K_0}$ and let $S$ be the set of starts of clusters with nonzero total mass, each with its total mass $\varpi(y)$ as coefficient (written $\mu(y)$ in \S\ref{ss:start}). Cluster diameters are below $hR^{-3K_0}$ by the bound on $|\cJ_F|$, every chosen cluster survives intact, and distinct points of $S$ are more than $hR^{-4K_0}$ apart. In each slot keep the good pairs with $j$ in a most frequent residue class modulo $6$. Different retained exponents in one slot have disjoint ranges $[\lambda^{-j-2},\lambda^{-j}]$, and groups at one exponent are separated, so the chosen starts are distinct and
+\[
+  |S_i|\ge QR^{-\epsilon}g/24\ge R^{B-\epsilon}/(216n).
+\]
+Choose $h_0=1$, $h_n=h$ and $h_i=\lambda^{-T_i}$ with $T_i$ the integer nearest to the midpoint of the gap after $I_i$. The gap bound gives $S_i\subset(0,h_{i-1})$ and pairwise separation greater than $10h_i$ within $S_i$, also in the last slot since $T\ge3R$. Choose for each point of $S$ one representing pair in $\cU\times\cJ$; by Lemma~\ref{lem:xmask}, $S$ has an exact cover in which every index lies on the lists of at most $R^{kB-1+t_0}$ ordered $k$-tuples of $S$, for $k\le2L$.
+
+\begin{lemma}\label{lem:xstart}
+Let $P_i$ be uniform on $S_i$. Then $P_i$, with $Y=P_i$, $c=0$, $q=1$ and constant $W$, is a row of length one at $(t_0,H_0)$ on the slot $\{i\}$, with weight $B$ and a sample space of at most $R^{b_0+1}$ points.
+\end{lemma}
+
+\begin{proof}
+The fine bin and the bin at $h_i$ are injective on $S_i$, and the bin at $h_{i-1}$ is constant, so (P1)--(P3) hold with $s=a=\log_R|S_i|$, which is within $\epsilon+\log_R(216n)$ of $B$, and the completion has defect zero. The domination of the representation law over the uniform law on $\cU\times\cJ$ is at most $210\cdot216nR^\epsilon$. For the one-copy and two-copy covers given by the exact masks, the largest frequency is at most $P_k(210\cdot216n)^kR^{k\epsilon-1}$, $k=1,2$, by Lemma~\ref{lem:xmask}. These exponents, the list sizes, $|S|$ and the regularity errors fit the initial budget $t_0$, because $2\epsilon\log R\le80ay$ and the logarithm of every other factor here is at most $L^{20}+2L^{10}y$, and these add up to at most $L^{40}y=t_0\log R$. The initial mesh multipliers fit $H_0$.
+\end{proof}
+
+\subsection{One batch}\label{ss:xbatch}
+Let $1\le r<b_0$ and let $M=M_r$ rows of common length $r$ at $(\tau,H_{j_0})$, for some budget $\tau=t_{j_0}$, be given on pairwise disjoint slot sets with union $V$, $|V|=Mr$. Sample them independently: their sample spaces are joined once into a product $\Omega$ with law $\Pi$, and all rounds below use this same $\Pi$. Keep the weights $w_i$ of the input rows throughout. For $I\subset V$ write $X_I=\sum_{i\in I}P_i$ and $w(I)=\sum_{i\in I}w_i$. An \emph{edge} is an $r$-subset $I\subset V$ with a deterministic offset $c_I$; a \emph{candidate} for $I$ at depth $j$ is a point $y\in S$ with $|y-X_I-c_I|\le H_jh$.
+
+\emph{Invariant at depth $j$} (with $t=t_j$, $C=H_j$): a family $\cA$ of distinct edges containing the $M$ slot sets of the batch rows, each with $|w(I)-B|\le t$ and a deterministic offset, and an event $E$ with $\Pi(E)\ge R^{-t}$ on which every $I\in\cA$ has a candidate. A \emph{test} is a union $U$ of $d$ pairwise disjoint edges of $\cA$; then $|w(U)-dB|\le dt$. A \emph{test offset} is $\sum_tc_{I_t}$ over an ordered partition of $U$ into edges, and a \emph{candidate $d$-tuple} for $U$ is $(y_1,\ldots,y_d)\in S^d$ with $|\sum_ty_t-X_U-c|\le(dC+3)h$ for a test offset $c$. At $j=j_0$ the invariant holds with probability one, by the witness identities of the batch rows.
+
+\begin{lemma}[comparison]\label{lem:xcompare}
+Assume the invariant at depth $j$, and let each edge of $\cA$ carry a deterministic list of at most two offsets. Outside an event of $\Pi$-probability at most
+\begin{equation}\label{eq:xexc}
+  R^{-1+L^4t}+2^nR^{-1/32}\le R^{-1/50}
+\end{equation}
+the conclusions \textup{(i)--(iv)} of Lemma~\ref{lem:compare} hold, with tolerance $Ch$ for candidates and $(dC+3)h$ for candidate $d$-tuples.
+\end{lemma}
+
+\begin{proof}
+The joint atom loss of the fine packet bins under $\Pi$ is at most $Mt$ by independence, and the marginal support excesses are at most $t$ each, so every subfamily has defect and atom loss at most $(M+n)t$, and all covers have exponent at most $t$. Apply Lemma~\ref{lem:xdecoder} to every nonempty subset of $V$ at mesh $h$, with $c_I=10(dC+n+200)$, which allows the widenings below. The intersection $\cD$ of the good sets misses probability at most $2^{|V|}R^{-1/32}$, and since $K_1\le R^t$, on $\cD$ the probability that a subset sum lies in a given interval of that length is at most $R^{-w(I)+(M+n+1)t}$.
+
+(i) Two distinct candidates of one edge at offsets $c,c'$ are more than $hR^{-4K_0}$ apart and their distance is within $2Ch$ of $|c-c'|$. If $|c-c'|>4Ch$, at most five dyadic indices are possible; otherwise the distance is at most $6Ch$. A menu of $10+4K_0\log_2R+\ceil{\log_2(1000(dC+3))}$ indices suffices here and in (ii). For a fixed index, the exact mask supplies at most $R^{B-1+t}$ points of $S$ carrying it; for each such point use the interval estimate and $w(I)\ge B-t$. The bound per offset and index is $R^{-1+(M+n+3)t}$.
+(ii) For two candidate $d$-tuples of one test with sums more than $h/100$ apart use the same comparison with tolerance $(dC+3)h$ and lower cutoff $h/100$. The mask on $S^d$ gives at most $R^{dB-1+t}$ ordered tuples per index, and with $w(U)\ge dB-dt$ the bound is $R^{-1+(M+n+d+2)t}$.
+(iii) A shorter tuple has at most $R^{(d-1)(B+t)}$ choices, including the empty tuple, and the interval bound gives at most $R^{-B+(M+n+2d+1)t}$ per degree and offset. For an entry below $100h$, fix the other $d-1$ entries and widen the interval by $100h$. For an entry above $1/(10d)$: since $1\le u<\lambda$, its exponent satisfies $-4\le j<1+\log(10d)/\log4$, so there are at most $(7+\ceil{\log_2(10d)})2R^{B-1}$ choices for it, which gives at most $R^{-1+(M+n+2d+2)t}$ after the other entries are fixed and summed over.
+(iv) If distinct edges share a candidate, subtract their identities and fix the other fine bins of their union. A slot in the symmetric difference then has at most $4C+2n+4$ possible bins; multiplying the other support counts by this number and by the joint atom bound gives at most $R^{-w_i+(M+2n+1)t}$, with $w_i\ge1-t$. No conditional independence within a row is used.
+
+Since $|V|\le n$, a bound for the menu, counting all ordered pairs of partitions with offsets, all subsets and both choices of carrying endpoint, together with the indices, is $2^{10(d+1)(n+1)}(d+1)^4(20+4K_0\log_2R+\ceil{\log_2(1000(dC+3))})$, which fits \eqref{eq:allow}. Since $B\ge1$, the total exception is bounded by \eqref{eq:xexc}. No bound on the size of an offset is used.
+\end{proof}
+
+\begin{lemma}[one round]\label{lem:xround}
+Assume the invariant at depth $j$, with $j+\lambda_R\le L$, where $\lambda_R=20nd+10$. Then one of the following holds at depth $j+\lambda_R$, after padding:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item there is an event $E'\subset\Omega$ with $\Pi(E')\ge R^{-t_{j+\lambda_R}}$ under whose conditional law some row at $(t_{j+\lambda_R},H_{j+\lambda_R})$ of length greater than $r$ has its slots in $V$;
+\item the invariant holds with $\cA$ enlarged by one edge.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{First comparison.} Apply Lemma~\ref{lem:xcompare} to the one-element lists and remove the exception from $E$; at least half of the mass of $E$ remains.
+
+\emph{Missing tuple.} At a remaining sample let $y_I$ be the candidate of $I\in\cA$ and $\phi=\sum_{I\in\cA}\varpi(y_I)z_I\in A_V$. The $M=C_{r,d}+1$ batch edges are pairwise disjoint with nonzero coefficients, and the characteristic hypothesis of Theorem~\ref{thm:xfinite} gives the hypothesis of Proposition~\ref{prop:matching} since $r\le b_0$; so $\phi^d\ne0$. A nonzero monomial gives a test $U$ and a contributing ordered partition $\pi$; let $Z$ be the sum of its candidates and $c$ its offset sum. Then $|Z-X_U-c|\le dCh$ and $100dh\le Z\le1/10$ by (iii). In each of $[Z-2h,Z-h]$ and $[Z+h,Z+2h]$ the excluded length divided by $h$ is at most
+\[
+  \lambda^{-46R}+2(d+1)(210R^B)^dR^{-2K_0}<1,
+\]
+by \eqref{eq:hyp}, $T\le4R$ and the choice of $K_0$. So there are $t_\pm$ in these intervals with $P(F)(t_\pm)=0$ and clearance at least $hR^{-2K_0}$ from all sums of at most $d$ jumps. The proof of Lemma~\ref{lem:missing} now applies word for word, with (ii)--(iv) of Lemma~\ref{lem:xcompare}: some ordered tuple in $S^d$ with sum within $2h$ of $Z$ is not of the form $(y_{I'_1},\ldots,y_{I'_d})$ for an ordered partition of $U$ into edges of $\cA$.
+
+\emph{Fixed witnesses.} Select $(U,\pi)$ by a fixed ordering and keep a most frequent pair; at most $2^{dn}$ ordered choices occur, so the total event cost is at most $3t$ relative to $\Pi$, and $c$ is now deterministic. The first missing tuple $(y_1,\ldots,y_d)$ in a fixed enumeration of $S^d$ is a function on $\Omega$, and $|\sum_ty_t-c-X_U|\le(dC+2)h$. There is no pigeonhole over $S^d$. One linear charge covers this event, the weight error $dt$ and the larger mesh multiplier.
+
+\emph{Row rule.} Proposition~\ref{prop:xrow} applies with $m=d$ to the batch rows (as rows of the product $\Pi$), the test $U$ and this witness tuple. It gives $d$ output rows on a subevent $E'$ whose absolute cost is within the current budget; the output rows live on $\Omega$, and their arities are sums of input arities.
+
+\emph{Escape or partition.} If an output row has length greater than $r$, we are in case (a). Otherwise the $d$ output rows have at most $dr$ incidences in total. Every slot of $U$ has weight at least $1-\tau\ge1-t$, so by \textup{(O5)} it meets an active entry, while the slots outside $U$ are empty. Hence every output row has length $r$, and their slot sets $I'_1,\ldots,I'_d$ partition $U$. The incidence pattern is the set $\mathcal Z$ of Proposition~\ref{prop:Q}, fixed by deterministic weights; no sample-dependent selection or subsequence is needed. If $u$ is the output budget of Proposition~\ref{prop:xrow}, the column and row weight errors give $|w(I'_l)-B|\le(r+1)u$, and the substitution gives $|y_l-X_{I'_l}-c'_l|\le(n+1)C_{\rm out}h$, where $C_{\rm out}$ is the output cap. One linear charge covers both enlargements.
+
+\emph{Second comparison.} Give every old edge among the $I'_l$ the two offsets $c_{I'_l}$ and $c'_l$, with the updated cap. All offsets are now deterministic numbers, including those produced by averaging inside the proof of Proposition~\ref{prop:Q}. Apply Lemma~\ref{lem:xcompare} anew to $\Pi$ at the current budget $t'$; with $E'$ the retained event and $F'$ the new exception,
+\[
+  \Pi(E'\setminus F')\ge R^{-t'}-R^{-1/50}\ge\tfrac12R^{-t'}\ge R^{-2t'},
+\]
+using $t_0\le t'\le\delta$. No independence between $E'$ and $F'$ is used. On $E'\setminus F'$, an old edge $I'_l$ has one candidate over its two offsets, so $y_l=y_{I'_l}$. If every $I'_l$ were old, $(y_1,\ldots,y_d)$ would be $(y_{I'_1},\ldots,y_{I'_d})$, which is not missing. So some $I'_l$ is new; add it with offset $c'_l$, and keep $E'\setminus F'$. A linear charge pays for this restriction, and we are in case (b).
+
+\emph{Count.} The first comparison, the fixing of the test and the preparation of the event use one charge; the join and decoding in Proposition~\ref{prop:xrow} one; Proposition~\ref{prop:Q} at most $20nd$; the substitution one; and the second comparison one. So $\lambda_R=20nd+10$ charges suffice, with padding.
+\end{proof}
+
+Since $\cA$ consists of distinct $r$-subsets of $V$, it has at most $E_r=\binom{M_rr}r$ elements, and it starts with $M_r\ge1$ of them. So case (a) of Lemma~\ref{lem:xround} occurs within $E_r$ rounds, provided the depth stays at most $L$. This replaces the maximal realization of \S\ref{ss:maximal}.
+
+\subsection{Stages}\label{ss:xstages}
+Put
+\[
+  E_{\max}=\max_{1\le r\le b_0}\binom{M_rr}r,\qquad J_s=s\lambda_RE_{\max},\qquad\tau_s=t_{J_s},\qquad D_s=(b_0+1)M_*^s,\qquad q_s=M_*^s .
+\]
+At stage $s\ge0$ we have a list of rows, each under its own law on its own sample space, with pairwise disjoint slot sets and common length $r\ge s+1$, at $(\tau_s,H_{J_s})$, with sample spaces of at most $R^{D_s}$ points and completion arities at most $q_s$. By Lemma~\ref{lem:xstart} this holds at stage $0$ with the $n$ starting rows. Every row has length at most $(B+\delta)/(1-\delta)<b_0$, since its active weights are at least $1-\delta$, its weight sum is at most $B+\delta$, $B\le b_0-2$ and $(b_0+1)\delta<1$.
+
+Group the list into disjoint batches of $M_r$ rows, dropping the remainder, and run the rounds of \S\ref{ss:xbatch} on each batch. An escaping row is a row on a restriction of the product of the batch, with deterministic derived data. Proposition~\ref{prop:xrow} adds sample size exponents and arities once, and Proposition~\ref{prop:Q} leaves both unchanged, so the escaping row fits $D_{s+1}$ and $q_{s+1}$, whatever the number of rounds; for $s+1\le b_0$, $(b_0+1)M_*^{s+1}\le n\le L$. Its depth is at most $J_{s+1}$, and padding brings it to exactly $J_{s+1}$. Different batches are treated separately, since their slot sets are disjoint and their output laws can be sampled independently; no intersection of their events is needed. Keep the most frequent new length, which may exceed $r+1$. With $p\ge2M_*$ input rows the number of rows kept is at least $\floor{p/M_r}/b_0\ge p/(2b_0M_*)$. So before stage $s<b_0$ there are at least $(2b_0M_*)^{b_0+1-s}\ge2M_*$ rows.
+
+\subsection{Depth and schedule}\label{ss:xschedule}
+Since $r!\ge(r/e)^r$, we have $\binom{M_rr}r\le(eM_r)^r\le(3M_*)^{b_0}$, so the total depth, including all padding, is
+\[
+  J_{b_0}\le b_0(20nd+10)(3M_*)^{b_0}\le30b_0nd(3M_*)^{b_0}\le L .
+\]
+For the last inequality divide $L$ by $n=(2b_0M_*)^{b_0+1}$ first: $L/n=d(18b_0M_*)^{b_0+1}$, so $L/(30b_0nd(3M_*)^{b_0})=18^{b_0+1}b_0^{b_0+1}M_*/(30b_0\,3^{b_0})>1$. Hence $H_j\le\exp(L^3)$ throughout. The bounds on arities, sample size exponents and mesh multipliers depend only on $a$, $d$ and the depth; mesh choices, bin indices and offsets may depend on the instance, and no bound on their size enters the proof.
+
+\begin{lemma}\label{lem:xS}
+For every integer $R$ satisfying \eqref{eq:xscale}, $t_0\le t_j\le\delta$ for $0\le j\le L$.
+\end{lemma}
+
+\begin{proof}
+Write $u_j=-\log t_j$. From $t_{j+1}=L^{60}\sqrt{t_j}$ we get exactly
+\[
+  u_{j+1}=u_j/2-60\log L,\qquad u_j=2^{-j}u_0-120(1-2^{-j})\log L .
+\]
+At $R$ we have $y=\log_{(2)}R\ge e^{2L}-\log2\ge e^{1.9L}$, so $u_0=y-\log y-40\log L\ge y/2\ge2^L\cdot320\log L$, using $L>10^6$. Hence $u_j\ge200\log L$ for $j\le L$, that is $t_j\le L^{-200}=\delta$. Also $t_{j+1}\ge t_j$ whenever $t_j\le1$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:xfinite} and Corollary~\ref{cor:xexp}}\label{ss:xproof}
+\begin{proof}[Proof of Theorem~\ref{thm:xfinite}]
+Suppose $Q_0\le R_0^a$. Lemma~\ref{lem:xD} gives the scale $R$ and the instance $f$, and Lemma~\ref{lem:xstart} gives the $n$ starting rows. By Lemma~\ref{lem:xS} every budget used is at most $\delta$, which justifies \eqref{eq:allow} at every use and all the estimates of \S\S\ref{ss:xbudget}--\ref{ss:xstages}, and by \S\ref{ss:xschedule} the depth never exceeds $L$. By \S\ref{ss:xstages}, each stage $s<b_0$ starts with at least $2M_*$ rows of a common length at least $s+1$, and the rows of each batch either give a contradiction in Lemma~\ref{lem:xround} or a longer row. As every row has length less than $b_0$, at most $b_0-1$ strict increases are possible, and the stage that would follow is a contradiction. Hence $Q_0>R_0^a$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:xexp}]
+Put $z=\log_{(5)}R\ge(16(d+3))^4$, $x=z/\log z$, $a=a(R)=\floor{\sqrt x/4}$ and $b_0=2a+3$. Since $\log z\le\sqrt z$, $\sqrt x\ge z^{1/4}\ge16(d+3)$, so $a\ge3$, $b_0\ge4d$ and $b_0\le3\sqrt x/4$. Lemma~\ref{lem:xC} and the monotonicity of $\gamma$ give $\log M_*\le e^{\gamma(b_0)}+1$, so
+\[
+  \log(2L)\le\log(2d)+(2b_0+2)\bigl(\log(6b_0)+1+e^{\gamma(b_0)}\bigr)\le4b_0e^{\gamma(b_0)},
+\]
+using $b_0\ge9$, $d\le b_0$ and $e^{\gamma(b_0)}\ge b_0^4$. Then, with $4db_0\le b_0^2$ and $\log b_0\le\frac12\log z$,
+\[
+  \log\log(2L)\le\gamma(b_0)+\log(4b_0)\le(b_0^2+2b_0+6)\log b_0\le2b_0^2\log b_0\le9z/16 .
+\]
+Since $\log_{(5)}R=\log\log(\log_{(3)}R)$, this gives $\log_{(3)}R\ge2L$. Moreover $\log(2+2^{b_0}(d-1))\le2b_0+\log d<z$ and $2z<\log R$, so $2+2^{b_0}(d-1)<R^{1/2}$, and the characteristic hypothesis of Theorem~\ref{thm:xfinite} holds. Theorem~\ref{thm:xfinite}, applied with $R_0=R$ (the remark following it), gives $Q>R^{a(R)}$.
+\end{proof}
+
+\subsection{The digit reduction with a growing exponent}\label{ss:xdigits}
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+We follow Section~\ref{sec:reduction} with $K$ replaced by $K=f(N)$ and check that every step is uniform in $K$. Implied constants and thresholds depend only on $x$, $b$ and $C$. For large $N$, $1\le K\le\sqrt{\log J}$. Suppose that some $1\le r\le(\log N)^C$ has $T^{(r)}_b(x,N)\le(\log N)^K$. As $\log N\le J$ for large $N$, $m\le J^{K+1}$ and $r\le J^C$.
+
+\emph{Residual.} In Lemma~\ref{lem:residual} the coefficient bound depends only on $F_0$, $b$ and $d$, because its factor $b^{dr}$ is displayed. With $w=(2d+4)(r+J)$ the tail bound is uniform: $j+w<N$ for $j\le N/2$, and $N^db^{dr-w}\le2^{d(J+1)-(2d+4)J}$; summing the geometric tail with the degree-$d$ factor costs a constant depending only on $d$ and $b$. The number of nonzero residuals is at most $(d+1)(m+1)^d(2d+4)(r+J)\le J^{C_2}$ with $C_2=d(K+2)+C+3$.
+
+\emph{Prime.} The supply of primes is Lemma~\ref{lem:prime}: for all sufficiently large $X$, $[X,2X]$ contains at least $c_0X/\log X$ primes at which $F_0$ is squarefree without roots. It does not depend on $r$ or $K$, and its threshold depends only on $F_0$. Put $c=\log2/(200d(K+3))$ and $X=cJ/\log J$; then $X\ge J^{3/4}$ for large $N$. For each divisor $l$ of $r$, the primes in $[X,2X]$ in which $b$ has order $l$ number at most $\min(l\log b/\log X,1+2X/l)\le(3+\log b)\sqrt X$, by splitting at $l=\sqrt X$. With $\eta=1/(10(C+1))$ we have $\tau(r)\le C_\eta r^\eta$, where $C_\eta$ is the product over the primes $p<2^{1/\eta}$ of $\sup_{e\ge0}(e+1)p^{-\eta e}$; for $p\ge2^{1/\eta}$, $e+1\le2^e\le p^{\eta e}$. So the excluded primes number at most a constant times $J^{1/10}\sqrt X=o(X/\log X)$, uniformly in $r$ and $K$. Excluding also the prime divisors of $b\ell$, we obtain $p\in[X,2X]$ with $p>d$ and $P$ as in Section~\ref{sec:reduction}.
+
+\emph{Frobenius and cutoff.} The recurrence for $S_a$ gives
+\[
+  S_{d!}\le d!\,p^{d!}J^{C_2}(dp+1)(m+1)^{dp}.
+\]
+The last factor has binary logarithm at most $2cd(K+2)J/\log2\le J/100$, and the other factors have binary logarithm at most $\log_2d!+(d!+C_2+2)\log_2J=o(J)$, since $p\le J$. So $S_{d!}\le2^{J/30}$. With $\lambda=p^{d!}$ and $R=\floor{J/(5000\log_2\lambda)}$ we have, for large $N$, $J^{1/2}\le R\le J$, $\lambda\le J^{d!}$ and $2^{\floor{J/3}}\lambda^5<N/2$. Both scaled errors in \eqref{eq:twoerrors} become at most $2^{-J/4}$ since $C_2\log_2J=o(J)$, and the telescoping argument of Section~\ref{sec:reduction} gives $\len{F-G_0}{\lambda^4}\le\lambda^{-100R}+4\lambda^42^{-J/4}$, with $Q\le m+1$. Either step has at most $(m+2)(100R+5)$ jumps up to $\lambda^4$, so the factor in \eqref{eq:perturb} is at most $J^{d(K+5)+2}$, whose binary logarithm is $o(J)$. After multiplication by $\lambda^{50R}$ the cutoff term decays since $\lambda^{-50R}\le2^{-J/100}\lambda^{50}$, and the other terms decay since $\lambda^{50R}\le2^{J/100}$. So the cutoff $F$ satisfies \eqref{eq:hyp}. Also $p\ge J^{3/4}>R^{1/2}$.
+
+\emph{Inversion.} We have $Q\le J^{K+1}+1\le R^{2K+3}$. From $\sqrt J\le R\le J$ and $J=\floor{\log_2N}$ we get $\log_{(2)}R=\log_{(3)}N+O(1)$ with an absolute constant, hence $\log_{(5)}R\ge\log_{(6)}N-1$ and $\log_{(6)}R\le\log_{(7)}N+1$ for large $N$; in particular $\log_{(5)}R\ge(16(d+3))^4$. With $z=\log_{(6)}N$,
+\[
+  a(R)\ge\tfrac14\sqrt{(z-1)/(\log z+1)}-1\ge\tfrac15\sqrt{z/\log z}+3=2K+3
+\]
+for large $N$, because the ratio of the two square roots tends to $1$ and $\sqrt{z/\log z}\to\infty$. Corollary~\ref{cor:xexp} gives $Q>R^{a(R)}\ge R^{2K+3}$, a contradiction. This holds for every shift $r\le(\log N)^C$, which proves Theorem~\ref{thm:rate}.
+\end{proof}
+
+The constant $1/10$ in $f$ has room: the argument above needs $\frac14\sqrt{(z-1)/(\log z+1)}-1\ge2K+3$ eventually, which holds for $K=\kappa\sqrt{z/\log z}$ with any fixed $\kappa<1/8$.
+
 \section{Remarks}\label{sec:remarks}
 
-\paragraph{Ineffectivity.} The proof of Theorem~\ref{thm:finite} chooses a minimal growth exponent over all countersequences and passes to subsequences many times, so it gives no value for $R_0$, and Theorem~\ref{thm:main} gives no value for its threshold in $N$. The constants $C_{k,d}$ of Proposition~\ref{prop:matching} are explicit but very large.
+\paragraph{Effectivity.} The proof of Theorem~\ref{thm:finite} in Section~\ref{sec:finite} chooses a minimal growth exponent over all countersequences and passes to subsequences many times, so it gives no value for $R_0$. Section~\ref{sec:explicit} removes these choices: Theorem~\ref{thm:xfinite} holds at every scale $R$ with $\log_{(3)}R\ge2L$, where $L$ is an explicit function of $a$ and $d$. The proof of Theorem~\ref{thm:rate} also needs a supply threshold for the fixed polynomial $F_0$ in Lemma~\ref{lem:prime}; we make no claim about whether this threshold is effective, and we do not compute the threshold in $N$. The constants $C_{k,d}$ of Proposition~\ref{prop:matching} are explicit but very large, and together with the length of the budget schedule they determine the shape of $f$ in Theorem~\ref{thm:rate}.
 
 \paragraph{Where the characteristic is used.} Large characteristic enters only through Lemma~\ref{lem:identity} and Lemma~\ref{lem:dense}, that is, through Proposition~\ref{prop:matching}. Some such restriction is needed for the matching bound: if every $r$-set of a $dr$-set carries the value $1$, the ordered shuffle sum is $(dr)!/(r!)^d$, which vanishes in characteristic $p$ when $r<p\le dr$.
 
-\paragraph{A quantitative alternative.} A natural first approach to the enlargement step adds, round after round, every offset bin whose event has probability at least $R^{-\epsilon}$. From the second round on this fails for a single fixed $\epsilon$: fixing an old test offset costs a factor $R^{-2d\epsilon}$, and the bins recovered by the row rule then fall below the inclusion threshold. Section~\ref{sec:finite} avoids lists altogether by maximizing the number of simultaneously present edges. An alternative keeps the lists and makes all losses explicit. One proves every lemma of Sections~\ref{sec:language}--\ref{sec:packets} on events of probability $R^{-\eta}$ with all losses bounded by an explicit $\omega(\eta)\to0$, and uses round thresholds $\epsilon_1<\epsilon_2<\cdots$ with $\epsilon_j\ge4\,\omega((2d+4)\epsilon_{j-1})$. In that route the no-split step inside a round is justified because the round exponents $\epsilon_j=\epsilon_j(R)$ tend to $0$ along the sequence, so the outputs of the row rule are admissible rows in the sense of \S\ref{ss:batch}. A variant with fixed exponents chosen backward needs a tolerance $\delta>0$ below which the no-split conclusion holds for all large $R$; it is obtained by compactness, choosing arrays with errors at most $1/j$ at strictly increasing values of $R$ along a subsequence of the batch sequence and passing to a further subsequence on which the test, the incidence pattern and the weights converge. There is also a qualitative diagonal form: with old lists of subpower size fixed, the one-round contradiction works for each fixed $\epsilon=1/s$ on an interval $[R_s,R_{s+1})$ of values of $R$, and diagonalizing gives the next list. We do not carry out this explicit calculus here, and nothing in this paper depends on it.
+\paragraph{The explicit calculus.} A natural first approach to the enlargement step adds, round after round, every offset bin whose event has probability at least $R^{-\epsilon}$. From the second round on this fails for a single fixed $\epsilon$: fixing an old test offset costs a factor $R^{-2d\epsilon}$, and the bins recovered by the row rule then fall below the inclusion threshold. Section~\ref{sec:explicit} avoids lists of this kind. Each round there adds one edge with a deterministic offset, the budgets grow along the single schedule $t_{j+1}=L^{60}\sqrt{t_j}$, and the number of rounds is bounded by the number of $r$-subsets of a batch. The factor $2$ in Lemma~\ref{lem:xD} can be replaced by $4/3$, and the constant $1/10$ in Theorem~\ref{thm:rate} by any constant below $1/8$; we have not tried to optimize the shape of $f$.
 
 \paragraph{Scope.} Theorem~\ref{thm:main} is a statement about the sparsity of the support of $\sum_i(a_{i+r}-a_i)b^{-i}$. It does not imply that any digit occurs with positive frequency, and it is far from the linear number of changes that normality requires.
 
